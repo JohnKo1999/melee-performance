@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "practice_11_clusteredColumnChart",
   "position": {
     "x": 412,
@@ -28,25 +28,8 @@
               },
               "queryRef": "fact_practice.day_length",
               "nativeQueryRef": "Length of day",
+              "active": true,
               "displayName": "Length of day"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Unranked Win Rate"
-                }
-              },
-              "queryRef": "_Measures.Unranked Win Rate",
-              "nativeQueryRef": "Unranked Win Rate"
             }
           ]
         },
@@ -81,6 +64,24 @@
               "nativeQueryRef": "Unranked Games"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unranked Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Unranked Win Rate",
+              "nativeQueryRef": "Unranked Win Rate"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -98,8 +99,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

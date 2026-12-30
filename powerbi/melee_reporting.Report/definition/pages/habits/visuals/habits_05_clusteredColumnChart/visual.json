@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "habits_05_clusteredColumnChart",
   "position": {
     "x": 412,
@@ -28,25 +28,8 @@
               },
               "queryRef": "fact_game.grab_success_band",
               "nativeQueryRef": "Grabs that connected",
+              "active": true,
               "displayName": "Grabs that connected"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate"
-                }
-              },
-              "queryRef": "_Measures.Win Rate",
-              "nativeQueryRef": "Win Rate"
             }
           ]
         },
@@ -95,6 +78,24 @@
               "nativeQueryRef": "Win Rate CI High"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Win Rate",
+              "nativeQueryRef": "Win Rate"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -112,8 +113,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -10,6 +10,8 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column year
 		dataType: int64
 		lineageTag: 10d110fb-fa62-5e60-b19c-7769ad0c3f3e
@@ -36,12 +38,16 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: month_start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column week_start
 		dataType: dateTime
 		formatString: yyyy-mm-dd
 		lineageTag: d0595e60-50ff-5c40-9e27-a17b77d5286c
 		summarizeBy: none
 		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column weekday_num
 		dataType: int64
@@ -75,3 +81,4 @@ table dim_date
 				    }, "en-US")
 				in
 				    Typed
+

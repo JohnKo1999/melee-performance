@@ -15,6 +15,8 @@ table fact_game
 		summarizeBy: none
 		sourceColumn: game_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column game_datetime
 		dataType: dateTime
 		lineageTag: 3c6814bf-b066-5b91-bad7-66af4a7b0c0d
@@ -376,3 +378,4 @@ table fact_game
 				    }, "en-US")
 				in
 				    Typed
+

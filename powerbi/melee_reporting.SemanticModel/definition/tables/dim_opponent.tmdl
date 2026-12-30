@@ -32,12 +32,16 @@ table dim_opponent
 		summarizeBy: none
 		sourceColumn: first_played
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column last_played
 		dataType: dateTime
 		formatString: yyyy-mm-dd
 		lineageTag: b1d5857f-f20d-59a5-93ce-59cc5c5d85a5
 		summarizeBy: none
 		sourceColumn: last_played
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition dim_opponent = m
 		mode: import
@@ -56,3 +60,4 @@ table dim_opponent
 				    }, "en-US")
 				in
 				    Typed
+

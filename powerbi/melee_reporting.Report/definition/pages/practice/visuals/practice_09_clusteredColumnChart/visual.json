@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "practice_09_clusteredColumnChart",
   "position": {
     "x": 20,
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "dim_date.date",
-              "nativeQueryRef": "date"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Unranked Minutes"
-                }
-              },
-              "queryRef": "_Measures.Unranked Minutes",
-              "nativeQueryRef": "Unranked Minutes"
+              "nativeQueryRef": "date",
+              "active": true
             }
           ]
         },
@@ -92,6 +75,24 @@
               },
               "queryRef": "_Measures.Unranked Win Rate",
               "nativeQueryRef": "Unranked Win Rate"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unranked Minutes"
+                }
+              },
+              "queryRef": "_Measures.Unranked Minutes",
+              "nativeQueryRef": "Unranked Minutes"
             }
           ]
         }

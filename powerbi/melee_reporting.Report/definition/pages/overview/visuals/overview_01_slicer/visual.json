@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_01_slicer",
   "position": {
     "x": 20,
@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_date.date",
               "nativeQueryRef": "Date range",
+              "active": true,
               "displayName": "Date range"
             }
           ]
