@@ -13,3 +13,4 @@ powerbi/melee_reporting.SemanticModel/definition/expressions.tmdl
 node_modules/
 package-lock.json
 .~lock.*
+docs/reconciliation.xlsx
