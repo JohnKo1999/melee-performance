@@ -1,0 +1,43 @@
+table fact_practice
+	lineageTag: 3542f756-fa6e-59cd-b756-e633b53f6f20
+
+	column entry_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4dbfb0f1-360d-5e91-a65c-12dbf8403caa
+		summarizeBy: none
+		sourceColumn: entry_date
+
+	column minutes
+		dataType: int64
+		lineageTag: 8295959f-e876-5ffb-bc76-ed1e4e7dba69
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column focus
+		dataType: string
+		lineageTag: 0aacf1fd-7eec-5e87-b86f-c3378a58a123
+		summarizeBy: none
+		sourceColumn: focus
+
+	column notes
+		dataType: string
+		lineageTag: c5d7821f-df5b-503d-9496-10e35407fb01
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition fact_practice = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "fact_practice.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"entry_date", type date},
+				        {"minutes", Int64.Type},
+				        {"focus", type text},
+				        {"notes", type text}
+				    }, "en-US")
+				in
+				    Typed

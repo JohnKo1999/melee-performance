@@ -1,0 +1,12 @@
+replays/
+*.slp
+__pycache__/
+*.pyc
+~$*.xlsx
+.DS_Store
+config.json
+.anon_salt
+.cache/
+**/.pbi/
+# holds this computer's folder path; recreate with: python powerbi/build_pbip.py --path-only
+powerbi/melee_reporting.SemanticModel/definition/expressions.tmdl

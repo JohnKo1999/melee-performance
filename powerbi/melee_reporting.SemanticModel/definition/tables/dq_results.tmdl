@@ -1,0 +1,86 @@
+table dq_results
+	lineageTag: 835acb4c-eeb7-5e6c-bf90-747d40235a6d
+
+	column check_id
+		dataType: string
+		lineageTag: 1b28f9d7-afb5-5231-be36-6883e3ff458b
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column check_name
+		dataType: string
+		lineageTag: b8d25e13-69ec-56b0-9a18-e420fbab69ff
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column severity
+		dataType: string
+		lineageTag: 73df8d90-7087-50c7-a6e5-cfeb64fb6056
+		summarizeBy: none
+		sourceColumn: severity
+
+	column table_name
+		dataType: string
+		lineageTag: e209e552-bb32-52cc-bebc-0c0f7393befd
+		summarizeBy: none
+		sourceColumn: table_name
+
+	column failing_rows
+		dataType: int64
+		lineageTag: 7a062b23-6e76-5417-87b7-062279d5b1ed
+		summarizeBy: none
+		sourceColumn: failing_rows
+
+	column examples
+		dataType: string
+		lineageTag: bd4aeeba-827c-57f3-a8f9-6da0763c8e45
+		summarizeBy: none
+		sourceColumn: examples
+
+	column status
+		dataType: string
+		lineageTag: 9cf5e533-6064-5a22-b13a-65fa0a386bb9
+		summarizeBy: none
+		sourceColumn: status
+
+	column passed_flag
+		dataType: int64
+		isHidden
+		lineageTag: 3c3975fb-90db-570e-9967-d6350e6ace87
+		summarizeBy: none
+		sourceColumn: passed_flag
+
+	column status_rank
+		dataType: int64
+		isHidden
+		lineageTag: 11105389-7bdf-5215-a9eb-efad7ba1e87f
+		summarizeBy: none
+		sourceColumn: status_rank
+
+	column run_at
+		dataType: dateTime
+		lineageTag: 8ebdb3ec-6967-55db-8eea-c7edc452b781
+		summarizeBy: none
+		sourceColumn: run_at
+
+	partition dq_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "dq_results.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"check_id", type text},
+				        {"check_name", type text},
+				        {"severity", type text},
+				        {"table_name", type text},
+				        {"failing_rows", Int64.Type},
+				        {"examples", type text},
+				        {"status", type text},
+				        {"passed_flag", Int64.Type},
+				        {"status_rank", Int64.Type},
+				        {"run_at", type datetime}
+				    }, "en-US")
+				in
+				    Typed

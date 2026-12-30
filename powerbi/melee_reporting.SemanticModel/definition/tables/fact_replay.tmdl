@@ -1,0 +1,67 @@
+table fact_replay
+	lineageTag: 6103c1db-43ae-52f1-aaca-66780859e08a
+
+	column game_id
+		dataType: string
+		isHidden
+		lineageTag: 7edc73f8-e3a6-52c1-b74c-a028d12abf18
+		summarizeBy: none
+		sourceColumn: game_id
+
+	column file_name
+		dataType: string
+		lineageTag: 6fb38b5e-2181-5c15-9dd3-ca5d35eb7749
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column replay_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 49e65761-a636-5237-8115-137f706102e0
+		summarizeBy: none
+		sourceColumn: replay_date
+
+	column is_valid_flag
+		dataType: int64
+		isHidden
+		lineageTag: 4a014a2c-012c-5025-8c5b-5fd3600fc629
+		summarizeBy: none
+		sourceColumn: is_valid_flag
+
+	column status
+		dataType: string
+		lineageTag: 32d602ef-0b8b-55b4-8a95-82ce2150c4ae
+		summarizeBy: none
+		sourceColumn: status
+
+	column rollback_frames
+		dataType: int64
+		lineageTag: c1fc7511-25f7-5d63-b17f-c66beaa1697d
+		summarizeBy: none
+		sourceColumn: rollback_frames
+
+	column ended_by_quit_flag
+		dataType: int64
+		isHidden
+		lineageTag: 208fa6ee-8d8a-5b76-811e-911099d7adfd
+		summarizeBy: none
+		sourceColumn: ended_by_quit_flag
+
+	partition fact_replay = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "fact_replay.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"game_id", type text},
+				        {"file_name", type text},
+				        {"replay_date", type date},
+				        {"is_valid_flag", Int64.Type},
+				        {"status", type text},
+				        {"rollback_frames", Int64.Type},
+				        {"ended_by_quit_flag", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

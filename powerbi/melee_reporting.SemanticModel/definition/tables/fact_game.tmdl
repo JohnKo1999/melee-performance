@@ -1,0 +1,357 @@
+table fact_game
+	lineageTag: 1f7880c3-3c1f-5fc2-8e51-c04b43ef5e7a
+
+	column game_id
+		dataType: string
+		isHidden
+		lineageTag: f08416c6-a9e5-59c8-9a2b-05d688288651
+		summarizeBy: none
+		sourceColumn: game_id
+
+	column game_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f47e88fa-33c7-56c8-b750-b47ac5a14ab1
+		summarizeBy: none
+		sourceColumn: game_date
+
+	column game_datetime
+		dataType: dateTime
+		lineageTag: 3c6814bf-b066-5b91-bad7-66af4a7b0c0d
+		summarizeBy: none
+		sourceColumn: game_datetime
+
+	column hour_of_day
+		dataType: int64
+		lineageTag: dcabd0c9-f0f7-5cd0-8120-b6363764f35e
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column stage
+		dataType: string
+		lineageTag: f76ef65c-5682-5b3f-9dc3-970daba40121
+		summarizeBy: none
+		sourceColumn: stage
+
+	column my_char
+		dataType: string
+		lineageTag: 701b3c24-3822-5a2c-b16a-918722b882ed
+		summarizeBy: none
+		sourceColumn: my_char
+
+	column opp_char
+		dataType: string
+		lineageTag: 3fcf1400-547d-523e-b6d5-96850ddcd798
+		summarizeBy: none
+		sourceColumn: opp_char
+
+	column matchup
+		dataType: string
+		lineageTag: 55a7dc0d-6880-5f98-9b9b-cd67c3e5d06f
+		summarizeBy: none
+		sourceColumn: matchup
+
+	column opponent_id
+		dataType: string
+		lineageTag: 53129e47-21bd-5df2-9917-fdf4a3e81b73
+		summarizeBy: none
+		sourceColumn: opponent_id
+
+	column match_mode
+		dataType: string
+		lineageTag: 48b159bf-b965-557c-9e02-17fd95433063
+		summarizeBy: none
+		sourceColumn: match_mode
+
+	column duration_s
+		dataType: double
+		lineageTag: 711977a3-ebe2-531b-97ee-d504ab4645c1
+		summarizeBy: none
+		sourceColumn: duration_s
+
+	column session_id
+		dataType: int64
+		isHidden
+		lineageTag: cc7af210-9e8a-562f-ae4c-3fd477502676
+		summarizeBy: none
+		sourceColumn: session_id
+
+	column game_in_session
+		dataType: int64
+		lineageTag: 02751aae-30aa-5770-bcbc-7f606fc2ba35
+		summarizeBy: none
+		sourceColumn: game_in_session
+
+	column game_in_session_bucket
+		dataType: string
+		lineageTag: 61b7a8ee-b308-56f2-b62e-b4c0af6e24fc
+		summarizeBy: none
+		sourceColumn: game_in_session_bucket
+
+	column won_flag
+		dataType: int64
+		isHidden
+		lineageTag: e4a1e59f-a1dd-5f49-aec0-56cb5c4584bc
+		summarizeBy: none
+		sourceColumn: won_flag
+
+	column result
+		dataType: string
+		lineageTag: 2afc36e3-1f5c-53a1-a48c-26a8121ad55f
+		summarizeBy: none
+		sourceColumn: result
+
+	column l_cancel_rate_game
+		dataType: double
+		lineageTag: 76badf2c-4ec9-5c59-b4f8-97a539a99795
+		summarizeBy: none
+		sourceColumn: l_cancel_rate_game
+
+	column neutral_win_ratio_game
+		dataType: double
+		lineageTag: bbdc4ae8-0c3c-5b59-a1cb-390c52932544
+		summarizeBy: none
+		sourceColumn: neutral_win_ratio_game
+
+	column took_first_stock_flag
+		dataType: int64
+		isHidden
+		lineageTag: 7bb1967f-c635-5518-8a4b-2d3b96599e00
+		summarizeBy: none
+		sourceColumn: took_first_stock_flag
+
+	column ended_by_quit_flag
+		dataType: int64
+		isHidden
+		lineageTag: 4af8ecac-3b02-5a0d-b83c-c708540f547d
+		summarizeBy: none
+		sourceColumn: ended_by_quit_flag
+
+	column opp_quit_flag
+		dataType: int64
+		isHidden
+		lineageTag: 1d05b554-eb1d-5378-81cb-bc79c2751328
+		summarizeBy: none
+		sourceColumn: opp_quit_flag
+
+	column stocks_remaining
+		dataType: int64
+		lineageTag: fa05cb6d-59fd-5ac4-a4d7-7275e86628fd
+		summarizeBy: none
+		sourceColumn: stocks_remaining
+
+	column kills
+		dataType: int64
+		lineageTag: 7d3b2c8d-af0b-590f-b4e7-3b66f3ca95be
+		summarizeBy: none
+		sourceColumn: kills
+
+	column deaths_to_opponent
+		dataType: int64
+		lineageTag: f396f9e1-8705-5d0a-a16f-cc07dc24b4ff
+		summarizeBy: none
+		sourceColumn: deaths_to_opponent
+
+	column my_self_destructs
+		dataType: int64
+		lineageTag: fdcd8c6d-7590-51eb-b31d-ff4f08dc1d58
+		summarizeBy: none
+		sourceColumn: my_self_destructs
+
+	column damage_dealt
+		dataType: double
+		lineageTag: a7ba232f-e8fb-5a17-90fb-c3559e467b98
+		summarizeBy: none
+		sourceColumn: damage_dealt
+
+	column damage_taken
+		dataType: double
+		lineageTag: 62ed8c8d-8dcd-58d4-8899-53d9a5377201
+		summarizeBy: none
+		sourceColumn: damage_taken
+
+	column openings
+		dataType: int64
+		lineageTag: 5b6f8f09-7ce0-5246-ae46-3d9c8a83759b
+		summarizeBy: none
+		sourceColumn: openings
+
+	column opp_openings
+		dataType: int64
+		lineageTag: 1cec7d27-999a-597e-a678-c2115f7561c6
+		summarizeBy: none
+		sourceColumn: opp_openings
+
+	column neutral_wins
+		dataType: int64
+		lineageTag: ef889994-43bc-5da7-b681-18444d8a3842
+		summarizeBy: none
+		sourceColumn: neutral_wins
+
+	column opp_neutral_wins
+		dataType: int64
+		lineageTag: 95cbce01-a871-5ab9-bd9a-66525216b71b
+		summarizeBy: none
+		sourceColumn: opp_neutral_wins
+
+	column counter_hits
+		dataType: int64
+		lineageTag: 009a0c29-a35b-550a-8439-4e37a70f54f2
+		summarizeBy: none
+		sourceColumn: counter_hits
+
+	column trades
+		dataType: int64
+		lineageTag: 4a76a225-d35f-529b-92b9-b1a52c1ff24b
+		summarizeBy: none
+		sourceColumn: trades
+
+	column l_cancel_success
+		dataType: int64
+		lineageTag: 5eb9d90c-ab3a-543e-9e73-05c98edfda2d
+		summarizeBy: none
+		sourceColumn: l_cancel_success
+
+	column l_cancel_fail
+		dataType: int64
+		lineageTag: 85765389-ab0e-5a8a-a01f-47dae43554e3
+		summarizeBy: none
+		sourceColumn: l_cancel_fail
+
+	column button_presses_per_min
+		dataType: double
+		lineageTag: 1d3acf5f-cb50-5bab-a8d4-5f67a36938e9
+		summarizeBy: none
+		sourceColumn: button_presses_per_min
+
+	column wavedashes
+		dataType: int64
+		lineageTag: bf3c954e-d586-51d6-ba79-c77238ba0142
+		summarizeBy: none
+		sourceColumn: wavedashes
+
+	column wavelands
+		dataType: int64
+		lineageTag: 6e9100be-fc62-5b65-87f5-ab1c397f117c
+		summarizeBy: none
+		sourceColumn: wavelands
+
+	column airdodges
+		dataType: int64
+		lineageTag: 945fbbd7-f63c-5ffe-a34c-0663d2e8a2bc
+		summarizeBy: none
+		sourceColumn: airdodges
+
+	column rolls
+		dataType: int64
+		lineageTag: 81efda7e-922b-5f74-9c1a-26b36d8210c2
+		summarizeBy: none
+		sourceColumn: rolls
+
+	column spotdodges
+		dataType: int64
+		lineageTag: dd43b9a6-2803-5bf6-a029-876b832f0d7e
+		summarizeBy: none
+		sourceColumn: spotdodges
+
+	column ledge_grabs
+		dataType: int64
+		lineageTag: 94be5590-375d-5e30-9c2f-9b3f94c4239f
+		summarizeBy: none
+		sourceColumn: ledge_grabs
+
+	column techs_in_place
+		dataType: int64
+		lineageTag: 811a9bbc-20a6-5bc8-bc06-67fbf94b5fb5
+		summarizeBy: none
+		sourceColumn: techs_in_place
+
+	column tech_rolls
+		dataType: int64
+		lineageTag: 36d26bd9-07ac-569c-a28d-f947c54af0d1
+		summarizeBy: none
+		sourceColumn: tech_rolls
+
+	column wall_techs
+		dataType: int64
+		lineageTag: 84ccc177-50c2-57a3-a284-02291d8276d1
+		summarizeBy: none
+		sourceColumn: wall_techs
+
+	column missed_techs
+		dataType: int64
+		lineageTag: 716cb0a5-c439-5423-b346-3ed29f1985ca
+		summarizeBy: none
+		sourceColumn: missed_techs
+
+	column grab_attempts
+		dataType: int64
+		lineageTag: 79a6f423-8d13-5d8e-a876-209cfe115609
+		summarizeBy: none
+		sourceColumn: grab_attempts
+
+	column grabs_landed
+		dataType: int64
+		lineageTag: bb6ef239-1a5d-592e-8f44-b7babde33676
+		summarizeBy: none
+		sourceColumn: grabs_landed
+
+	partition fact_game = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "fact_game.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"game_id", type text},
+				        {"game_date", type date},
+				        {"game_datetime", type datetime},
+				        {"hour_of_day", Int64.Type},
+				        {"stage", type text},
+				        {"my_char", type text},
+				        {"opp_char", type text},
+				        {"matchup", type text},
+				        {"opponent_id", type text},
+				        {"match_mode", type text},
+				        {"duration_s", type number},
+				        {"session_id", Int64.Type},
+				        {"game_in_session", Int64.Type},
+				        {"game_in_session_bucket", type text},
+				        {"won_flag", Int64.Type},
+				        {"result", type text},
+				        {"l_cancel_rate_game", type number},
+				        {"neutral_win_ratio_game", type number},
+				        {"took_first_stock_flag", Int64.Type},
+				        {"ended_by_quit_flag", Int64.Type},
+				        {"opp_quit_flag", Int64.Type},
+				        {"stocks_remaining", Int64.Type},
+				        {"kills", Int64.Type},
+				        {"deaths_to_opponent", Int64.Type},
+				        {"my_self_destructs", Int64.Type},
+				        {"damage_dealt", type number},
+				        {"damage_taken", type number},
+				        {"openings", Int64.Type},
+				        {"opp_openings", Int64.Type},
+				        {"neutral_wins", Int64.Type},
+				        {"opp_neutral_wins", Int64.Type},
+				        {"counter_hits", Int64.Type},
+				        {"trades", Int64.Type},
+				        {"l_cancel_success", Int64.Type},
+				        {"l_cancel_fail", Int64.Type},
+				        {"button_presses_per_min", type number},
+				        {"wavedashes", Int64.Type},
+				        {"wavelands", Int64.Type},
+				        {"airdodges", Int64.Type},
+				        {"rolls", Int64.Type},
+				        {"spotdodges", Int64.Type},
+				        {"ledge_grabs", Int64.Type},
+				        {"techs_in_place", Int64.Type},
+				        {"tech_rolls", Int64.Type},
+				        {"wall_techs", Int64.Type},
+				        {"missed_techs", Int64.Type},
+				        {"grab_attempts", Int64.Type},
+				        {"grabs_landed", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed

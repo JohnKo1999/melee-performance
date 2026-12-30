@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "habits_05_pivotTable",
+  "position": {
+    "x": 20,
+    "y": 142,
+    "z": 5000,
+    "height": 280,
+    "width": 610,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_game"
+                    }
+                  },
+                  "Property": "result"
+                }
+              },
+              "queryRef": "fact_game.result",
+              "nativeQueryRef": "Result",
+              "displayName": "Result"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "L-Cancel Rate"
+                }
+              },
+              "queryRef": "_Measures.L-Cancel Rate",
+              "nativeQueryRef": "L-Cancel Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Button Presses per Min"
+                }
+              },
+              "queryRef": "_Measures.Button Presses per Min",
+              "nativeQueryRef": "Button Presses per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Wavedashes per Min"
+                }
+              },
+              "queryRef": "_Measures.Wavedashes per Min",
+              "nativeQueryRef": "Wavedashes per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rolls per Min"
+                }
+              },
+              "queryRef": "_Measures.Rolls per Min",
+              "nativeQueryRef": "Rolls per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Spotdodges per Min"
+                }
+              },
+              "queryRef": "_Measures.Spotdodges per Min",
+              "nativeQueryRef": "Spotdodges per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Missed Tech Rate"
+                }
+              },
+              "queryRef": "_Measures.Missed Tech Rate",
+              "nativeQueryRef": "Missed Tech Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Grab Success Rate"
+                }
+              },
+              "queryRef": "_Measures.Grab Success Rate",
+              "nativeQueryRef": "Grab Success Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Habits I control: wins vs losses'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

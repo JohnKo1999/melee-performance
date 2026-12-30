@@ -1,0 +1,58 @@
+table dim_opponent
+	lineageTag: f70f5cac-586d-5689-9bef-15935b98ee8a
+
+	column opponent_id
+		dataType: string
+		lineageTag: d76ac9c9-53fc-5418-9246-bf6f70f96900
+		summarizeBy: none
+		sourceColumn: opponent_id
+
+	column main_character
+		dataType: string
+		lineageTag: de185cf1-600d-5e1b-ac1a-d945389aa452
+		summarizeBy: none
+		sourceColumn: main_character
+
+	column games_played
+		dataType: int64
+		lineageTag: 2b6ecbe9-55dd-5a85-bbb8-30bddd15c3fc
+		summarizeBy: none
+		sourceColumn: games_played
+
+	column my_wins
+		dataType: int64
+		lineageTag: bb871023-020e-51e7-afd6-5e017f234680
+		summarizeBy: none
+		sourceColumn: my_wins
+
+	column first_played
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: df6c7e93-7ba4-55e0-b071-f787a0a23753
+		summarizeBy: none
+		sourceColumn: first_played
+
+	column last_played
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b1d5857f-f20d-59a5-93ce-59cc5c5d85a5
+		summarizeBy: none
+		sourceColumn: last_played
+
+	partition dim_opponent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "dim_opponent.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"opponent_id", type text},
+				        {"main_character", type text},
+				        {"games_played", Int64.Type},
+				        {"my_wins", Int64.Type},
+				        {"first_played", type date},
+				        {"last_played", type date}
+				    }, "en-US")
+				in
+				    Typed

@@ -1,0 +1,21 @@
+check_id,check_name,severity,table_name,failing_rows,examples,status,passed_flag,status_rank,run_at
+G01,"Each valid game has exactly 2 player rows (1 me, 1 opponent)",error,player_games,0,,pass,1,0,2026-12-29 16:28:04
+G02,Each valid game has exactly one winner,error,player_games,0,,pass,1,0,2026-12-29 16:28:04
+G03,Stocks remaining is between 0 and 4,error,player_games,0,,pass,1,0,2026-12-29 16:28:04
+G04,L-cancel rate is between 0 and 1 and equals success / attempts,error,player_games,0,,pass,1,0,2026-12-29 16:28:04
+G05,Deaths in the stocks table match the opponent's stocks taken (cross-table reconciliation),error,stocks,0,,pass,1,0,2026-12-29 16:28:04
+G06,A player loses at most 4 stocks per game,error,stocks,0,,pass,1,0,2026-12-29 16:28:04
+G07,Winner has stocks left unless the game ended by quit-out or timeout,error,player_games,0,,pass,1,0,2026-12-29 16:28:04
+G08,No duplicate games (same start time and opponent) among valid games,error,games,0,,pass,1,0,2026-12-29 16:28:04
+G09,Percent at death is between 0 and 999,warning,stocks,0,,pass,1,0,2026-12-29 16:28:04
+G10,Valid games last 30 s to 8 min (longer means a timeout or a timer setting),warning,games,0,,pass,1,0,2026-12-29 16:28:04
+G11,Damage dealt per minute is plausible (under 250%),warning,player_games,132,"0106a201445b/me, 01b63883b673/me, 0201895a94ec/me, 045f45f1650e/me, 073344ae7ede/me",warn,0,1,2026-12-29 16:28:04
+G12,Under 20% of in-scope replays excluded by cleaning rules,warning,games,0,"no_game_end, parse_error, too_short",pass,1,0,2026-12-29 16:28:04
+G13,Data is fresh: latest valid game is under 14 days old,warning,games,0,latest game: 2026-12-26,pass,1,0,2026-12-29 16:28:04
+P01,Practice minutes are between 1 and 960,error,practice_log,0,,pass,1,0,2026-12-29 16:28:04
+P02,Practice dates are not in the future,warning,practice_log,0,,pass,1,0,2026-12-29 16:28:04
+P03,Practice focus is one of the listed options,warning,practice_log,0,,pass,1,0,2026-12-29 16:28:04
+P04,Every row of the practice log workbook could be read,warning,input_issues,0,,pass,1,0,2026-12-29 16:28:04
+R01,Rating is between 0 and 4000,error,rating_history,0,,pass,1,0,2026-12-29 16:28:04
+R02,At most one rating per date,error,rating_history,0,,pass,1,0,2026-12-29 16:28:04
+R03,Rating dates are not in the future,warning,rating_history,0,,pass,1,0,2026-12-29 16:28:04

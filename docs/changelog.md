@@ -1,0 +1,53 @@
+# Changelog
+
+Record every change to metric definitions, cleaning rules, QA checks, or report layout,
+plus each review from a report user. Newest first.
+
+## v1.1: 2026-12-29
+Changed:   Two connect codes are read as one player; only Marth games count; replays parse in
+           parallel and only when new; opponent IDs use a secret key; check G12 ignores
+           out-of-scope replays; Power BI project generated in full by `build_pbip.py`.
+           Habits model now controls for match mode and groups rare opponents and stages.
+Why:       One code missed a second account, other characters mixed different skill levels,
+           and unkeyed opponent IDs could be matched to guessed connect codes.
+Impact:    Every number: the 5-game sample is replaced by the full history (see README).
+           All opponent IDs changed.
+Verified:  The original 5 sample games give identical stats before and after. All error-level
+           checks pass on 9,380 replays (4,302 valid). All 59 measures and
+           44 chart queries run in Power BI Desktop; totals match the exports. That test found and
+           fixed two rating measures whose variable names clashed with DAX functions.
+
+## v1.0: initial build
+
+**Pipeline**
+- Standard-library `.slp` parser (`pipeline/slp.py`); per-game, per-player and per-stock tables
+- Cleaning rules: rollback frames removed (last copy kept), Ice Climbers' Nana dropped,
+  non-1v1 / CPU / under-30-second / no-game-end / duplicate replays excluded, quit-outs flagged
+- Practice log and ranked rating read from `inputs/practice_log.xlsx`; unreadable rows logged
+- Opponent identities anonymised in the parser
+
+**Data model and QA**
+- PostgreSQL schema, reusable views (`my_games`, `v_weekly`) and a `pbi` star schema
+- 20 automated QA checks (`sql/03_qa_checks.sql`), including a cross-table reconciliation
+  of deaths vs. stocks taken; error-level failures block export
+- Tested the gate with a deliberately broken practice log: minutes over 960 and a duplicate
+  rating date both failed and blocked publishing; a future date, an unknown focus and an
+  unreadable date raised warnings
+
+**Reporting**
+- Power BI kit: 8 typed Power Query scripts, 52 DAX measures, theme, 4 page wireframes
+- Weekly Excel report driven by a week selector (INDEX/MATCH, COUNTIFS, SUMIFS)
+
+**Validation**
+- DAX smoke-test values computed independently in pandas; they match the SQL Wilson intervals
+- Excel report recalculated with zero formula errors; tested on a two-week dataset
+
+## Template for future entries
+
+```
+## v1.x: YYYY-MM-DD
+Changed:   what changed (metric / rule / check / page)
+Why:       the problem or the request (link the reconciliation row or user feedback)
+Impact:    which numbers move and by roughly how much
+Verified:  how you checked it (smoke test, QA run, reconciliation)
+```

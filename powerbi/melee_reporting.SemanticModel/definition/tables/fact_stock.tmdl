@@ -1,0 +1,64 @@
+table fact_stock
+	lineageTag: 96387f72-116a-5b56-80cf-47bf1b9e57e2
+
+	column game_id
+		dataType: string
+		isHidden
+		lineageTag: 3d6788be-7158-5e6b-9a49-45d58e06fa33
+		summarizeBy: none
+		sourceColumn: game_id
+
+	column victim
+		dataType: string
+		lineageTag: 2009c064-a177-572e-bfd6-2f3ab80981f6
+		summarizeBy: none
+		sourceColumn: victim
+
+	column stock_number
+		dataType: int64
+		lineageTag: ed52ef17-50a2-5220-b4d7-4530fa9845c5
+		summarizeBy: none
+		sourceColumn: stock_number
+
+	column percent_at_death
+		dataType: double
+		lineageTag: 8b12ead7-0584-5dc1-866c-4dea94328dda
+		summarizeBy: none
+		sourceColumn: percent_at_death
+
+	column stock_duration_s
+		dataType: double
+		lineageTag: 68005b0d-d22a-52c4-9cf6-dab7489b5007
+		summarizeBy: none
+		sourceColumn: stock_duration_s
+
+	column killed_by
+		dataType: string
+		lineageTag: 4a83c166-dc9d-51c8-b5d8-a0d10dce45e0
+		summarizeBy: none
+		sourceColumn: killed_by
+
+	column kill_move
+		dataType: string
+		lineageTag: c54ccc9b-9a9b-5900-b4fd-5b869d8b205f
+		summarizeBy: none
+		sourceColumn: kill_move
+
+	partition fact_stock = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "fact_stock.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"game_id", type text},
+				        {"victim", type text},
+				        {"stock_number", Int64.Type},
+				        {"percent_at_death", type number},
+				        {"stock_duration_s", type number},
+				        {"killed_by", type text},
+				        {"kill_move", type text}
+				    }, "en-US")
+				in
+				    Typed

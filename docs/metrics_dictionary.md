@@ -1,0 +1,109 @@
+# Metrics dictionary
+
+One definition per metric. Every report (Power BI, Excel, SQL) uses these. When a
+definition changes, update this file **and** `changelog.md` in the same commit.
+
+**Conventions**
+- **Ratio of sums, not average of ratios.** A rate across games is total numerator ÷ total
+  denominator, so a game with 2 L-cancel attempts doesn't count as much as one with 40.
+- **"Me" vs. "opponent":** stats are per player per game; `opp_` columns are the opponent's
+  value in the same game.
+- **Valid games only:** every metric except the Data Quality group uses games that passed
+  the cleaning rules (`games.is_valid`). With `character` set in `config.json` (currently
+  Marth), games where I played anyone else are out of scope (`other_character`).
+- **Kind:** *Result* = outcome; *Context* = describes how a game was won and is close to the
+  outcome itself, so don't treat it as a cause; *Controllable* = a habit you can change;
+  *Quality* = about the data, not the play.
+
+## Results
+
+| Metric | Definition | Formula | Source | Kind |
+|---|---|---|---|---|
+| Games | Valid 1v1 games | `COUNTROWS(fact_game)` | `my_games` | Result |
+| Win rate | Share of games won | wins ÷ games | `my_games.won` | Result |
+| Win rate 95% CI | Wilson score interval for the win rate | see `wilson_low/high` in `sql/02_views.sql` | | Result |
+| Win rate (min games) | Win rate, blank under 10 games | `IF(games >= 10, win rate)` | | Result |
+| Win rate last 30 days | Win rate in the 30 days ending on the **latest game** (not today) | `DATESINPERIOD` | | Result |
+| Win rate change | Last 30 days minus the 30 days before | | | Result |
+| Record | "wins–losses" | | | Result |
+| Opponent quit-outs | Games the opponent ended with L+R+A+Start; counted as my win | `SUM(opp_quit_flag)` | `games.quitter` | Result |
+
+**Winner rule:** the game's own placement data; for a quit-out, the player who did not quit;
+for a timeout or an older replay, most stocks remaining, then lower percent.
+
+## Sessions and game flow
+
+| Metric | Definition | Formula | Kind |
+|---|---|---|---|
+| Session | Consecutive games with no gap over 30 minutes between start times | `LAG` + running `SUM` in `my_games` | Context |
+| Game in session | 1 for the first game of a session, 2 for the next… (bucketed `10+`) | `ROW_NUMBER() OVER (PARTITION BY session_id)` | Context |
+| Games per session | games ÷ distinct sessions | | Context |
+| First stock rate | Share of games where the opponent lost the first stock | `took_first_stock` | Context |
+| Win rate when taking / losing first stock | Win rate split by who lost the first stock | | Context |
+
+## Neutral and punish (context, not causes)
+
+A **conversion (opening)** starts when a player takes damage and no punish is already running
+on them. It ends after they spend 45 frames (0.75 s) outside hitstun, tumble, knockdown,
+grabbed or thrown states without being hit again, or when they lose a stock.
+
+| Metric | Definition | Formula |
+|---|---|---|
+| Openings | Conversions I started | count |
+| Opening type | *Neutral win*: neither player was being punished. *Counter hit*: I was being punished and reversed it. *Trade*: both took damage on the same frame | |
+| Neutral win ratio | My neutral wins ÷ (mine + opponent's) | ratio of sums |
+| Damage per opening | Damage I dealt in conversions ÷ my openings | ratio of sums |
+| Openings per kill | My openings ÷ my kills | ratio of sums |
+| Opp damage per opening, opp openings per kill | The same, for the opponent | ratio of sums |
+
+## Execution and defense (controllable)
+
+| Metric | Definition | Formula |
+|---|---|---|
+| L-cancel rate | Successful L-cancels ÷ attempts, using the game's own L-cancel flag (one per aerial landing) | ratio of sums |
+| Button presses per min | New presses of A, B, X, Y, Z, L, R per minute of play (D-pad and Start excluded; stick movement not counted) | duration-weighted |
+| Wavedashes per min | Jumpsquat → airdodge within 8 frames → special landing within 10 frames | count ÷ minutes |
+| Wavelands | Airdodge → special landing with no jumpsquat (not on the dashboard; in `player_games`) | count |
+| Rolls / spot dodges per min | Entries into roll / spot-dodge states | count ÷ minutes |
+| Missed tech rate | Missed techs ÷ (missed + techs in place + tech rolls + wall techs) | ratio of sums |
+| Grab success rate | Opponent entering a grabbed state ÷ my grab attempts (standing + dash grab) | ratio of sums |
+
+## Stocks
+
+| Metric | Definition |
+|---|---|
+| Death | A stock lost (stock count drops) |
+| Kill | An opponent death within **4 s (240 frames)** of my last hit; otherwise counted as a self-destruct |
+| Kill move | The attacker's last landed move at the final hit before the death |
+| Percent at death | Victim's percent on the frame before the stock was lost |
+| Share of my deaths | Deaths to a move ÷ all my deaths in the current filter |
+| Stock duration | Seconds from the previous stock loss (or game start) to this one |
+
+## Practice and rating
+
+| Metric | Definition | Source |
+|---|---|---|
+| Practice hours | Sum of logged minutes ÷ 60 | Practice sheet |
+| Latest rating | Rating on the most recent date in the filter | Rating sheet |
+| Rating change | Latest rating − first rating in the filter | Rating sheet |
+| End-of-week rating | Last rating recorded in that Monday–Sunday week | `v_weekly` |
+
+## Data quality
+
+| Metric | Definition |
+|---|---|
+| Replays | All `.slp` files found, after de-duplication |
+| Valid replay share | Valid games ÷ replays. Low by design: doubles, other people's games and my other characters are out of scope |
+| Rollback frames removed | Duplicate netplay frames dropped (the last copy of each frame is kept) |
+| Checks passed / warning / failing | Results of `sql/03_qa_checks.sql`; failing = error-level check with failing rows |
+| Data status | "All checks passed", "Published with N warning(s)" or "QA errors" |
+
+## Known limitations
+
+- These are **my own implementations** of Slippi-style stats; values differ slightly from
+  Slippi Launcher. Differences are measured in `reconciliation.md`.
+- Damage is detected from percent increases, so self-damage (e.g. Link's bombs) is credited
+  to the opponent.
+- Character and stage are taken from the start of the game; a Sheik ↔ Zelda transformation
+  mid-game isn't tracked.
+- Session boundaries use a fixed 30-minute gap.

@@ -1,0 +1,217 @@
+// Melee Performance Reporting Suite: DAX measure library
+//
+// How to load all of these at once (Power BI Desktop, 2024 or later):
+//   1. Modeling > New table, and enter:   _Measures = ROW ( "x", BLANK () )
+//   2. Open DAX query view (left rail), paste this whole file, and click Run.
+//      The EVALUATE at the bottom is a smoke test: it should return one row per matchup.
+//   3. Click "Update model with changes" to save every measure into the model.
+//   4. Hide the column _Measures[x]. Set format strings from the table in powerbi/README.md.
+//
+// Ratio metrics are always ratios of sums (e.g. total L-cancel successes / total attempts),
+// never averages of per-game ratios, so a 2-attempt game can't weigh as much as a 40-attempt one.
+// Definitions match docs/metrics_dictionary.md.
+
+DEFINE
+
+    // ---------------------------------------------------------------- Results
+    MEASURE '_Measures'[Games] = COUNTROWS ( fact_game )
+    MEASURE '_Measures'[Wins] = SUM ( fact_game[won_flag] )
+    MEASURE '_Measures'[Losses] = [Games] - [Wins]
+    MEASURE '_Measures'[Record] =
+        IF ( [Games] > 0, FORMAT ( [Wins], "0" ) & "–" & FORMAT ( [Losses], "0" ) )
+    MEASURE '_Measures'[Win Rate] = DIVIDE ( [Wins], [Games] )
+
+    // 95% Wilson score interval: honest bounds on a win rate from a small sample
+    MEASURE '_Measures'[Win Rate CI Low] =
+        VAR n = [Games]
+        VAR p = [Win Rate]
+        VAR z = 1.96
+        RETURN
+            IF (
+                n > 0,
+                ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
+                    / ( 1 + z ^ 2 / n )
+            )
+    MEASURE '_Measures'[Win Rate CI High] =
+        VAR n = [Games]
+        VAR p = [Win Rate]
+        VAR z = 1.96
+        RETURN
+            IF (
+                n > 0,
+                ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
+                    / ( 1 + z ^ 2 / n )
+            )
+
+    // Hides win rates built on too few games (used in the matchup x stage matrix)
+    MEASURE '_Measures'[Min Games Threshold] = 10
+    MEASURE '_Measures'[Win Rate (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+    MEASURE '_Measures'[Sample Size Note] =
+        "Based on " & FORMAT ( [Games], "#,0" ) & " games"
+
+    // Rolling 30 days, anchored on the latest game (not today) so stale data still shows
+    MEASURE '_Measures'[Last Game Date] =
+        CALCULATE ( MAX ( fact_game[game_date] ), REMOVEFILTERS ( dim_date ) )
+    MEASURE '_Measures'[Games Last 30 Days] =
+        VAR LastGame = [Last Game Date]
+        RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+    MEASURE '_Measures'[Win Rate Last 30 Days] =
+        VAR LastGame = [Last Game Date]
+        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+    MEASURE '_Measures'[Win Rate Prior 30 Days] =
+        VAR LastGame = [Last Game Date]
+        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 30, -30, DAY ) )
+    MEASURE '_Measures'[Win Rate Change vs Prior 30 Days] =
+        VAR Curr = [Win Rate Last 30 Days]
+        VAR Prev = [Win Rate Prior 30 Days]
+        RETURN IF ( NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ), Curr - Prev )
+
+    // ---------------------------------------------------------------- Sessions & game flow
+    MEASURE '_Measures'[Sessions] = DISTINCTCOUNT ( fact_game[session_id] )
+    MEASURE '_Measures'[Games per Session] = DIVIDE ( [Games], [Sessions] )
+    MEASURE '_Measures'[First Stock Rate] =
+        DIVIDE ( SUM ( fact_game[took_first_stock_flag] ), COUNT ( fact_game[took_first_stock_flag] ) )
+    MEASURE '_Measures'[Win Rate When Taking First Stock] =
+        CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 1 )
+    MEASURE '_Measures'[Win Rate When Losing First Stock] =
+        CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 0 )
+    MEASURE '_Measures'[Opponent Quit-outs] = SUM ( fact_game[opp_quit_flag] )
+
+    // ---------------------------------------------------------------- Neutral & punish
+    // Outcome-style stats: they describe HOW games are won, so read them as context,
+    // not as causes of winning.
+    MEASURE '_Measures'[Neutral Win Ratio] =
+        DIVIDE (
+            SUM ( fact_game[neutral_wins] ),
+            SUM ( fact_game[neutral_wins] ) + SUM ( fact_game[opp_neutral_wins] )
+        )
+    MEASURE '_Measures'[Damage per Opening] =
+        DIVIDE ( SUM ( fact_game[damage_dealt] ), SUM ( fact_game[openings] ) )
+    MEASURE '_Measures'[Opp Damage per Opening] =
+        DIVIDE ( SUM ( fact_game[damage_taken] ), SUM ( fact_game[opp_openings] ) )
+    MEASURE '_Measures'[Openings per Kill] =
+        DIVIDE ( SUM ( fact_game[openings] ), SUM ( fact_game[kills] ) )
+    MEASURE '_Measures'[Opp Openings per Kill] =
+        DIVIDE ( SUM ( fact_game[opp_openings] ), SUM ( fact_game[deaths_to_opponent] ) )
+
+    // ---------------------------------------------------------------- Execution (controllable)
+    MEASURE '_Measures'[L-Cancel Rate] =
+        DIVIDE (
+            SUM ( fact_game[l_cancel_success] ),
+            SUM ( fact_game[l_cancel_success] ) + SUM ( fact_game[l_cancel_fail] )
+        )
+    MEASURE '_Measures'[Button Presses per Min] =
+        DIVIDE (
+            SUMX ( fact_game, fact_game[button_presses_per_min] * fact_game[duration_s] ),
+            SUM ( fact_game[duration_s] )
+        )
+    MEASURE '_Measures'[Wavedashes per Min] =
+        DIVIDE ( SUM ( fact_game[wavedashes] ), SUM ( fact_game[duration_s] ) / 60 )
+
+    // ---------------------------------------------------------------- Defense (controllable)
+    MEASURE '_Measures'[Rolls per Min] =
+        DIVIDE ( SUM ( fact_game[rolls] ), SUM ( fact_game[duration_s] ) / 60 )
+    MEASURE '_Measures'[Spotdodges per Min] =
+        DIVIDE ( SUM ( fact_game[spotdodges] ), SUM ( fact_game[duration_s] ) / 60 )
+    MEASURE '_Measures'[Missed Tech Rate] =
+        VAR Missed = SUM ( fact_game[missed_techs] )
+        VAR Teched = SUM ( fact_game[techs_in_place] ) + SUM ( fact_game[tech_rolls] ) + SUM ( fact_game[wall_techs] )
+        RETURN DIVIDE ( Missed, Missed + Teched )
+    MEASURE '_Measures'[Grab Success Rate] =
+        DIVIDE ( SUM ( fact_game[grabs_landed] ), SUM ( fact_game[grab_attempts] ) )
+
+    // ---------------------------------------------------------------- Stocks
+    MEASURE '_Measures'[Deaths] =
+        CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Me" )
+    MEASURE '_Measures'[Kills] =
+        CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Opponent", fact_stock[killed_by] = "opponent" )
+    MEASURE '_Measures'[Share of My Deaths] =
+        DIVIDE ( [Deaths], CALCULATE ( [Deaths], REMOVEFILTERS ( fact_stock[kill_move] ) ) )
+    MEASURE '_Measures'[Avg Death Percent] =
+        CALCULATE ( AVERAGE ( fact_stock[percent_at_death] ), fact_stock[victim] = "Me" )
+    MEASURE '_Measures'[Avg Kill Percent] =
+        CALCULATE (
+            AVERAGE ( fact_stock[percent_at_death] ),
+            fact_stock[victim] = "Opponent",
+            fact_stock[killed_by] = "opponent"
+        )
+    MEASURE '_Measures'[Avg Stock Duration (s)] =
+        CALCULATE ( AVERAGE ( fact_stock[stock_duration_s] ), fact_stock[victim] = "Me" )
+
+    // ---------------------------------------------------------------- Practice & rating
+    MEASURE '_Measures'[Practice Hours] = DIVIDE ( SUM ( fact_practice[minutes] ), 60 ) + 0
+    MEASURE '_Measures'[Latest Rating] =
+        VAR LatestDay = MAX ( fact_rating[snapshot_date] )
+        RETURN CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = LatestDay )
+    MEASURE '_Measures'[Rating Change] =
+        VAR EarliestDay = MIN ( fact_rating[snapshot_date] )
+        VAR StartRating = CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = EarliestDay )
+        RETURN IF ( NOT ISBLANK ( [Latest Rating] ), [Latest Rating] - StartRating )
+
+    // ---------------------------------------------------------------- Data quality
+    MEASURE '_Measures'[Replays] = COUNTROWS ( fact_replay )
+    MEASURE '_Measures'[Valid Replays] = SUM ( fact_replay[is_valid_flag] )
+    MEASURE '_Measures'[Excluded Replays] = [Replays] - [Valid Replays]
+    MEASURE '_Measures'[Valid Replay Share] = DIVIDE ( [Valid Replays], [Replays] )
+    MEASURE '_Measures'[Rollback Frames Removed] = SUM ( fact_replay[rollback_frames] )
+    MEASURE '_Measures'[Checks Passed] = SUM ( dq_results[passed_flag] )
+    MEASURE '_Measures'[Checks Warning] =
+        CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "warn" )
+    MEASURE '_Measures'[Checks Failing] =
+        CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "fail" )
+    MEASURE '_Measures'[Last Refresh] = MAX ( dq_results[run_at] )
+    MEASURE '_Measures'[Data Status] =
+        SWITCH (
+            TRUE (),
+            [Checks Failing] > 0, "QA errors: numbers may be wrong",
+            [Checks Warning] > 0, "Published with " & [Checks Warning] & " warning(s)",
+            "All checks passed"
+        )
+
+    // ---------------------------------------------------------------- Report helpers
+    // Limits and colours used by single visuals, so the pages need no hand-set filters
+    MEASURE '_Measures'[Deaths (Top 8 Moves)] =
+        IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Deaths] ) <= 8, [Deaths] )
+    MEASURE '_Measures'[Kills (Top 8 Moves)] =
+        IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Kills] ) <= 8, [Kills] )
+    MEASURE '_Measures'[Repeat Opponent Games] =
+        IF ( [Games] >= [Min Games Threshold], [Games] )
+    MEASURE '_Measures'[Repeat Opponent Record] =
+        IF ( [Games] >= [Min Games Threshold], [Record] )
+    MEASURE '_Measures'[Repeat Opponent Win Rate] =
+        IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+    MEASURE '_Measures'[Win Rate Color] =
+        // Compared with my average for the current filters: a fixed scale paints nearly
+        // every cell the same colour when most win rates are high
+        VAR w = [Win Rate (Min Games)]
+        VAR gap = w - CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( w ), BLANK (),
+                gap < -0.10, "#F6B5B5",
+                gap < -0.03, "#FBDADA",
+                gap <= 0.03, "#EFEFEF",
+                gap <= 0.10, "#D3E5F9",
+                "#A7CBF3"
+            )
+    MEASURE '_Measures'[Check Status Color] =
+        SWITCH (
+            SELECTEDVALUE ( dq_results[status] ),
+            "pass", "#0A7A1C",
+            "warn", "#8A5A00",
+            "fail", "#B3261E"
+        )
+
+// Smoke test: one row per opponent character
+EVALUATE
+SUMMARIZECOLUMNS (
+    fact_game[opp_char],
+    "Games", [Games],
+    "Record", [Record],
+    "Win Rate", [Win Rate],
+    "CI Low", [Win Rate CI Low],
+    "L-Cancel Rate", [L-Cancel Rate],
+    "Avg Death %", [Avg Death Percent]
+)

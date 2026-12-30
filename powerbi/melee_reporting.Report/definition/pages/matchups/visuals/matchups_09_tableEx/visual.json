@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "matchups_09_tableEx",
+  "position": {
+    "x": 844,
+    "y": 432,
+    "z": 9000,
+    "height": 272,
+    "width": 416,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_opponent"
+                    }
+                  },
+                  "Property": "opponent_id"
+                }
+              },
+              "queryRef": "dim_opponent.opponent_id",
+              "nativeQueryRef": "Opponent",
+              "displayName": "Opponent"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_opponent"
+                    }
+                  },
+                  "Property": "main_character"
+                }
+              },
+              "queryRef": "dim_opponent.main_character",
+              "nativeQueryRef": "Main",
+              "displayName": "Main"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Repeat Opponent Games"
+                }
+              },
+              "queryRef": "_Measures.Repeat Opponent Games",
+              "nativeQueryRef": "Games",
+              "displayName": "Games"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Repeat Opponent Record"
+                }
+              },
+              "queryRef": "_Measures.Repeat Opponent Record",
+              "nativeQueryRef": "Record",
+              "displayName": "Record"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Repeat Opponent Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Repeat Opponent Win Rate",
+              "nativeQueryRef": "Win rate",
+              "displayName": "Win rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Repeat Opponent Games"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Repeat opponents (10+ games)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

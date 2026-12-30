@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table _Measures
+ref table dim_date
+ref table dim_opponent
+ref table dq_results
+ref table fact_game
+ref table fact_practice
+ref table fact_rating
+ref table fact_replay
+ref table fact_stock
