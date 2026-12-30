@@ -35,8 +35,9 @@ between wins and losses?*
 - **Two habits stand out in wins: landing grabs and wavedashing.** I win 97% of games where 80%+ of
   my grabs connect and 70% where under 40% do. L-cancel rate shows no clear link, and against Fox alone neither does wavedashing. These are
   associations, not proof of cause: stronger opponents make both harder.
-- **The first half of 2026 was a real dip**, 87% against 91% the rest of the time. Matchups, stages
-  and rematches don't explain it: see
+- **My win rate dipped in the first half of 2026, and the reason is unclear:** 87% against 91% the
+  rest of the time. Matchups, stages and rematches don't explain it. It could be variance or stronger
+  opponents, but replays hold no opponent ratings: see
   [this memo](reports/memos/2026-12-29_early_2026_dip.md).
 
 ![Overview page](powerbi/screenshots/1_overview.png)
