@@ -1,5 +1,5 @@
 """
-Generate the complete Power BI project (model + 4 report pages) from the files in this folder.
+Generate the complete Power BI project (model + 5 report pages) from the files in this folder.
 
     python powerbi/build_pbip.py --path-only   after cloning or moving the project
     python powerbi/build_pbip.py      ->  powerbi/melee_reporting.pbip   (double-click to open)
@@ -7,7 +7,7 @@ Generate the complete Power BI project (model + 4 report pages) from the files i
 Sources: queries/*.pq (tables), measures.dax (measures), melee_theme.json (theme), and PAGES
 below (layout). Rerun it only when one of those changes, with Power BI closed: it overwrites
 melee_reporting.SemanticModel/ and melee_reporting.Report/, including edits saved from
-Power BI Desktop. A normal weekly refresh does not need it.
+Power BI Desktop. A normal data refresh does not need it.
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ M_TYPES = {"type text": "string", "Int64.Type": "int64", "type number": "double"
            "type date": "dateTime", "type datetime": "dateTime",
            "type datetimezone": "dateTime", "type logical": "boolean"}
 RELATIONSHIPS = [  # many side, one side
-    ("fact_game.game_date", "dim_date.date"), ("fact_practice.entry_date", "dim_date.date"),
-    ("fact_rating.snapshot_date", "dim_date.date"), ("fact_replay.replay_date", "dim_date.date"),
+    ("fact_game.game_date", "dim_date.date"), ("fact_practice.practice_date", "dim_date.date"),
+    ("fact_replay.replay_date", "dim_date.date"),
     ("fact_game.opponent_id", "dim_opponent.opponent_id"), ("fact_stock.game_id", "fact_game.game_id"),
 ]
 SORT_BY = {("dim_date", "weekday_name"): "weekday_num", ("dim_date", "month_name"): "month_start"}
@@ -40,13 +40,13 @@ FORMATS = {
           "Win Rate Last 30 Days", "Win Rate Prior 30 Days", "First Stock Rate",
           "Win Rate When Taking First Stock", "Win Rate When Losing First Stock",
           "Neutral Win Ratio", "L-Cancel Rate", "Missed Tech Rate", "Grab Success Rate",
-          "Share of My Deaths", "Valid Replay Share", "Repeat Opponent Win Rate"],
+          "Share of My Deaths", "Valid Replay Share", "Repeat Opponent Win Rate",
+          "Unranked Win Rate", "Time in Game Share"],
     "+0.0%;-0.0%;0.0%": ["Win Rate Change vs Prior 30 Days"],
     ONE: ["Damage per Opening", "Opp Damage per Opening", "Openings per Kill",
           "Opp Openings per Kill", "Button Presses per Min", "Wavedashes per Min",
           "Rolls per Min", "Spotdodges per Min", "Avg Death Percent", "Avg Kill Percent",
-          "Avg Stock Duration (s)", "Games per Session", "Practice Hours", "Latest Rating"],
-    "+0.0;-0.0;0.0": ["Rating Change"],
+          "Avg Stock Duration (s)", "Games per Session", "Unranked Hours"],
     "yyyy-mm-dd hh:nn": ["Last Refresh"], "yyyy-mm-dd": ["Last Game Date"],
 }
 TEXT_MEASURES = {"Record", "Sample Size Note", "Data Status", "Win Rate Color", "Check Status Color",
@@ -279,7 +279,7 @@ PAGES = [
         card((438, 142, 197, 90), "Win rate", "[Win Rate]"),
         card((647, 142, 197, 90), "Last 30 days", "[Win Rate Last 30 Days]"),
         card((856, 142, 197, 90), "vs prior 30 days", "[Win Rate Change vs Prior 30 Days]"),
-        card((1065, 142, 195, 90), "Practice hours", "[Practice Hours]"),
+        card((1065, 142, 195, 90), "Sessions", "[Sessions]"),
         visual("lineChart", (20, 242, 820, 226), "Win rate by month, with 95% interval",
                {"Category": ["dim_date.month_start"], "Y": ["[Win Rate]", *CI],
                 "Tooltips": ["[Games]", "[Record]"]}, percent_axis()),
@@ -295,6 +295,34 @@ PAGES = [
                {"Category": ["dim_date.month_start"], "Y": ["[Win Rate (Min Games)]"],
                 "Series": [("fact_game.match_mode", "Match mode")],
                 "Tooltips": ["[Games]", *CI]}, percent_axis()),
+    ]),
+    ("practice", "Unranked Practice", [
+        header("Unranked Practice", "how long did I play each day?"),
+        slicer((20, 68, 420, 64), "Date range", "dim_date.date", "Between"),
+        text((452, 68, 808, 64), [
+            ("Measured from replay timestamps: first game to last, including queue time. A break over "
+             "30 minutes starts a new session. Marth games only.", BODY)]),
+        card((20, 142, 197, 90), "Practice days", "[Practice Days]"),
+        card((229, 142, 197, 90), "Total hours", "[Unranked Hours]"),
+        card((438, 142, 197, 90), "Minutes per day", "[Minutes per Practice Day]"),
+        card((647, 142, 197, 90), "Longest day (min)", "[Longest Day (min)]"),
+        card((856, 142, 197, 90), "Games", "[Unranked Games]"),
+        card((1065, 142, 195, 90), "Time spent in games", "[Time in Game Share]"),
+        visual("clusteredColumnChart", (20, 242, 1240, 220), "Unranked minutes per day",
+               {"Category": ["dim_date.date"], "Y": ["[Unranked Minutes]"],
+                "Tooltips": ["[Unranked Games]", "[Unranked Sessions]", "[Unranked Win Rate]"]}, no_legend()),
+        visual("clusteredColumnChart", (20, 472, 380, 232), "Hours per month",
+               {"Category": ["dim_date.month_start"], "Y": ["[Unranked Hours]"],
+                "Tooltips": ["[Practice Days]", "[Unranked Games]"]}, no_legend()),
+        visual("clusteredColumnChart", (412, 472, 340, 232), "Win rate by length of day",
+               {"Category": [("fact_practice.day_length", "Length of day")], "Y": ["[Unranked Win Rate]"],
+                "Tooltips": ["[Practice Days]", "[Unranked Games]"]}, labels(no_legend(percent_axis())),
+               sort=("fact_practice.day_length", "Ascending")),
+        visual("tableEx", (764, 472, 496, 232), "Every practice day",
+               {"Values": [("fact_practice.practice_date", "Date"), ("[Unranked Minutes]", "Minutes"),
+                           ("[Unranked Sessions]", "Sessions"), ("[Unranked Games]", "Games"),
+                           ("[Unranked Win Rate]", "Win rate")]}, NO_TOTAL,
+               sort=("fact_practice.practice_date", "Descending")),
     ]),
     ("matchups", "Matchups & Stages", [
         header("Matchups & Stages", "where do I win and lose, and how do I die?"), *slicers(),

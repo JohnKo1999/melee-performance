@@ -1,20 +1,20 @@
 # Requirements: Melee Performance Reporting Suite
 
-*Version 1.0 · Owner: me · Status: built (see changelog.md)*
+*Version 1.3 · Owner: me · Status: built (see changelog.md)*
 
 ## Purpose
 
-Give a competitive Melee player a weekly, trustworthy view of results and the habits behind
-them, so practice time goes where it matters. Replace ad-hoc checking of Slippi Launcher
+Turn two years of replay files into a trustworthy view of how much unranked I played each day,
+the results, and the habits behind them. Replace ad-hoc checking of Slippi Launcher
 game by game.
 
 ## Users and their questions
 
 | User | Questions | Where answered |
 |---|---|---|
-| **Player** (primary) | Am I improving? Which matchups and stages are weakest? Do I get worse late in a session? What kills me? | Power BI: Overview, Matchups & Stages · Weekly Excel report |
+| **Player** (primary) | How long did I play unranked on each day? Do longer days go worse? | Power BI: Unranked Practice · Excel report, *Unranked by day* sheet |
+| **Player** | Am I improving? Which matchups and stages are weakest? Do I get worse late in a session? What kills me? | Power BI: Overview, Matchups & Stages · Weekly Excel report |
 | **Player, as coach of themself** | Which controllable habits (L-cancelling, rolling, tech choices) differ between wins and losses? | Power BI: Habits & Execution · `analysis/model.py` |
-| **Practice partner / second user** *(add when onboarded)* | Same questions for their replays; a shareable one-page weekly summary | Weekly Excel report |
 | **Analyst** (me, maintaining it) | Is this week's data complete and correct before anyone reads it? | Power BI: Data Quality · QA gate in `refresh.py` |
 
 ## Data sources
@@ -22,8 +22,6 @@ game by game.
 | Source | Owner | Refresh | Notes |
 |---|---|---|---|
 | Slippi replay files (`.slp`) | written automatically by Slippi | every game | Netplay rollback, quit-outs, crashes and duplicates must be handled |
-| Practice log (`inputs/practice_log.xlsx`, Practice sheet) | player, by hand | after each session | Validated on entry and again by QA checks |
-| Ranked rating (`inputs/practice_log.xlsx`, Rating sheet) | player, by hand | at least weekly | One row per date |
 
 ## Metrics (v1)
 
@@ -32,12 +30,12 @@ Sessions: games per session, win rate by game number in session · Game flow: fi
 rate and win rate after it · Neutral and punish (context): neutral win ratio, damage per
 opening, openings per kill · Execution and defense (controllable): L-cancel rate, button
 presses per minute, wavedashes / rolls / spot dodges per minute, missed-tech rate, grab
-success · Stocks: kill moves for and against, percent at death · Practice hours, rating.
+success · Stocks: kill moves for and against, percent at death · Unranked time per day.
 Full definitions: `metrics_dictionary.md`.
 
 ## Deliverables
 
-1. Power BI report, 4 pages: Overview, Matchups & Stages, Habits & Execution, Data Quality
+1. Power BI report, 5 pages: Overview, Unranked Practice, Matchups & Stages, Habits & Execution, Data Quality
 2. Weekly Excel report (`reports/weekly_report.xlsx`), selectable week
 3. Ad-hoc analysis memos (`reports/memos/`), including at least one anomaly investigation
 
@@ -54,6 +52,7 @@ Full definitions: `metrics_dictionary.md`.
 
 ## Out of scope (v1)
 
+Hand-logged practice, ranked rating and reviews by other players ·
 Games where I played a character other than Marth · games without my connect codes ·
 Doubles · tournament bracket data (start.gg) · frame-level visualisations (hit locations,
 positions) · real-time updates during play.
@@ -61,7 +60,7 @@ positions) · real-time updates during play.
 ## Acceptance checks
 
 - [x] Refresh runs end to end on the full replay history
-- [x] All error-level QA checks pass; warnings explained in the weekly notes
+- [x] All error-level QA checks pass; warnings explained in the README
+- [x] Daily unranked time covers the full history without manual entry
 - [x] Stats reconciled against Slippi's own library (`reconciliation.md`), with differences explained
 - [x] Power BI values match the expected table in `powerbi/README.md`
-- [ ] A second user has reviewed the report and their feedback is logged in `changelog.md`

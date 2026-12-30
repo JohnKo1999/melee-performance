@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "data_quality_11_columnChart",
   "position": {
     "x": 852,
@@ -27,26 +27,7 @@
                 }
               },
               "queryRef": "dim_date.month_start",
-              "nativeQueryRef": "month_start",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_replay"
-                    }
-                  },
-                  "Property": "status"
-                }
-              },
-              "queryRef": "fact_replay.status",
-              "nativeQueryRef": "status"
+              "nativeQueryRef": "month_start"
             }
           ]
         },
@@ -65,6 +46,24 @@
               },
               "queryRef": "_Measures.Replays",
               "nativeQueryRef": "Replays"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_replay"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "fact_replay.status",
+              "nativeQueryRef": "status"
             }
           ]
         }

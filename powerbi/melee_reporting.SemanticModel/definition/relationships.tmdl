@@ -2,12 +2,8 @@ relationship 993d58cf-800f-5a1d-b488-df62ad80ae78
 	fromColumn: fact_game.game_date
 	toColumn: dim_date.date
 
-relationship 2ea180e6-5ed8-5ed1-94cf-ba04a3c8941e
-	fromColumn: fact_practice.entry_date
-	toColumn: dim_date.date
-
-relationship 2c8ce073-a056-5cfc-bc6c-6e88476c3404
-	fromColumn: fact_rating.snapshot_date
+relationship bd178864-a7eb-5688-9d50-16cfe31eb659
+	fromColumn: fact_practice.practice_date
 	toColumn: dim_date.date
 
 relationship ec868822-1eee-5aa4-8a26-4985b8764e32
@@ -21,4 +17,3 @@ relationship f6a56191-8826-5a39-971e-bdf8f7239bac
 relationship 5fc4ebbe-30ec-5245-8c7b-c8a4db8f4c50
 	fromColumn: fact_stock.game_id
 	toColumn: fact_game.game_id
-

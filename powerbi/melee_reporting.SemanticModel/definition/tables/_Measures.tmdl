@@ -1,368 +1,444 @@
 table _Measures
 	lineageTag: 72716afa-2e9b-5527-808c-374e2066e80d
 
-	measure Games = COUNTROWS ( fact_game )
+	measure 'Games' =
+				COUNTROWS ( fact_game )
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: 39f81455-d241-5d9e-8373-0811fb24a82a
 
-	measure Wins = SUM ( fact_game[won_flag] )
+	measure 'Wins' =
+				SUM ( fact_game[won_flag] )
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: b02581e5-2893-5603-8dc0-f80c3c7952e0
 
-	measure Losses = [Games] - [Wins]
+	measure 'Losses' =
+				[Games] - [Wins]
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: 0ff411fe-1f52-5421-9d69-42d7b0549316
 
-	measure Record = IF ( [Games] > 0, FORMAT ( [Wins], "0" ) & "–" & FORMAT ( [Losses], "0" ) )
+	measure 'Record' =
+				IF ( [Games] > 0, FORMAT ( [Wins], "0" ) & "–" & FORMAT ( [Losses], "0" ) )
 		displayFolder: Results
 		lineageTag: 43b997e8-ebba-552c-8b2f-cdd8f4504983
 
-	measure 'Win Rate' = DIVIDE ( [Wins], [Games] )
+	measure 'Win Rate' =
+				DIVIDE ( [Wins], [Games] )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: b46a7817-8045-5110-a36a-221db16c8d94
 
 	measure 'Win Rate CI Low' =
-			VAR n = [Games]
-			VAR p = [Win Rate]
-			VAR z = 1.96
-			RETURN
-			    IF (
-			        n > 0,
-			        ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
-			            / ( 1 + z ^ 2 / n )
-			    )
+				VAR n = [Games]
+				VAR p = [Win Rate]
+				VAR z = 1.96
+				RETURN
+				    IF (
+				        n > 0,
+				        ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
+				            / ( 1 + z ^ 2 / n )
+				    )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: 41a5f4e7-6d62-5fc0-aea2-34f9caf1cf67
 
 	measure 'Win Rate CI High' =
-			VAR n = [Games]
-			VAR p = [Win Rate]
-			VAR z = 1.96
-			RETURN
-			    IF (
-			        n > 0,
-			        ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
-			            / ( 1 + z ^ 2 / n )
-			    )
+				VAR n = [Games]
+				VAR p = [Win Rate]
+				VAR z = 1.96
+				RETURN
+				    IF (
+				        n > 0,
+				        ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ) )
+				            / ( 1 + z ^ 2 / n )
+				    )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: b4dfb01d-9c56-5239-8470-1f2b99906510
 
-	measure 'Min Games Threshold' = 10
+	measure 'Min Games Threshold' =
+				10
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: e34c52ad-2a81-5790-9fc0-fc2f2a83784a
 
-	measure 'Win Rate (Min Games)' = IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+	measure 'Win Rate (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Win Rate] )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: 65ff2be3-7a44-58b4-865f-06b6b0c74a6a
 
-	measure 'Sample Size Note' = "Based on " & FORMAT ( [Games], "#,0" ) & " games"
+	measure 'Sample Size Note' =
+				"Based on " & FORMAT ( [Games], "#,0" ) & " games"
 		displayFolder: Results
 		lineageTag: b8fe233e-2ff6-5dfc-af28-707a39fe55ef
 
-	measure 'Last Game Date' = CALCULATE ( MAX ( fact_game[game_date] ), REMOVEFILTERS ( dim_date ) )
+	measure 'Last Game Date' =
+				CALCULATE ( MAX ( fact_game[game_date] ), REMOVEFILTERS ( dim_date ) )
 		formatString: yyyy-mm-dd
 		displayFolder: Results
 		lineageTag: 56e8d198-1cba-54f4-95f5-d8dce0885e6e
 
 	measure 'Games Last 30 Days' =
-			VAR LastGame = [Last Game Date]
-			RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+				VAR LastGame = [Last Game Date]
+				RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: c06fe9f8-6846-5433-a544-eae004b96b56
 
 	measure 'Win Rate Last 30 Days' =
-			VAR LastGame = [Last Game Date]
-			RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+				VAR LastGame = [Last Game Date]
+				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: 48be347a-7f80-53e1-a0d8-3dbcd9f11eaf
 
 	measure 'Win Rate Prior 30 Days' =
-			VAR LastGame = [Last Game Date]
-			RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 30, -30, DAY ) )
+				VAR LastGame = [Last Game Date]
+				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 30, -30, DAY ) )
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: d676af83-bdcf-5f6a-8ab3-a3d3962fe437
 
 	measure 'Win Rate Change vs Prior 30 Days' =
-			VAR Curr = [Win Rate Last 30 Days]
-			VAR Prev = [Win Rate Prior 30 Days]
-			RETURN IF ( NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ), Curr - Prev )
+				VAR Curr = [Win Rate Last 30 Days]
+				VAR Prev = [Win Rate Prior 30 Days]
+				RETURN IF ( NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ), Curr - Prev )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Results
 		lineageTag: 21096c3e-93b6-5972-a171-1cdf2821795c
 
-	measure Sessions = DISTINCTCOUNT ( fact_game[session_id] )
+	measure 'Sessions' =
+				DISTINCTCOUNT ( fact_game[session_id] )
 		formatString: #,0
 		displayFolder: Sessions & game flow
 		lineageTag: c4284559-202d-51ce-92e3-4c3127732376
 
-	measure 'Games per Session' = DIVIDE ( [Games], [Sessions] )
+	measure 'Games per Session' =
+				DIVIDE ( [Games], [Sessions] )
 		formatString: 0.0
 		displayFolder: Sessions & game flow
 		lineageTag: 9ee135d4-fff2-51ab-a255-a8615ebe7575
 
-	measure 'First Stock Rate' = DIVIDE ( SUM ( fact_game[took_first_stock_flag] ), COUNT ( fact_game[took_first_stock_flag] ) )
+	measure 'First Stock Rate' =
+				DIVIDE ( SUM ( fact_game[took_first_stock_flag] ), COUNT ( fact_game[took_first_stock_flag] ) )
 		formatString: 0.0%
 		displayFolder: Sessions & game flow
 		lineageTag: e65966d5-4b17-5d4b-addb-beb9d7a26c1b
 
-	measure 'Win Rate When Taking First Stock' = CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 1 )
+	measure 'Win Rate When Taking First Stock' =
+				CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 1 )
 		formatString: 0.0%
 		displayFolder: Sessions & game flow
 		lineageTag: 44c21ccc-1d2e-5d88-bd34-54e9f1e611c1
 
-	measure 'Win Rate When Losing First Stock' = CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 0 )
+	measure 'Win Rate When Losing First Stock' =
+				CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 0 )
 		formatString: 0.0%
 		displayFolder: Sessions & game flow
 		lineageTag: 6da203a7-2eb4-5b01-8f1a-a574a7e8eb1b
 
-	measure 'Opponent Quit-outs' = SUM ( fact_game[opp_quit_flag] )
+	measure 'Opponent Quit-outs' =
+				SUM ( fact_game[opp_quit_flag] )
 		formatString: #,0
 		displayFolder: Sessions & game flow
 		lineageTag: 7e35f27f-c63c-5118-93e3-93efd413253a
 
 	measure 'Neutral Win Ratio' =
-			DIVIDE (
-			    SUM ( fact_game[neutral_wins] ),
-			    SUM ( fact_game[neutral_wins] ) + SUM ( fact_game[opp_neutral_wins] )
-			)
+				DIVIDE (
+				    SUM ( fact_game[neutral_wins] ),
+				    SUM ( fact_game[neutral_wins] ) + SUM ( fact_game[opp_neutral_wins] )
+				)
 		formatString: 0.0%
 		displayFolder: Neutral & punish
 		lineageTag: c19727de-a9da-51ab-9592-af81f0ccd8a6
 
-	measure 'Damage per Opening' = DIVIDE ( SUM ( fact_game[damage_dealt] ), SUM ( fact_game[openings] ) )
+	measure 'Damage per Opening' =
+				DIVIDE ( SUM ( fact_game[damage_dealt] ), SUM ( fact_game[openings] ) )
 		formatString: 0.0
 		displayFolder: Neutral & punish
 		lineageTag: 337331f5-1051-5663-8d2d-567aa927aa31
 
-	measure 'Opp Damage per Opening' = DIVIDE ( SUM ( fact_game[damage_taken] ), SUM ( fact_game[opp_openings] ) )
+	measure 'Opp Damage per Opening' =
+				DIVIDE ( SUM ( fact_game[damage_taken] ), SUM ( fact_game[opp_openings] ) )
 		formatString: 0.0
 		displayFolder: Neutral & punish
 		lineageTag: fe772cab-6c02-5f35-a62c-4a4230aa1e62
 
-	measure 'Openings per Kill' = DIVIDE ( SUM ( fact_game[openings] ), SUM ( fact_game[kills] ) )
+	measure 'Openings per Kill' =
+				DIVIDE ( SUM ( fact_game[openings] ), SUM ( fact_game[kills] ) )
 		formatString: 0.0
 		displayFolder: Neutral & punish
 		lineageTag: f7214571-54d3-5676-b9fa-3056708e5772
 
-	measure 'Opp Openings per Kill' = DIVIDE ( SUM ( fact_game[opp_openings] ), SUM ( fact_game[deaths_to_opponent] ) )
+	measure 'Opp Openings per Kill' =
+				DIVIDE ( SUM ( fact_game[opp_openings] ), SUM ( fact_game[deaths_to_opponent] ) )
 		formatString: 0.0
 		displayFolder: Neutral & punish
 		lineageTag: 31a2d9fb-772a-51e0-9628-c0439e9e347c
 
 	measure 'L-Cancel Rate' =
-			DIVIDE (
-			    SUM ( fact_game[l_cancel_success] ),
-			    SUM ( fact_game[l_cancel_success] ) + SUM ( fact_game[l_cancel_fail] )
-			)
+				DIVIDE (
+				    SUM ( fact_game[l_cancel_success] ),
+				    SUM ( fact_game[l_cancel_success] ) + SUM ( fact_game[l_cancel_fail] )
+				)
 		formatString: 0.0%
 		displayFolder: Execution (controllable)
 		lineageTag: bf7fe5b1-02b4-570e-abb9-faa060eb4afc
 
 	measure 'Button Presses per Min' =
-			DIVIDE (
-			    SUMX ( fact_game, fact_game[button_presses_per_min] * fact_game[duration_s] ),
-			    SUM ( fact_game[duration_s] )
-			)
+				DIVIDE (
+				    SUMX ( fact_game, fact_game[button_presses_per_min] * fact_game[duration_s] ),
+				    SUM ( fact_game[duration_s] )
+				)
 		formatString: 0.0
 		displayFolder: Execution (controllable)
 		lineageTag: 40a339c8-d5eb-5248-8a4d-daea7afc1f47
 
-	measure 'Wavedashes per Min' = DIVIDE ( SUM ( fact_game[wavedashes] ), SUM ( fact_game[duration_s] ) / 60 )
+	measure 'Wavedashes per Min' =
+				DIVIDE ( SUM ( fact_game[wavedashes] ), SUM ( fact_game[duration_s] ) / 60 )
 		formatString: 0.0
 		displayFolder: Execution (controllable)
 		lineageTag: f9107d01-dedf-52df-ab4e-9aa71b1efddc
 
-	measure 'Rolls per Min' = DIVIDE ( SUM ( fact_game[rolls] ), SUM ( fact_game[duration_s] ) / 60 )
+	measure 'Rolls per Min' =
+				DIVIDE ( SUM ( fact_game[rolls] ), SUM ( fact_game[duration_s] ) / 60 )
 		formatString: 0.0
 		displayFolder: Defense (controllable)
 		lineageTag: aa11880b-16e8-5d60-bfc2-eb1d900fa2c7
 
-	measure 'Spotdodges per Min' = DIVIDE ( SUM ( fact_game[spotdodges] ), SUM ( fact_game[duration_s] ) / 60 )
+	measure 'Spotdodges per Min' =
+				DIVIDE ( SUM ( fact_game[spotdodges] ), SUM ( fact_game[duration_s] ) / 60 )
 		formatString: 0.0
 		displayFolder: Defense (controllable)
 		lineageTag: fd582ff7-43db-5ae2-a3ab-1caf4ac06199
 
 	measure 'Missed Tech Rate' =
-			VAR Missed = SUM ( fact_game[missed_techs] )
-			VAR Teched = SUM ( fact_game[techs_in_place] ) + SUM ( fact_game[tech_rolls] ) + SUM ( fact_game[wall_techs] )
-			RETURN DIVIDE ( Missed, Missed + Teched )
+				VAR Missed = SUM ( fact_game[missed_techs] )
+				VAR Teched = SUM ( fact_game[techs_in_place] ) + SUM ( fact_game[tech_rolls] ) + SUM ( fact_game[wall_techs] )
+				RETURN DIVIDE ( Missed, Missed + Teched )
 		formatString: 0.0%
 		displayFolder: Defense (controllable)
 		lineageTag: 3ea9dd2b-57b3-53bc-bb38-87b577d711ff
 
-	measure 'Grab Success Rate' = DIVIDE ( SUM ( fact_game[grabs_landed] ), SUM ( fact_game[grab_attempts] ) )
+	measure 'Grab Success Rate' =
+				DIVIDE ( SUM ( fact_game[grabs_landed] ), SUM ( fact_game[grab_attempts] ) )
 		formatString: 0.0%
 		displayFolder: Defense (controllable)
 		lineageTag: ba587107-62b2-5f9d-92df-343e4844eef9
 
-	measure Deaths = CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Me" )
+	measure 'Deaths' =
+				CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Me" )
 		formatString: #,0
 		displayFolder: Stocks
 		lineageTag: 7c630c1e-80f4-5112-a221-8291f54ef60a
 
-	measure Kills = CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Opponent", fact_stock[killed_by] = "opponent" )
+	measure 'Kills' =
+				CALCULATE ( COUNTROWS ( fact_stock ), fact_stock[victim] = "Opponent", fact_stock[killed_by] = "opponent" )
 		formatString: #,0
 		displayFolder: Stocks
 		lineageTag: 8a44e47c-1b55-5163-8d4a-8f1975bd0440
 
-	measure 'Share of My Deaths' = DIVIDE ( [Deaths], CALCULATE ( [Deaths], REMOVEFILTERS ( fact_stock[kill_move] ) ) )
+	measure 'Share of My Deaths' =
+				DIVIDE ( [Deaths], CALCULATE ( [Deaths], REMOVEFILTERS ( fact_stock[kill_move] ) ) )
 		formatString: 0.0%
 		displayFolder: Stocks
 		lineageTag: 84ebd66c-27f4-5c30-8717-86f750f8ec67
 
-	measure 'Avg Death Percent' = CALCULATE ( AVERAGE ( fact_stock[percent_at_death] ), fact_stock[victim] = "Me" )
+	measure 'Avg Death Percent' =
+				CALCULATE ( AVERAGE ( fact_stock[percent_at_death] ), fact_stock[victim] = "Me" )
 		formatString: 0.0
 		displayFolder: Stocks
 		lineageTag: 8ddb5ade-2f4f-5ce0-8a2a-b4f2bc682282
 
 	measure 'Avg Kill Percent' =
-			CALCULATE (
-			    AVERAGE ( fact_stock[percent_at_death] ),
-			    fact_stock[victim] = "Opponent",
-			    fact_stock[killed_by] = "opponent"
-			)
+				CALCULATE (
+				    AVERAGE ( fact_stock[percent_at_death] ),
+				    fact_stock[victim] = "Opponent",
+				    fact_stock[killed_by] = "opponent"
+				)
 		formatString: 0.0
 		displayFolder: Stocks
 		lineageTag: a6537f62-9831-5894-bd90-e5c72c2fb1c3
 
-	measure 'Avg Stock Duration (s)' = CALCULATE ( AVERAGE ( fact_stock[stock_duration_s] ), fact_stock[victim] = "Me" )
+	measure 'Avg Stock Duration (s)' =
+				CALCULATE ( AVERAGE ( fact_stock[stock_duration_s] ), fact_stock[victim] = "Me" )
 		formatString: 0.0
 		displayFolder: Stocks
 		lineageTag: 3ab5b01e-12c6-59a7-aac1-339b580e2504
 
-	measure 'Practice Hours' = DIVIDE ( SUM ( fact_practice[minutes] ), 60 ) + 0
+	measure 'Unranked Minutes' =
+				SUM ( fact_practice[session_minutes] )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: aba65f47-4200-5f23-bc1f-c445692079e7
+
+	measure 'Unranked Hours' =
+				DIVIDE ( [Unranked Minutes], 60 )
 		formatString: 0.0
-		displayFolder: Practice & rating
-		lineageTag: 1a448f75-48a6-59a1-8dbe-b096a0b2c6f1
+		displayFolder: Unranked practice
+		lineageTag: ccddbfa5-580d-5b7d-80fb-a674a5919b46
 
-	measure 'Latest Rating' =
-			VAR LatestDay = MAX ( fact_rating[snapshot_date] )
-			RETURN CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = LatestDay )
-		formatString: 0.0
-		displayFolder: Practice & rating
-		lineageTag: 989573b2-b266-5fc0-8012-25790af5788e
+	measure 'Practice Days' =
+				COUNTROWS ( fact_practice )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: 26035271-4a3e-59e6-adef-3afd1a8797f2
 
-	measure 'Rating Change' =
-			VAR EarliestDay = MIN ( fact_rating[snapshot_date] )
-			VAR StartRating = CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = EarliestDay )
-			RETURN IF ( NOT ISBLANK ( [Latest Rating] ), [Latest Rating] - StartRating )
-		formatString: +0.0;-0.0;0.0
-		displayFolder: Practice & rating
-		lineageTag: 5793ffeb-7609-5daf-8e07-78f1e6d27751
+	measure 'Minutes per Practice Day' =
+				DIVIDE ( [Unranked Minutes], [Practice Days] )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: edbbeff0-91cd-59de-ae0f-6d8d30fe6752
 
-	measure Replays = COUNTROWS ( fact_replay )
+	measure 'Longest Day (min)' =
+				MAX ( fact_practice[session_minutes] )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: 46e6d76f-432c-501f-b8c8-8b146d874ad0
+
+	measure 'Unranked Games' =
+				SUM ( fact_practice[games] )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: 06a49e5f-dae3-507d-b0d5-27854f704a9a
+
+	measure 'Unranked Sessions' =
+				SUM ( fact_practice[sessions] )
+		formatString: #,0
+		displayFolder: Unranked practice
+		lineageTag: 11927278-e03a-5505-afe4-9aca45c1c467
+
+	measure 'Unranked Win Rate' =
+				DIVIDE ( SUM ( fact_practice[wins] ), [Unranked Games] )
+		formatString: 0.0%
+		displayFolder: Unranked practice
+		lineageTag: ee96d542-be53-5731-aaf4-4dc21b8504e7
+
+	measure 'Time in Game Share' =
+				DIVIDE ( SUM ( fact_practice[game_minutes] ), [Unranked Minutes] )
+		formatString: 0.0%
+		displayFolder: Unranked practice
+		lineageTag: c9630abf-962a-5077-aec0-2f817448219e
+
+	measure 'Replays' =
+				COUNTROWS ( fact_replay )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: 0f5a3c6b-56c2-50ed-a8c9-74626daef64f
 
-	measure 'Valid Replays' = SUM ( fact_replay[is_valid_flag] )
+	measure 'Valid Replays' =
+				SUM ( fact_replay[is_valid_flag] )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: e0eb3fc8-6f2d-52c4-9ade-f8e364d74fbf
 
-	measure 'Excluded Replays' = [Replays] - [Valid Replays]
+	measure 'Excluded Replays' =
+				[Replays] - [Valid Replays]
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: 5986bc7e-8114-590c-8e1b-66c985819ea2
 
-	measure 'Valid Replay Share' = DIVIDE ( [Valid Replays], [Replays] )
+	measure 'Valid Replay Share' =
+				DIVIDE ( [Valid Replays], [Replays] )
 		formatString: 0.0%
 		displayFolder: Data quality
 		lineageTag: 6fa047c3-103e-503e-82c0-8e078d3fa2cc
 
-	measure 'Rollback Frames Removed' = SUM ( fact_replay[rollback_frames] )
+	measure 'Rollback Frames Removed' =
+				SUM ( fact_replay[rollback_frames] )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: 5d305bdb-8d39-5d2f-bffe-0239cd6fd92b
 
-	measure 'Checks Passed' = SUM ( dq_results[passed_flag] )
+	measure 'Checks Passed' =
+				SUM ( dq_results[passed_flag] )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: 60a63400-a643-540d-ae6c-cd45b8e25e67
 
-	measure 'Checks Warning' = CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "warn" )
+	measure 'Checks Warning' =
+				CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "warn" )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: cac92da6-2de0-5ed2-8506-9f37a365447e
 
-	measure 'Checks Failing' = CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "fail" )
+	measure 'Checks Failing' =
+				CALCULATE ( COUNTROWS ( dq_results ), dq_results[status] = "fail" )
 		formatString: #,0
 		displayFolder: Data quality
 		lineageTag: b0c12ab5-450d-5f62-b973-a83c37c029e0
 
-	measure 'Last Refresh' = MAX ( dq_results[run_at] )
+	measure 'Last Refresh' =
+				MAX ( dq_results[run_at] )
 		formatString: yyyy-mm-dd hh:nn
 		displayFolder: Data quality
 		lineageTag: 9ec43112-0caa-58c7-8e4b-5f91bf2efe48
 
 	measure 'Data Status' =
-			SWITCH (
-			    TRUE (),
-			    [Checks Failing] > 0, "QA errors: numbers may be wrong",
-			    [Checks Warning] > 0, "Published with " & [Checks Warning] & " warning(s)",
-			    "All checks passed"
-			)
+				SWITCH (
+				    TRUE (),
+				    [Checks Failing] > 0, "QA errors: numbers may be wrong",
+				    [Checks Warning] > 0, "Published with " & [Checks Warning] & " warning(s)",
+				    "All checks passed"
+				)
 		displayFolder: Data quality
 		lineageTag: dc2cb7a6-8a07-54c2-a317-bc70cb3bcd17
 
-	measure 'Deaths (Top 8 Moves)' = IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Deaths] ) <= 8, [Deaths] )
+	measure 'Deaths (Top 8 Moves)' =
+				IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Deaths] ) <= 8, [Deaths] )
 		formatString: #,0
 		displayFolder: Report helpers
 		lineageTag: b8514d80-cf88-5cbb-acdc-5f325992d1c6
 
-	measure 'Kills (Top 8 Moves)' = IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Kills] ) <= 8, [Kills] )
+	measure 'Kills (Top 8 Moves)' =
+				IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Kills] ) <= 8, [Kills] )
 		formatString: #,0
 		displayFolder: Report helpers
 		lineageTag: 544351d1-266b-564d-ac11-0b09fda1d500
 
-	measure 'Repeat Opponent Games' = IF ( [Games] >= [Min Games Threshold], [Games] )
+	measure 'Repeat Opponent Games' =
+				IF ( [Games] >= [Min Games Threshold], [Games] )
 		formatString: #,0
 		displayFolder: Report helpers
 		lineageTag: 28a394ea-758d-5312-bbc9-e55381ab3f13
 
-	measure 'Repeat Opponent Record' = IF ( [Games] >= [Min Games Threshold], [Record] )
+	measure 'Repeat Opponent Record' =
+				IF ( [Games] >= [Min Games Threshold], [Record] )
 		displayFolder: Report helpers
 		lineageTag: 39a30503-cf06-56c4-9464-dff864165a28
 
-	measure 'Repeat Opponent Win Rate' = IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+	measure 'Repeat Opponent Win Rate' =
+				IF ( [Games] >= [Min Games Threshold], [Win Rate] )
 		formatString: 0.0%
 		displayFolder: Report helpers
 		lineageTag: 67268bb3-da54-5bf7-8583-a809bb53387b
 
 	measure 'Win Rate Color' =
-			VAR w = [Win Rate (Min Games)]
-			VAR gap = w - CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
-			RETURN
-			    SWITCH (
-			        TRUE (),
-			        ISBLANK ( w ), BLANK (),
-			        gap < -0.10, "#F6B5B5",
-			        gap < -0.03, "#FBDADA",
-			        gap <= 0.03, "#EFEFEF",
-			        gap <= 0.10, "#D3E5F9",
-			        "#A7CBF3"
-			    )
+				VAR w = [Win Rate (Min Games)]
+				VAR gap = w - CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        ISBLANK ( w ), BLANK (),
+				        gap < -0.10, "#F6B5B5",
+				        gap < -0.03, "#FBDADA",
+				        gap <= 0.03, "#EFEFEF",
+				        gap <= 0.10, "#D3E5F9",
+				        "#A7CBF3"
+				    )
 		displayFolder: Report helpers
 		lineageTag: 722eedb8-afcf-577b-9c88-604dd89a8d7c
 
 	measure 'Check Status Color' =
-			SWITCH (
-			    SELECTEDVALUE ( dq_results[status] ),
-			    "pass", "#0A7A1C",
-			    "warn", "#8A5A00",
-			    "fail", "#B3261E"
-			)
+				SWITCH (
+				    SELECTEDVALUE ( dq_results[status] ),
+				    "pass", "#0A7A1C",
+				    "warn", "#8A5A00",
+				    "fail", "#B3261E"
+				)
 		displayFolder: Report helpers
 		lineageTag: cdad1968-08a7-5320-90f5-25523dec7b53
 
@@ -376,4 +452,3 @@ table _Measures
 	partition _Measures = m
 		mode: import
 		source = #table(type table [x = text], {})
-

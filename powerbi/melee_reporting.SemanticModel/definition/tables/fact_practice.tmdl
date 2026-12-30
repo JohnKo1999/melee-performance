@@ -1,30 +1,60 @@
 table fact_practice
 	lineageTag: 3542f756-fa6e-59cd-b756-e633b53f6f20
 
-	column entry_date
+	column practice_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: 4dbfb0f1-360d-5e91-a65c-12dbf8403caa
+		lineageTag: 7d5e6b1a-7a00-515b-96cd-4c0ac033ad4c
 		summarizeBy: none
-		sourceColumn: entry_date
+		sourceColumn: practice_date
 
-	column minutes
+	column sessions
 		dataType: int64
-		lineageTag: 8295959f-e876-5ffb-bc76-ed1e4e7dba69
+		lineageTag: 74fed108-0e76-5685-a08b-11446fcf9293
 		summarizeBy: none
-		sourceColumn: minutes
+		sourceColumn: sessions
 
-	column focus
-		dataType: string
-		lineageTag: 0aacf1fd-7eec-5e87-b86f-c3378a58a123
+	column games
+		dataType: int64
+		lineageTag: 7d36b8e2-e662-51d4-8c74-f3a058b3039e
 		summarizeBy: none
-		sourceColumn: focus
+		sourceColumn: games
 
-	column notes
-		dataType: string
-		lineageTag: c5d7821f-df5b-503d-9496-10e35407fb01
+	column wins
+		dataType: int64
+		lineageTag: c626d779-cd5e-55b8-b75a-f8a264c2fbe5
 		summarizeBy: none
-		sourceColumn: notes
+		sourceColumn: wins
+
+	column session_minutes
+		dataType: double
+		lineageTag: 0d8043e9-1ffb-5b78-ad84-d5562aa30e80
+		summarizeBy: none
+		sourceColumn: session_minutes
+
+	column game_minutes
+		dataType: double
+		lineageTag: e9469e68-2f8f-5caa-9b2d-28ef741b2c89
+		summarizeBy: none
+		sourceColumn: game_minutes
+
+	column first_start
+		dataType: dateTime
+		lineageTag: b7ee8341-41df-5106-85c5-d2f49ff05ab4
+		summarizeBy: none
+		sourceColumn: first_start
+
+	column last_end
+		dataType: dateTime
+		lineageTag: eacedafa-407e-5be5-90ab-2e849b9c23c5
+		summarizeBy: none
+		sourceColumn: last_end
+
+	column day_length
+		dataType: string
+		lineageTag: 15380fc4-b733-5314-a9d2-c3550ac89929
+		summarizeBy: none
+		sourceColumn: day_length
 
 	partition fact_practice = m
 		mode: import
@@ -34,11 +64,15 @@ table fact_practice
 				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {
-				        {"entry_date", type date},
-				        {"minutes", Int64.Type},
-				        {"focus", type text},
-				        {"notes", type text}
+				        {"practice_date", type date},
+				        {"sessions", Int64.Type},
+				        {"games", Int64.Type},
+				        {"wins", Int64.Type},
+				        {"session_minutes", type number},
+				        {"game_minutes", type number},
+				        {"first_start", type datetime},
+				        {"last_end", type datetime},
+				        {"day_length", type text}
 				    }, "en-US")
 				in
 				    Typed
-

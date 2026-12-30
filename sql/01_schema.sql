@@ -2,7 +2,7 @@
 -- Run from the project root (refresh.py does this for you).
 
 DROP SCHEMA IF EXISTS pbi CASCADE;
-DROP VIEW  IF EXISTS v_weekly, my_games CASCADE;
+DROP VIEW  IF EXISTS v_weekly, v_unranked_sessions, my_games CASCADE;
 DROP TABLE IF EXISTS dq_results, stocks, player_games, validation_log, games,
                      practice_log, rating_history, input_issues CASCADE;
 
@@ -84,32 +84,7 @@ CREATE TABLE validation_log (
     detail    text
 );
 
--- ---------------------------------------------------------------- hand-entered data
-CREATE TABLE practice_log (
-    entry_date date NOT NULL,
-    minutes    int,
-    focus      text,
-    notes      text
-);
-
-CREATE TABLE rating_history (
-    snapshot_date date NOT NULL,
-    rating        numeric(6,1),
-    rank_tier     text,
-    notes         text
-);
-
-CREATE TABLE input_issues (                    -- rows of practice_log.xlsx that could not be read
-    source_sheet text,
-    excel_row    int,
-    problem      text,
-    raw_values   text
-);
-
 \copy games          FROM 'data/games.csv'          WITH (FORMAT csv, HEADER true)
 \copy player_games   FROM 'data/player_games.csv'   WITH (FORMAT csv, HEADER true)
 \copy stocks         FROM 'data/stocks.csv'         WITH (FORMAT csv, HEADER true)
 \copy validation_log FROM 'data/validation_log.csv' WITH (FORMAT csv, HEADER true)
-\copy practice_log   FROM 'data/practice_log.csv'   WITH (FORMAT csv, HEADER true)
-\copy rating_history FROM 'data/rating_history.csv' WITH (FORMAT csv, HEADER true)
-\copy input_issues   FROM 'data/input_issues.csv'   WITH (FORMAT csv, HEADER true)

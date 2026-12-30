@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "habits_03_slicer",
   "position": {
     "x": 724,
@@ -28,7 +28,6 @@
               },
               "queryRef": "fact_game.stage",
               "nativeQueryRef": "Stage",
-              "active": true,
               "displayName": "Stage"
             }
           ]

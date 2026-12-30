@@ -139,15 +139,18 @@ DEFINE
     MEASURE '_Measures'[Avg Stock Duration (s)] =
         CALCULATE ( AVERAGE ( fact_stock[stock_duration_s] ), fact_stock[victim] = "Me" )
 
-    // ---------------------------------------------------------------- Practice & rating
-    MEASURE '_Measures'[Practice Hours] = DIVIDE ( SUM ( fact_practice[minutes] ), 60 ) + 0
-    MEASURE '_Measures'[Latest Rating] =
-        VAR LatestDay = MAX ( fact_rating[snapshot_date] )
-        RETURN CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = LatestDay )
-    MEASURE '_Measures'[Rating Change] =
-        VAR EarliestDay = MIN ( fact_rating[snapshot_date] )
-        VAR StartRating = CALCULATE ( MAX ( fact_rating[rating] ), fact_rating[snapshot_date] = EarliestDay )
-        RETURN IF ( NOT ISBLANK ( [Latest Rating] ), [Latest Rating] - StartRating )
+    // ---------------------------------------------------------------- Unranked practice
+    // One row per day in fact_practice, so these follow the date filter only
+    MEASURE '_Measures'[Unranked Minutes] = SUM ( fact_practice[session_minutes] )
+    MEASURE '_Measures'[Unranked Hours] = DIVIDE ( [Unranked Minutes], 60 )
+    MEASURE '_Measures'[Practice Days] = COUNTROWS ( fact_practice )
+    MEASURE '_Measures'[Minutes per Practice Day] = DIVIDE ( [Unranked Minutes], [Practice Days] )
+    MEASURE '_Measures'[Longest Day (min)] = MAX ( fact_practice[session_minutes] )
+    MEASURE '_Measures'[Unranked Games] = SUM ( fact_practice[games] )
+    MEASURE '_Measures'[Unranked Sessions] = SUM ( fact_practice[sessions] )
+    MEASURE '_Measures'[Unranked Win Rate] = DIVIDE ( SUM ( fact_practice[wins] ), [Unranked Games] )
+    MEASURE '_Measures'[Time in Game Share] =
+        DIVIDE ( SUM ( fact_practice[game_minutes] ), [Unranked Minutes] )
 
     // ---------------------------------------------------------------- Data quality
     MEASURE '_Measures'[Replays] = COUNTROWS ( fact_replay )

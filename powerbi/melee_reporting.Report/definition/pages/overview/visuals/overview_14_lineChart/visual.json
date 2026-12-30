@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_14_lineChart",
   "position": {
     "x": 652,
@@ -27,8 +27,25 @@
                 }
               },
               "queryRef": "dim_date.month_start",
-              "nativeQueryRef": "month_start",
-              "active": true
+              "nativeQueryRef": "month_start"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate (Min Games)"
+                }
+              },
+              "queryRef": "_Measures.Win Rate (Min Games)",
+              "nativeQueryRef": "Win Rate (Min Games)"
             }
           ]
         },
@@ -96,24 +113,6 @@
               "nativeQueryRef": "Win Rate CI High"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate (Min Games)"
-                }
-              },
-              "queryRef": "_Measures.Win Rate (Min Games)",
-              "nativeQueryRef": "Win Rate (Min Games)"
-            }
-          ]
         }
       }
     },
@@ -162,93 +161,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0efcf44d66834491e0ae",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "month_start"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b64e6e2105e9531a0a09",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate (Min Games)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "19e7b4292851d0e12772",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_game"
-              }
-            },
-            "Property": "match_mode"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "224f2806e048798b9712",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Games"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b822118d4eae00228722",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate CI Low"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d1b79ed93c1ce0c48ed3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate CI High"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

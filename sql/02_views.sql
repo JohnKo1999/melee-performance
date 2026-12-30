@@ -75,9 +75,39 @@ SELECT *, ROW_NUMBER() OVER (PARTITION BY session_id ORDER BY start_at) AS game_
 FROM sessions;
 
 
+-- ---------------------------------------------------------------- v_unranked_sessions
+-- Unranked practice time, worked out from replay timestamps. A session is a run of unranked
+-- games with no break over 30 minutes between one game ending and the next starting. Its
+-- length runs from the first game's start to the last game's end, so time spent queueing
+-- counts. A session that passes midnight belongs to the day it started.
+CREATE VIEW v_unranked_sessions AS
+WITH games_timed AS (
+  SELECT start_at, start_at + duration_s * INTERVAL '1 second' AS end_at,
+         local_start, duration_s, won
+  FROM my_games WHERE match_mode = 'unranked'
+),
+flagged AS (
+  SELECT *, CASE WHEN start_at - LAG(end_at) OVER (ORDER BY start_at) <= INTERVAL '30 minutes'
+                 THEN 0 ELSE 1 END AS new_session
+  FROM games_timed
+),
+numbered AS (
+  SELECT *, SUM(new_session) OVER (ORDER BY start_at) AS unranked_session_id FROM flagged
+)
+SELECT unranked_session_id,
+       MIN(local_start)::date                                         AS practice_date,
+       MIN(local_start)                                               AS session_start,
+       MIN(local_start) + (MAX(end_at) - MIN(start_at))               AS session_end,
+       EXTRACT(epoch FROM MAX(end_at) - MIN(start_at))::numeric / 60  AS session_minutes,
+       SUM(duration_s) / 60                                           AS game_minutes,
+       COUNT(*)                                                       AS games,
+       SUM(won::int)                                                  AS wins
+FROM numbered
+GROUP BY unranked_session_id;
+
+
 -- ---------------------------------------------------------------- v_weekly
--- One row per week (Monday start): games, results, execution, practice, rating.
--- Weeks with practice but no games (or the reverse) still appear.
+-- One row per week (Monday start) with games: results, execution, unranked practice time.
 CREATE VIEW v_weekly AS
 WITH game_weeks AS (
   SELECT date_trunc('week', local_start)::date AS week_start,
@@ -91,20 +121,13 @@ WITH game_weeks AS (
   FROM my_games GROUP BY 1
 ),
 practice_weeks AS (
-  SELECT date_trunc('week', entry_date)::date AS week_start, SUM(minutes) AS practice_minutes
-  FROM practice_log GROUP BY 1
-),
-rating_weeks AS (
-  SELECT DISTINCT ON (date_trunc('week', snapshot_date))
-         date_trunc('week', snapshot_date)::date AS week_start,
-         rating AS end_of_week_rating
-  FROM rating_history
-  ORDER BY date_trunc('week', snapshot_date), snapshot_date DESC
+  SELECT date_trunc('week', practice_date)::date AS week_start,
+         ROUND(SUM(session_minutes), 1)          AS unranked_minutes
+  FROM v_unranked_sessions GROUP BY 1
 ),
 weeks AS (
   SELECT week_start FROM game_weeks
   UNION SELECT week_start FROM practice_weeks
-  UNION SELECT week_start FROM rating_weeks
 )
 SELECT w.week_start,
        COALESCE(g.games, 0)                                   AS games,
@@ -117,12 +140,10 @@ SELECT w.week_start,
              / NULLIF(g.l_cancel_success + g.l_cancel_fail, 0), 3) AS l_cancel_rate,
        ROUND(g.neutral_wins::numeric
              / NULLIF(g.neutral_wins + g.opp_neutral_wins, 0), 3)  AS neutral_win_ratio,
-       COALESCE(p.practice_minutes, 0)                         AS practice_minutes,
-       r.end_of_week_rating
+       COALESCE(p.unranked_minutes, 0)                         AS unranked_minutes
 FROM weeks w
 LEFT JOIN game_weeks     g USING (week_start)
 LEFT JOIN practice_weeks p USING (week_start)
-LEFT JOIN rating_weeks   r USING (week_start)
 ORDER BY w.week_start;
 
 
@@ -168,11 +189,22 @@ SELECT s.game_id,
 FROM stocks s
 JOIN games g ON g.game_id = s.game_id AND g.is_valid;
 
+-- one row per day with unranked games
 CREATE VIEW pbi.fact_practice AS
-SELECT entry_date, minutes, focus, notes FROM practice_log;
-
-CREATE VIEW pbi.fact_rating AS
-SELECT snapshot_date, rating, rank_tier FROM rating_history;
+SELECT practice_date,
+       COUNT(*)::int                     AS sessions,
+       SUM(games)::int                   AS games,
+       SUM(wins)::int                    AS wins,
+       ROUND(SUM(session_minutes), 1)    AS session_minutes,
+       ROUND(SUM(game_minutes), 1)       AS game_minutes,
+       MIN(session_start)::timestamp(0)  AS first_start,
+       MAX(session_end)::timestamp(0)    AS last_end,
+       CASE WHEN SUM(session_minutes) < 30  THEN '1. Under 30 min'
+            WHEN SUM(session_minutes) < 60  THEN '2. 30-60 min'
+            WHEN SUM(session_minutes) < 120 THEN '3. 1-2 hours'
+            ELSE '4. 2+ hours' END       AS day_length
+FROM v_unranked_sessions
+GROUP BY practice_date;
 
 -- every replay, including excluded ones, for the Data Quality page
 CREATE VIEW pbi.fact_replay AS
@@ -189,8 +221,6 @@ WITH bounds AS (
   SELECT LEAST(MIN(d), current_date) AS lo, GREATEST(MAX(d), current_date) AS hi
   FROM (
     SELECT (start_at AT TIME ZONE :'tz')::date AS d FROM games
-    UNION ALL SELECT entry_date FROM practice_log
-    UNION ALL SELECT snapshot_date FROM rating_history
   ) all_dates
 )
 SELECT d::date                                  AS date,

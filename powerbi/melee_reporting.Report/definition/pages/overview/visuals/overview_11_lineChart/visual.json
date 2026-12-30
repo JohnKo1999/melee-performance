@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_11_lineChart",
   "position": {
     "x": 20,
@@ -27,40 +27,7 @@
                 }
               },
               "queryRef": "dim_date.month_start",
-              "nativeQueryRef": "month_start",
-              "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Games"
-                }
-              },
-              "queryRef": "_Measures.Games",
-              "nativeQueryRef": "Games"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Record"
-                }
-              },
-              "queryRef": "_Measures.Record",
-              "nativeQueryRef": "Record"
+              "nativeQueryRef": "month_start"
             }
           ]
         },
@@ -107,6 +74,38 @@
               },
               "queryRef": "_Measures.Win Rate CI High",
               "nativeQueryRef": "Win Rate CI High"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Games"
+                }
+              },
+              "queryRef": "_Measures.Games",
+              "nativeQueryRef": "Games"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Record"
+                }
+              },
+              "queryRef": "_Measures.Record",
+              "nativeQueryRef": "Record"
             }
           ]
         }
@@ -157,93 +156,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e445a526dea7346713d0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "month_start"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "2e8c06db94ecc2592282",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8f44bb00054abe05e4b5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate CI Low"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e484b094216d80d73cc4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Win Rate CI High"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "fcc3e4ca07ee88434405",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Games"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6dfc9adbeecd6e673b8b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Record"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

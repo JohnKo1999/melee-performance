@@ -1,7 +1,16 @@
 # Changelog
 
-Record every change to metric definitions, cleaning rules, QA checks, or report layout,
-plus each review from a report user. Newest first.
+Record every change to metric definitions, cleaning rules, QA checks, or report layout.
+Newest first.
+
+## v1.3: 2026-12-29
+Changed:   Unranked practice time per day is worked out from replay timestamps. Added
+           `v_unranked_sessions`, an Unranked Practice dashboard page, an *Unranked by day* Excel
+           sheet and checks P01–P03. Removed the hand-kept practice and rating log, its seven
+           checks, and the plan for reviews by other players.
+Why:       The goal is to look back over the whole history, which a log started now can't do.
+Impact:    146 practice days, 189 sessions, 142.1 hours. No other metric changed. 16 checks in total.
+Verified:  A separate pandas calculation gives the same days, sessions and hours.
 
 ## v1.2: 2026-12-29
 Changed:   Openings, neutral wins, kills, missed L-cancels, wavedashes and wavelands now follow
@@ -56,7 +65,7 @@ Verified:  The original 5 sample games give identical stats before and after. Al
 ```
 ## v1.x: YYYY-MM-DD
 Changed:   what changed (metric / rule / check / page)
-Why:       the problem or the request (link the reconciliation row or user feedback)
+Why:       the problem or the request (link the reconciliation row if there is one)
 Impact:    which numbers move and by roughly how much
 Verified:  how you checked it (smoke test, QA run, reconciliation)
 ```

@@ -82,14 +82,22 @@ does not end it.
 | Share of my deaths | Deaths to a move ÷ all my deaths in the current filter |
 | Stock duration | Seconds from the previous stock loss (or game start) to this one |
 
-## Practice and rating
+## Unranked practice
 
-| Metric | Definition | Source |
-|---|---|---|
-| Practice hours | Sum of logged minutes ÷ 60 | Practice sheet |
-| Latest rating | Rating on the most recent date in the filter | Rating sheet |
-| Rating change | Latest rating − first rating in the filter | Rating sheet |
-| End-of-week rating | Last rating recorded in that Monday–Sunday week | `v_weekly` |
+Worked out from replay timestamps, so it covers the full history with nothing logged by hand.
+
+| Metric | Definition |
+|---|---|
+| Unranked session | A run of unranked games with no break over 30 minutes between one ending and the next starting. Direct games are ignored, so a long stretch of them ends the session |
+| Unranked minutes | First game's start to last game's end, added up over the day's sessions. Includes queueing and short breaks |
+| Practice day | A day with at least one unranked session. A session that passes midnight counts for the day it started |
+| Time in game share | Minutes spent inside games ÷ unranked minutes |
+| Minutes per practice day | Unranked minutes ÷ practice days (days without unranked are left out) |
+
+**Limits:** Marth games only, like every other metric. Solo practice, warm-ups and time queueing
+before the first game leave no replay, so true practice time is somewhat higher. A day with one
+game shows only that game's length. The 30-minute rule is a choice, but not a sensitive one: with
+15 minutes the total is 136 hours, with 30 it is 142, and with 60 it is 146.
 
 ## Data quality
 

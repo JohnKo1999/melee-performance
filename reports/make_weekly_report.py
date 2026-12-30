@@ -102,6 +102,15 @@ def build_report(exports_dir, out_path):
     WK = lambda col: f"Weekly!${col}$2:${col}${n_weeks}"  # noqa: E731
     wcols = {c: get_column_letter(i + 1) for i, c in enumerate(wdf.columns)}
 
+    us = wb.create_sheet("Unranked by day")
+    pdf = pd.read_csv(exports_dir / "fact_practice.csv", parse_dates=["practice_date"])
+    pdf["practice_date"] = pdf["practice_date"].dt.date
+    pdf["win_rate"] = pdf.wins / pdf.games
+    write_table(us, pdf[["practice_date", "session_minutes", "game_minutes", "sessions", "games", "wins",
+                         "win_rate", "first_start", "last_end"]], "UnrankedByDay",
+                date_cols={"practice_date"}, pct_cols={"win_rate"},
+                widths={"first_start": 20, "last_end": 20})
+
     ds = wb.create_sheet("DQ")
     n_dq = write_table(ds, dq[["check_id", "check_name", "severity", "status", "failing_rows", "examples"]],
                        "DQResults", widths={"check_name": 70, "examples": 40})
@@ -158,10 +167,8 @@ def build_report(exports_dir, out_path):
          f'=IFERROR(SUM({G("F")})/(SUM({G("F")})+SUM({G("G")})),"")', "0.0%", "+0.0%;-0.0%;0.0%"),
         ("Neutral win ratio", f"={wk('neutral_win_ratio', '$B$4')}", f"={wk('neutral_win_ratio', '$B$4-7')}",
          f'=IFERROR(SUM({G("H")})/(SUM({G("H")})+SUM({G("I")})),"")', "0.0%", "+0.0%;-0.0%;0.0%"),
-        ("Practice minutes", f"={wk('practice_minutes', '$B$4')}", f"={wk('practice_minutes', '$B$4-7')}",
-         f"=SUM({WK(wcols['practice_minutes'])})", "#,##0", "+#,##0;-#,##0;0"),
-        ("End-of-week rating", f"={wk('end_of_week_rating', '$B$4')}", f"={wk('end_of_week_rating', '$B$4-7')}",
-         None, "0.0", "+0.0;-0.0;0.0"),
+        ("Unranked practice minutes", f"={wk('unranked_minutes', '$B$4')}", f"={wk('unranked_minutes', '$B$4-7')}",
+         f"=SUM({WK(wcols['unranked_minutes'])})", "#,##0", "+#,##0;-#,##0;0"),
     ]
     for i, (label, this_w, prior_w, all_t, fmt, chg_fmt) in enumerate(kpis, start=r0 + 1):
         rep.cell(row=i, column=1, value=label).font = f()
@@ -237,6 +244,7 @@ def build_report(exports_dir, out_path):
         ("Win rate = wins / games. L-cancel rate = successes / attempts. Neutral win ratio = my neutral wins / all neutral wins.", False),
         ("Rates are ratios of sums, not averages of per-game rates. Full definitions: docs/metrics_dictionary.md.", False),
         ("Win rate 95% CI (low) = lower bound of the Wilson score interval, computed in PostgreSQL (sql/02_views.sql, v_weekly).", False),
+        ("Unranked practice time runs from the first game of a session to the end of the last; a break over 30 minutes starts a new session.", False),
         ("Weeks start on Monday, in the time zone passed to refresh.py (--tz).", False),
     ]
     for i, (t, b) in enumerate(notes, start=1):

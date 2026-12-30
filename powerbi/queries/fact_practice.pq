@@ -5,10 +5,15 @@ let
         [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
     Typed = Table.TransformColumnTypes(Promoted, {
-        {"entry_date", type date},
-        {"minutes", Int64.Type},
-        {"focus", type text},
-        {"notes", type text}
+        {"practice_date", type date},
+        {"sessions", Int64.Type},
+        {"games", Int64.Type},
+        {"wins", Int64.Type},
+        {"session_minutes", type number},
+        {"game_minutes", type number},
+        {"first_start", type datetime},
+        {"last_end", type datetime},
+        {"day_length", type text}
     }, "en-US")
 in
     Typed

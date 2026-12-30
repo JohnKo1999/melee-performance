@@ -1,5 +1,5 @@
 """
-Weekly refresh: replays + practice log -> PostgreSQL -> QA gate -> Power BI exports + Excel report.
+Refresh: replays -> PostgreSQL -> QA gate -> Power BI exports + Excel report.
 
     python refresh.py                          # settings from config.json
     python refresh.py --replays "C:/Users/me/Documents/Slippi"
@@ -10,12 +10,11 @@ password can also come from the usual PGHOST / PGUSER / PGPASSWORD environment v
 
 Steps
   1. Parse replays            pipeline/build_dataset.py   -> data/games.csv, player_games.csv, ...
-  2. Read the practice log    pipeline/inputs.py          -> data/practice_log.csv, rating_history.csv
-  3. Load + build views       sql/01_schema.sql, sql/02_views.sql
-  4. QA checks                sql/03_qa_checks.sql        -> dq_results  (errors stop the refresh)
-  5. Publish                  sql/04_export.sql           -> exports/*.csv for Power BI
-  6. Power Query scripts      powerbi/queries/*.pq        (regenerated from the export schema)
-  7. Weekly Excel report      reports/weekly_report.xlsx
+  2. Load + build views       sql/01_schema.sql, sql/02_views.sql
+  3. QA checks                sql/03_qa_checks.sql        -> dq_results  (errors stop the refresh)
+  4. Publish                  sql/04_export.sql           -> exports/*.csv for Power BI
+  5. Power Query scripts      powerbi/queries/*.pq        (regenerated from the export schema)
+  6. Excel report             reports/weekly_report.xlsx
 """
 from __future__ import annotations
 
@@ -32,7 +31,6 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "reports"))
 
 from build_dataset import build          # noqa: E402
-from inputs import load_inputs           # noqa: E402
 
 PG_TO_M = {  # PostgreSQL type -> Power Query type
     "text": "type text", "character varying": "type text",
@@ -43,7 +41,7 @@ PG_TO_M = {  # PostgreSQL type -> Power Query type
 }
 EXPORTS = {  # export file -> view it comes from
     "fact_game": "pbi.fact_game", "fact_stock": "pbi.fact_stock",
-    "fact_practice": "pbi.fact_practice", "fact_rating": "pbi.fact_rating",
+    "fact_practice": "pbi.fact_practice",
     "fact_replay": "pbi.fact_replay", "dim_date": "pbi.dim_date",
     "dim_opponent": "pbi.dim_opponent", "dq_results": "pbi.dq_results",
 }
@@ -71,7 +69,7 @@ def find_psql() -> str:
 
 
 def step(n, text):
-    print(f"\n[{n}/7] {text}")
+    print(f"\n[{n}/6] {text}")
 
 
 def write_power_query(args):
@@ -111,7 +109,6 @@ def main():
                     help="your connect codes, comma separated; auto-detected if omitted")
     ap.add_argument("--character", default=cfg.get("character"),
                     help="only count games where you played this character, e.g. Marth")
-    ap.add_argument("--practice-log", default=str(ROOT / "inputs" / "practice_log.xlsx"))
     ap.add_argument("--db", default=cfg.get("db", "melee"), help="database name or postgresql:// URL")
     ap.add_argument("--tz", default="America/Los_Angeles", help="your IANA time zone, for dates and sessions")
     ap.add_argument("--psql", default=find_psql(), help="path to psql")
@@ -127,14 +124,11 @@ def main():
     step(1, "Parsing replays")
     build(args.replays, args.me, str(ROOT / "data"), args.character)
 
-    step(2, "Reading practice log")
-    load_inputs(args.practice_log, str(ROOT / "data"))
-
-    step(3, "Loading PostgreSQL and building views")
+    step(2, "Loading PostgreSQL and building views")
     psql(args, "sql/01_schema.sql")
     psql(args, "sql/02_views.sql")
 
-    step(4, "Running data-quality checks")
+    step(3, "Running data-quality checks")
     psql(args, "sql/03_qa_checks.sql")
     results = psql(args, query="SELECT check_id, status, failing_rows, check_name FROM dq_results "
                                "ORDER BY CASE status WHEN 'fail' THEN 0 WHEN 'warn' THEN 1 ELSE 2 END, check_id")
@@ -149,14 +143,14 @@ def main():
         sys.exit(f"\nQA errors in {', '.join(failed)}: exports were NOT published. "
                  "Fix the data (see dq_results), or rerun with --force.")
 
-    step(5, "Publishing exports for Power BI")
+    step(4, "Publishing exports for Power BI")
     psql(args, "sql/04_export.sql")
     print("      exports/*.csv updated")
 
-    step(6, "Writing Power Query scripts")
+    step(5, "Writing Power Query scripts")
     write_power_query(args)
 
-    step(7, "Building the weekly Excel report")
+    step(6, "Building the Excel report")
     from make_weekly_report import build_report
     build_report(ROOT / "exports", ROOT / "reports" / "weekly_report.xlsx")
 

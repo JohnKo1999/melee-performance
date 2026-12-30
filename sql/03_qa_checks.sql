@@ -124,44 +124,22 @@ SELECT 'G13', 'Data is fresh: latest valid game is under 14 days old', 'warning'
 FROM games WHERE is_valid;
 
 
--- ================================================================ hand-entered data
+-- ================================================================ unranked practice time
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'P01', 'Practice minutes are between 1 and 960', 'error', 'practice_log',
-       COUNT(*), first_five(array_agg(entry_date::text ORDER BY entry_date))
-FROM practice_log WHERE minutes IS NULL OR minutes NOT BETWEEN 1 AND 960;
+SELECT 'P01', 'Unranked time per day is above 0 and at most 24 hours', 'error', 'fact_practice',
+       COUNT(*), first_five(array_agg(practice_date::text ORDER BY practice_date))
+FROM pbi.fact_practice WHERE session_minutes <= 0 OR session_minutes > 1440;
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'P02', 'Practice dates are not in the future', 'warning', 'practice_log',
-       COUNT(*), first_five(array_agg(entry_date::text ORDER BY entry_date))
-FROM practice_log WHERE entry_date > current_date;
+SELECT 'P02', 'Time in games never exceeds session time', 'error', 'fact_practice',
+       COUNT(*), first_five(array_agg(practice_date::text ORDER BY practice_date))
+FROM pbi.fact_practice WHERE game_minutes > session_minutes + 0.1;
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'P03', 'Practice focus is one of the listed options', 'warning', 'practice_log',
-       COUNT(*), first_five(array_agg(entry_date || ': ' || COALESCE(focus, '(blank)') ORDER BY entry_date))
-FROM practice_log
-WHERE focus IS NULL OR focus NOT IN ('Ranked netplay', 'Unranked netplay', 'Direct / friendlies',
-      'Tournament', 'Tech skill (solo)', 'Matchup study', 'VOD review', 'Other');
-
-INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'P04', 'Every row of the practice log workbook could be read', 'warning', 'input_issues',
-       COUNT(*), first_five(array_agg(source_sheet || ' row ' || excel_row || ': ' || problem
-                                      ORDER BY source_sheet, excel_row))
-FROM input_issues;
-
-INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'R01', 'Rating is between 0 and 4000', 'error', 'rating_history',
-       COUNT(*), first_five(array_agg(snapshot_date::text ORDER BY snapshot_date))
-FROM rating_history WHERE rating NOT BETWEEN 0 AND 4000;
-
-INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'R02', 'At most one rating per date', 'error', 'rating_history',
-       COUNT(*), first_five(array_agg(snapshot_date::text ORDER BY snapshot_date))
-FROM (SELECT snapshot_date FROM rating_history GROUP BY 1 HAVING COUNT(*) > 1) x;
-
-INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
-SELECT 'R03', 'Rating dates are not in the future', 'warning', 'rating_history',
-       COUNT(*), first_five(array_agg(snapshot_date::text ORDER BY snapshot_date))
-FROM rating_history WHERE snapshot_date > current_date;
+SELECT 'P03', 'Daily unranked games add up to the unranked games in the game table', 'error', 'fact_practice',
+       ABS(daily.n - total.n)::int, daily.n || ' daily vs ' || total.n || ' in game table'
+FROM (SELECT COALESCE(SUM(games), 0) AS n FROM pbi.fact_practice) daily,
+     (SELECT COUNT(*) AS n FROM my_games WHERE match_mode = 'unranked') total;
 
 
 -- ================================================================ status + summary

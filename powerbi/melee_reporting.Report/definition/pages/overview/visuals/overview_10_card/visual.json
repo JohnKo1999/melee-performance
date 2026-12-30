@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Practice Hours"
+                  "Property": "Sessions"
                 }
               },
-              "queryRef": "_Measures.Practice Hours",
-              "nativeQueryRef": "Practice Hours"
+              "queryRef": "_Measures.Sessions",
+              "nativeQueryRef": "Sessions"
             }
           ]
         }
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Practice hours'"
+                  "Value": "'Sessions'"
                 }
               }
             }

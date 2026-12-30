@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "data_quality_10_clusteredBarChart",
   "position": {
     "x": 852,
@@ -28,7 +28,6 @@
               },
               "queryRef": "fact_replay.status",
               "nativeQueryRef": "Status",
-              "active": true,
               "displayName": "Status"
             }
           ]
@@ -67,7 +66,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
