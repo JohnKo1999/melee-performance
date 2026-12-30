@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "matchups_05_pivotTable",
   "position": {
     "x": 20,
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_game"
-                    }
-                  },
-                  "Property": "opp_char"
-                }
-              },
-              "queryRef": "fact_game.opp_char",
-              "nativeQueryRef": "Opponent",
-              "displayName": "Opponent"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "fact_game.stage",
               "nativeQueryRef": "Stage",
+              "active": true,
               "displayName": "Stage"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_game"
+                    }
+                  },
+                  "Property": "opp_char"
+                }
+              },
+              "queryRef": "fact_game.opp_char",
+              "nativeQueryRef": "Opponent",
+              "active": true,
+              "displayName": "Opponent"
             }
           ]
         },
@@ -129,5 +131,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0d2af108e7588040008c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_game"
+              }
+            },
+            "Property": "opp_char"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9191bbcfeee2d888a9ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_game"
+              }
+            },
+            "Property": "stage"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "05271680511a692a0111",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Win Rate (Min Games)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

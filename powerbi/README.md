@@ -32,11 +32,11 @@ games, 3,418–884. These change as you add games.
 
 | Opponent | Games | Record | Win rate | L-cancel rate | Avg death percent |
 |---|---:|---|---:|---:|---:|
-| Fox | 1,315 | 996–319 | 75.7% | 87.0% | 103.9 |
-| Falco | 972 | 809–163 | 83.2% | 84.7% | 118.3 |
-| Captain Falcon | 569 | 423–146 | 74.3% | 85.7% | 100.3 |
-| Marth | 464 | 386–78 | 83.2% | 86.1% | 114.2 |
-| Sheik | 276 | 201–75 | 72.8% | 84.4% | 117.8 |
+| Fox | 1,315 | 996–319 | 75.7% | 88.9% | 103.9 |
+| Falco | 972 | 809–163 | 83.2% | 86.9% | 118.3 |
+| Captain Falcon | 569 | 423–146 | 74.3% | 88.1% | 100.3 |
+| Marth | 464 | 386–78 | 83.2% | 87.2% | 114.2 |
+| Sheik | 276 | 201–75 | 72.8% | 86.6% | 117.8 |
 
 ## Differences from the wireframes
 

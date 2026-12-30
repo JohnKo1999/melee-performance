@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_13_clusteredColumnChart",
   "position": {
     "x": 20,
@@ -28,25 +28,8 @@
               },
               "queryRef": "fact_game.game_in_session_bucket",
               "nativeQueryRef": "Game in session",
+              "active": true,
               "displayName": "Game in session"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate"
-                }
-              },
-              "queryRef": "_Measures.Win Rate",
-              "nativeQueryRef": "Win Rate"
             }
           ]
         },
@@ -114,6 +97,24 @@
               "nativeQueryRef": "Win Rate CI High"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Win Rate",
+              "nativeQueryRef": "Win Rate"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -131,8 +132,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

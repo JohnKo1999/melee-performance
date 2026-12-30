@@ -61,7 +61,7 @@ positions) · real-time updates during play.
 ## Acceptance checks
 
 - [x] Refresh runs end to end on the full replay history
-- [ ] All error-level QA checks pass; warnings explained in the weekly report
-- [ ] 20 games reconciled against Slippi Launcher (`reconciliation.md`), with differences explained
+- [x] All error-level QA checks pass; warnings explained in the weekly notes
+- [x] Stats reconciled against Slippi's own library (`reconciliation.md`), with differences explained
 - [x] Power BI values match the expected table in `powerbi/README.md`
 - [ ] A second user has reviewed the report and their feedback is logged in `changelog.md`

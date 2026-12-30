@@ -25,8 +25,9 @@ which habits I control actually differ between wins and losses?*
   54% (526; 50–58%). I win 64% against Falco (372; 59–69%).
 - **Long sessions cost less than they appear to.** Unranked win rate goes from 93% in games 1–3
   to 89% from game 10 on. In direct games it is 63% and 56%, but those intervals overlap.
-- **Grab success goes with winning more than any other habit measured**, after accounting for
-  match mode, matchup and stage. L-cancel rate shows no clear link. These are associations only.
+- **Grab success goes with winning more than any other habit measured**, followed by wavedashing,
+  after accounting for match mode, matchup and stage. L-cancel rate has only a weak link. These
+  are associations, not proof of cause.
 
 The full reasoning on match mode is in
 [this memo](reports/memos/2026-12-29_direct_vs_unranked.md).
@@ -74,7 +75,8 @@ Then open `powerbi/melee_reporting.pbip` in Power BI Desktop and click **Refresh
 | `reports/weekly_report.xlsx` | Weekly report: pick a week, everything recalculates |
 | `reports/memos/` | Ad-hoc analyses (template included) |
 | `analysis/` | Ad-hoc SQL and a logistic-regression model of habits vs. winning |
-| `docs/` | Requirements, metrics dictionary, reconciliation procedure, changelog |
+| `reconciliation/` | Script that compares my stats with Slippi's own library, and its results |
+| `docs/` | Requirements, metrics dictionary, reconciliation results, changelog |
 
 ## How the data is kept trustworthy
 
@@ -96,8 +98,10 @@ written to `validation_log`.
 An error stops the refresh before anything is published. Warnings are published and shown on
 the Data Quality page and in the Excel report.
 
-**Reconciliation (not done yet):** the procedure for comparing 20 games against Slippi
-Launcher's own stats is in [`docs/reconciliation.md`](docs/reconciliation.md).
+**Reconciliation:** compared with Slippi's official stats library on 400 random games. Every
+stat matches exactly or within 1.5% in total. The first comparison found four errors in my rules,
+including 77% of wavedashes being missed; all are fixed and explained in
+[`docs/reconciliation.md`](docs/reconciliation.md).
 
 **One definition per metric:** [`docs/metrics_dictionary.md`](docs/metrics_dictionary.md).
 Rates are ratios of sums, win rates come with Wilson 95% intervals, and small groups are
@@ -120,8 +124,8 @@ publish.
 
 ## Status
 
-v1.1: full replay history loaded; all error-level checks pass, with one warning (132 player rows
+v1.2: full replay history loaded; all error-level checks pass, with one warning (128 player rows
 above 250% damage per minute, nearly all short, one-sided games). All 59 dashboard
 measures and every chart query were run in Power BI Desktop, and the totals match the exports.
-Next: the Slippi Launcher reconciliation, a practice log, and feedback from a second player. See
+Next: a practice log and feedback from a second player. See
 [`docs/changelog.md`](docs/changelog.md).

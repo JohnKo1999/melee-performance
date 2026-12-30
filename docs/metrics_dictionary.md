@@ -43,14 +43,17 @@ for a timeout or an older replay, most stocks remaining, then lower percent.
 
 ## Neutral and punish (context, not causes)
 
-A **conversion (opening)** starts when a player takes damage and no punish is already running
-on them. It ends after they spend 45 frames (0.75 s) outside hitstun, tumble, knockdown,
-grabbed or thrown states without being hit again, or when they lose a stock.
+These follow the rules in Slippi's own stats library (`slippi-js`).
+
+A **conversion (opening)** starts when a player is put into hitstun or grabbed and no punish is
+already running on them. It ends when they lose a stock, or 45 frames (0.75 s) after they are
+back in control **on the ground** without being hit again. Drifting in the air after hitstun
+does not end it.
 
 | Metric | Definition | Formula |
 |---|---|---|
 | Openings | Conversions I started | count |
-| Opening type | *Neutral win*: neither player was being punished. *Counter hit*: I was being punished and reversed it. *Trade*: both took damage on the same frame | |
+| Opening type | *Neutral win*: neither player was being punished. *Counter hit*: I was being punished and reversed it. *Trade*: both conversions started on the same frame | |
 | Neutral win ratio | My neutral wins ÷ (mine + opponent's) | ratio of sums |
 | Damage per opening | Damage I dealt in conversions ÷ my openings | ratio of sums |
 | Openings per kill | My openings ÷ my kills | ratio of sums |
@@ -60,9 +63,9 @@ grabbed or thrown states without being hit again, or when they lose a stock.
 
 | Metric | Definition | Formula |
 |---|---|---|
-| L-cancel rate | Successful L-cancels ÷ attempts, using the game's own L-cancel flag (one per aerial landing) | ratio of sums |
+| L-cancel rate | Successful L-cancels ÷ attempts, using the game's own L-cancel flag (one per aerial landing). Landings that slide off an edge skip the lag and are not counted as misses | ratio of sums |
 | Button presses per min | New presses of A, B, X, Y, Z, L, R per minute of play (D-pad and Start excluded; stick movement not counted) | duration-weighted |
-| Wavedashes per min | Jumpsquat → airdodge within 8 frames → special landing within 10 frames | count ÷ minutes |
+| Wavedashes per min | Special landing with a jumpsquat in the previous 15 frames, unless the player spent 5+ frames rising to a platform. Frame-perfect wavedashes show no airdodge frame, so none is required | count ÷ minutes |
 | Wavelands | Airdodge → special landing with no jumpsquat (not on the dashboard; in `player_games`) | count |
 | Rolls / spot dodges per min | Entries into roll / spot-dodge states | count ÷ minutes |
 | Missed tech rate | Missed techs ÷ (missed + techs in place + tech rolls + wall techs) | ratio of sums |
@@ -73,7 +76,7 @@ grabbed or thrown states without being hit again, or when they lose a stock.
 | Metric | Definition |
 |---|---|
 | Death | A stock lost (stock count drops) |
-| Kill | An opponent death within **4 s (240 frames)** of my last hit; otherwise counted as a self-destruct |
+| Kill | An opponent death while my conversion on them is still running; otherwise counted as a self-destruct |
 | Kill move | The attacker's last landed move at the final hit before the death |
 | Percent at death | Victim's percent on the frame before the stock was lost |
 | Share of my deaths | Deaths to a move ÷ all my deaths in the current filter |
@@ -100,10 +103,10 @@ grabbed or thrown states without being hit again, or when they lose a stock.
 
 ## Known limitations
 
-- These are **my own implementations** of Slippi-style stats; values differ slightly from
-  Slippi Launcher. Differences are measured in `reconciliation.md`.
-- Damage is detected from percent increases, so self-damage (e.g. Link's bombs) is credited
-  to the opponent.
+- These are **my own implementations** of Slippi's stats. On 400 random games they match
+  Slippi's library exactly or within 1.5% in total: see `reconciliation.md`.
+- A slow slide off an edge is treated as an edge cancel, where Slippi counts some as misses
+  (under 1% of missed L-cancels).
 - Character and stage are taken from the start of the game; a Sheik ↔ Zelda transformation
   mid-game isn't tracked.
 - Session boundaries use a fixed 30-minute gap.

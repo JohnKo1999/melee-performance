@@ -55,16 +55,18 @@ END_METHODS = {1: "time", 2: "game", 3: "game", 7: "no_contest"}
 
 # action-state IDs (Melee internal)
 JUMPSQUAT, LANDING_SPECIAL = 24, 43
+AERIAL_LANDINGS, EDGE_CANCELS = range(70, 75), {29, 245}   # then falling or teetering
 ROLLS, SPOTDODGE, AIRDODGE, LEDGE_GRAB = {233, 234}, 235, 236, 252
 TECH_IN_PLACE, TECH_ROLLS, WALL_TECHS, MISSED_TECHS = 199, {200, 201}, {202, 203}, {183, 191}
 GRAB_ATTEMPTS, GRABBED = {212, 214}, {223, 226}
-# defender is "under control" (hitstun, tumble, knockdown, grabbed, thrown)
-UNDER_CONTROL = set(range(75, 92)) | set(range(183, 199)) | set(range(223, 233)) | set(range(239, 244))
+# punish rules follow Slippi's own stats code (slippi-js), checked in docs/reconciliation.md
+STUNNED = (set(range(75, 92)) | {38, 185, 193} | set(range(223, 233))  # damaged, grabbed
+           | (set(range(266, 305)) - {293}) | set(range(327, 339)))  # command-grabbed
+IN_CONTROL = set(range(14, 25)) | set(range(39, 42)) | set(range(45, 65)) | {212}
 
 FIRST_PLAYABLE_FRAME = -39
 MIN_GAME_SECONDS = 30
 CONVERSION_RESET_FRAMES = 45   # same reset window Slippi uses for punishes
-KILL_CREDIT_FRAMES = 240       # death within 4 s of a hit counts as a kill, else self-destruct
 BUTTON_MASK = 0x0F70           # A B X Y Z L R (no D-pad / Start)
 
 
@@ -201,6 +203,8 @@ def process_game(path: str, me_codes: set[str], my_character: str | None = None)
             "stocks": po.stocks.to_numpy().astype(int),
             "last_attack": po.last_attack_landed.to_numpy(),
             "lcancel": po.l_cancel.to_numpy(),
+            "age": po.state_age.to_numpy(),
+            "y": po.y.to_numpy(),
             "buttons": pr.physical_buttons.fillna(0).to_numpy().astype(int),
         }
 
@@ -231,51 +235,41 @@ def process_game(path: str, me_codes: set[str], my_character: str | None = None)
 
     # ---- deaths, hits, conversions (joint loop over frames)
     n = len(frames)
-    hit = {p: np.zeros(n, bool) for p in ports}           # p took damage this frame
-    death = {p: np.zeros(n, bool) for p in ports}
+    dmg = {}                                              # damage p took this frame
+    death, stunned, control = {}, {}, {}
     for p in ports:
-        d_pct = np.diff(P[p]["pct"], prepend=P[p]["pct"][0])
-        d_stk = np.diff(P[p]["stocks"], prepend=P[p]["stocks"][0])
-        hit[p] = (d_pct > 0) & (d_stk == 0)
-        death[p] = d_stk < 0
+        dmg[p] = np.diff(P[p]["pct"], prepend=P[p]["pct"][0])
+        death[p] = np.diff(P[p]["stocks"], prepend=P[p]["stocks"][0]) < 0
+        stunned[p] = np.isin(P[p]["state"], list(STUNNED))
+        control[p] = np.isin(P[p]["state"], list(IN_CONTROL))
 
     other = {a: b, b: a}
     open_conv = {p: None for p in ports}   # conversion currently being done TO player p
-    free_frames = {p: 0 for p in ports}
-    last_hit_frame = {p: -10**9 for p in ports}
-    conversions = []                        # dicts: attacker, defender, start, dmg, type, killed
+    reset = {p: 0 for p in ports}          # frames since p got back in control
+    conversions = []                       # dicts: attacker, defender, start, end, damage, type
     stocks_rows = []
     stock_start = {p: 0 for p in ports}
 
     for i in range(n):
-        new_this_frame = {}
         for d in ports:  # d = defender
             atk = other[d]
-            if hit[d][i]:
-                dmg = P[d]["pct"][i] - P[d]["pct"][i - 1]
+            if stunned[d][i]:
                 if open_conv[d] is None:
-                    conv = {"attacker": atk, "defender": d, "start": i, "damage": 0.0,
-                            "killed": False, "type": None}
-                    open_conv[d] = conv
-                    conversions.append(conv)
-                    new_this_frame[d] = conv
-                open_conv[d]["damage"] += dmg
-                open_conv[d]["last_move"] = P[atk]["last_attack"][i]
-                last_hit_frame[d] = i
-                free_frames[d] = 0
-            elif open_conv[d] is not None:
-                free_frames[d] = 0 if P[d]["state"][i] in UNDER_CONTROL else free_frames[d] + 1
-                if free_frames[d] > CONVERSION_RESET_FRAMES:
-                    open_conv[d] = None
+                    open_conv[d] = {"attacker": atk, "defender": d, "start": i, "end": None,
+                                    "damage": 0.0, "last_move": None, "type": None}
+                    conversions.append(open_conv[d])
+                if dmg[d][i] > 0:
+                    open_conv[d]["damage"] += dmg[d][i]
+                    open_conv[d]["last_move"] = int(P[atk]["last_attack"][i])
+                reset[d] = 0
+            conv = open_conv[d]
+            if conv is not None and (reset[d] > 0 or (control[d][i] and not stunned[d][i])):
+                reset[d] += 1              # once started, the clock runs until the next hit
 
             if death[d][i]:
-                credited = i - last_hit_frame[d] <= KILL_CREDIT_FRAMES
                 move = None
-                if credited:
-                    lh = last_hit_frame[d]
-                    move = MOVES.get(int(P[atk]["last_attack"][lh]), f"move_{int(P[atk]['last_attack'][lh])}")
-                    if open_conv[d] is not None:
-                        open_conv[d]["killed"] = True
+                if conv is not None and conv["last_move"] is not None:
+                    move = MOVES.get(conv["last_move"], f"move_{conv['last_move']}")
                 stocks_rows.append({
                     "game_id": file_id,
                     "victim_is_me": codes[ports.index(d)] == me_code,
@@ -283,22 +277,25 @@ def process_game(path: str, me_codes: set[str], my_character: str | None = None)
                     "death_frame": int(frames[i]),
                     "percent_at_death": round(float(P[d]["pct"][i - 1]), 1),
                     "stock_duration_s": round((i - stock_start[d]) / 60, 1),
-                    "killed_by": "self_destruct" if not credited else "opponent",
-                    "kill_move": move,
+                    "killed_by": "self_destruct" if conv is None else "opponent",
+                    "kill_move": move if conv is None or move else "Unknown",
                 })
                 stock_start[d] = i
-                open_conv[d] = None
-                free_frames[d] = 0
+            if conv is not None and (death[d][i] or reset[d] > CONVERSION_RESET_FRAMES):
+                conv["end"] = i
+                open_conv[d], reset[d] = None, 0
 
-        # opening type for conversions that started this frame
-        for d, conv in new_this_frame.items():
-            atk = conv["attacker"]
-            if atk in new_this_frame:
-                conv["type"] = "trade"
-            elif open_conv[atk] is not None and open_conv[atk] is not conv:
-                conv["type"] = "counter_hit"   # attacker was being punished and reversed it
-            else:
-                conv["type"] = "neutral_win"
+    # opening types, in start order
+    last_end = {p: None for p in ports}    # end of the latest conversion done TO player p
+    starts = Counter(c["start"] for c in conversions)
+    for conv in sorted(conversions, key=lambda c: c["start"]):
+        last_end[conv["defender"]] = conv["end"]
+        if starts[conv["start"]] == 2:
+            conv["type"] = "trade"
+            continue
+        # Slippi looks up the attacker, or the defender when no damage was dealt (e.g. a dropped grab)
+        prior = last_end[conv["attacker"] if conv["last_move"] is not None else conv["defender"]]
+        conv["type"] = "counter_hit" if prior is not None and prior > conv["start"] else "neutral_win"
 
     first_death = min((s["death_frame"], s["victim_is_me"]) for s in stocks_rows) if stocks_rows else None
 
@@ -317,25 +314,36 @@ def process_game(path: str, me_codes: set[str], my_character: str | None = None)
         opp_sds = sum(1 for s in stocks_rows
                       if s["victim_is_me"] != is_me and s["killed_by"] == "self_destruct")
         lc = P[p]["lcancel"]
-        lc_edge = (lc > 0) & (np.concatenate([[0], lc[:-1]]) != lc)
-        lc_ok, lc_fail = int(((lc == 1) & lc_edge).sum()), int(((lc == 2) & lc_edge).sum())
+        # one attempt per aerial landing; sliding off an edge skips the lag, so it isn't a miss
+        age = P[p]["age"]
+        starts_at = np.flatnonzero(np.concatenate([[True], (st[1:] != st[:-1]) | (age[1:] < age[:-1])]))
+        next_state = np.append(st[starts_at[1:]], -1)
+        landing = np.isin(st[starts_at], list(AERIAL_LANDINGS))
+        lc_ok = int((landing & (lc[starts_at] == 1)).sum())
+        lc_fail = int((landing & (lc[starts_at] == 2) & ~np.isin(next_state, list(EDGE_CANCELS))).sum())
         btn = P[p]["buttons"] & BUTTON_MASK
         presses = sum(bin(int(x)).count("1") for x in (btn & ~np.concatenate([[0], btn[:-1]]))[playing])
 
-        # wavedash = jumpsquat -> airdodge (<=8f) -> special landing (<=10f); else waveland
-        land = np.flatnonzero(entries(st, LANDING_SPECIAL))
-        ad = np.flatnonzero(entries(st, AIRDODGE))
-        js = np.flatnonzero(entries(st, JUMPSQUAT))
+        # special landing out of a jump or airdodge. Frame-perfect wavedashes go straight from
+        # jumpsquat to landing, so an airdodge frame is not required.
         wd = wl = 0
-        for f in land:
-            prior_ad = ad[(ad < f) & (ad >= f - 10)]
-            if len(prior_ad) == 0:
+        y = P[p]["y"]
+        for f in np.flatnonzero(entries(st, LANDING_SPECIAL)):
+            if f == 0 or not (JUMPSQUAT <= st[f - 1] <= 34 or st[f - 1] == AIRDODGE):
                 continue
-            a0 = prior_ad[-1]
-            if len(js[(js < a0) & (js >= a0 - 8)]):
-                wd += 1
-            else:
+            recent = st[max(0, f - 14):f + 1]
+            if AIRDODGE in recent and len(np.unique(recent)) == 2:
+                continue                       # a long airdodge that happened to land
+            squat = np.flatnonzero(recent == JUMPSQUAT)
+            if len(squat) == 0:
                 wl += 1
+                continue
+            jump_frames = ((recent > JUMPSQUAT) & (recent <= 34)).sum()
+            rose = abs(y[f] - y[f - len(recent) + 1 + squat[-1]]) > 0.1
+            if jump_frames >= 5 and rose:      # jumped to a platform, then landed on it
+                wl += 1
+            else:
+                wd += 1
 
         opp_code = g.players[ports.index(q)]["connect_code"]
         neutral = [c for c in my_conv if c["type"] == "neutral_win"]

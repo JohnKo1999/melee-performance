@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "habits_07_pivotTable",
   "position": {
     "x": 20,
@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_game.opp_char",
               "nativeQueryRef": "Opponent",
+              "active": true,
               "displayName": "Opponent"
             }
           ]
@@ -136,8 +137,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {

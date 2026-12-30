@@ -1,62 +1,55 @@
-# Reconciliation against Slippi Launcher
+# Reconciliation against Slippi's own stats
 
-**Why:** my stats are my own implementation of Slippi-style metrics. Before anyone trusts
-the dashboard, I compare a sample of games against Slippi Launcher's own stats page and
-explain every difference.
+**Why:** the parser is my own implementation of Slippi-style stats. Before anyone trusts the
+dashboard, its numbers are compared with an outside source and every difference is explained.
 
-## Procedure
+**Source:** [`slippi-js`](https://github.com/project-slippi/slippi-js) 9.1.3, Slippi's official
+stats library, which Slippi Launcher is built on. This compares with the library, not with
+numbers read off Launcher's screen.
 
-1. The 20 games below cover several matchups and stages, with two quit-outs and one game
-   against Ice Climbers.
-2. Open each one in Slippi Launcher → **Stats**.
-3. Type its numbers into the yellow cells of `reconciliation.xlsx`.
-4. **Tolerance:** winner and kills must match exactly, and L-cancel rate after rounding.
-   Damage, neutral wins, damage per opening and openings per kill may differ by up to 10%, because the
-   conversion logic is a reimplementation. Anything outside tolerance gets a row in the
-   *Differences* table.
-5. Fix bugs, or document intended definition differences in `metrics_dictionary.md`, and
-   log the change in `changelog.md`.
+## Result (2026-12-29)
 
-## Sample
+**Every stat matches exactly or within 1.5% in total**, on 400 random Marth games, both players
+in each (800 player-games). This sample was drawn with a new random seed after the
+fixes below were finished; a few games may overlap the 418 used to find the problems.
 
-**Status: not started.** The games are chosen and this project's values are filled in; Slippi
-Launcher's values still have to be typed into [`reconciliation.xlsx`](reconciliation.xlsx).
-
-| # | File | Opponent | Stage | Notes |
-|---|---|---|---|---|
-| 1 | `Game_20250209T174432.slp` | Luigi | Final Destination |  |
-| 2 | `Game_20250228T104211.slp` | Ice Climbers | Fountain of Dreams |  |
-| 3 | `Game_20250329T120158.slp` | Yoshi | Battlefield |  |
-| 4 | `Game_20250508T152542.slp` | Link | Final Destination | quit-out |
-| 5 | `Game_20250714T211005.slp` | Pikachu | Dream Land |  |
-| 6 | `Game_20251111T001705.slp` | Marth | Final Destination |  |
-| 7 | `Game_20251111T224251.slp` | Peach | Dream Land |  |
-| 8 | `Game_20260206T215346.slp` | Sheik | Yoshi's Story | quit-out |
-| 9 | `Game_20260414T214350.slp` | Dr. Mario | Fountain of Dreams |  |
-| 10 | `Game_20260421T172439.slp` | Sheik | Fountain of Dreams |  |
-| 11 | `Game_20260704T000051.slp` | Young Link | Fountain of Dreams |  |
-| 12 | `Game_20260804T111917.slp` | Fox | Battlefield |  |
-| 13 | `Game_20260925T144436.slp` | Donkey Kong | Battlefield |  |
-| 14 | `Game_20261014T113040.slp` | Ice Climbers | Pokémon Stadium |  |
-| 15 | `Game_20261111T150009.slp` | Captain Falcon | Fountain of Dreams |  |
-| 16 | `Game_20261214T220354.slp` | Mr. Game & Watch | Dream Land |  |
-| 17 | `Game_20261214T225952.slp` | Falco | Final Destination |  |
-| 18 | `Game_20261226T142828.slp` | Fox | Dream Land |  |
-| 19 | `Game_20261226T143401.slp` | Fox | Fountain of Dreams |  |
-| 20 | `Game_20261226T144253.slp` | Fox | Final Destination |  |
-
-## Comparison
-
-In [`reconciliation.xlsx`](reconciliation.xlsx): type Launcher's number in the yellow column and
-the sheet marks each row OK or CHECK. Explain every CHECK below.
+| Stat | Player-games matching exactly | This project | Slippi | Total difference |
+|---|---:|---:|---:|---:|
+| won | 100.0% | 400 | 400 | 0.0% |
+| kills | 100.0% | 2,067 | 2,067 | 0.0% |
+| damage dealt | 100.0% | 251,058 | 251,058 | 0.0% |
+| openings | 100.0% | 11,061 | 11,061 | 0.0% |
+| neutral wins | 100.0% | 6,123 | 6,123 | 0.0% |
+| counter hits | 99.1% | 4,690 | 4,682 | +0.2% |
+| l cancel success | 100.0% | 15,198 | 15,198 | 0.0% |
+| l cancel fail | 99.0% | 1,966 | 1,974 | -0.4% |
+| wavedashes | 100.0% | 17,118 | 17,118 | 0.0% |
+| wavelands | 100.0% | 4,662 | 4,662 | 0.0% |
+| rolls | 100.0% | 1,664 | 1,664 | 0.0% |
+| spotdodges | 98.5% | 1,382 | 1,403 | -1.5% |
+| ledge grabs | 100.0% | 6,171 | 6,171 | 0.0% |
+| grab attempts | 97.4% | 7,731 | 7,741 | -0.1% |
+| grabs landed | 99.2% | 4,487 | 4,485 | 0.0% |
+| missed techs | 100.0% | 2,546 | 2,546 | 0.0% |
+| ground techs | 100.0% | 3,355 | 3,355 | 0.0% |
 
 ## Differences found and their causes
 
-| Metric | Size of difference | Cause | Action (fixed / documented) | Changelog entry |
-|---|---|---|---|---|
-| | | | | |
+The first comparison did not match. All four causes were errors in this project.
 
-## Result
+| Stat | Size | Cause | Action |
+|---|---|---|---|
+| Wavedashes | 77% missed | The rule required an airdodge frame, but frame-perfect wavedashes go straight from jumpsquat to landing | Fixed |
+| Openings, neutral wins, damage per opening | Openings about 40% too high | A punish ended when the opponent left hitstun, even in mid-air. Slippi waits until they are in control on the ground | Fixed |
+| Missed L-cancels | 18% too many | Landings that slid off an edge counted as misses | Fixed |
+| Kills vs. self-destructs | Self-destructs 50% too high | A 4-second limit on crediting the last hit, which Slippi doesn't use | Fixed |
+| Missed L-cancels, spot dodges, grabs, counter hits | 1.5% or less | Rare edge cases, such as slow slides off an edge | Accepted |
 
-*Fill in when done:* "Of 20 games, N metrics matched exactly, M were within tolerance,
-K differences were explained and fixed (see changelog v1.x)."
+## Repeat it
+
+Run this after any change to the parser (needs Node.js):
+
+```bash
+cd reconciliation && npm install && cd ..
+python reconciliation/compare.py --seed 2026     # change the seed for a different sample
+```

@@ -3,6 +3,15 @@
 Record every change to metric definitions, cleaning rules, QA checks, or report layout,
 plus each review from a report user. Newest first.
 
+## v1.2: 2026-12-29
+Changed:   Openings, neutral wins, kills, missed L-cancels, wavedashes and wavelands now follow
+           the rules in Slippi's own stats library. Added `reconciliation/compare.py`.
+Why:       The first comparison with that library found four errors (see reconciliation.md).
+Impact:    Wavedashes per minute 1.8 → 11.0; openings per kill 6.7 → 4.5; damage per opening
+           17.4 → 25.4; neutral win ratio 53.9% → 51.2%; L-cancel rate 85.7% → 87.7%. Games, wins
+           and losses did not change. Wavedashing now ranks second among habits linked to winning.
+Verified:  400 fresh random games match Slippi's library exactly or within 1.5% in total.
+
 ## v1.1: 2026-12-29
 Changed:   Two connect codes are read as one player; only Marth games count; replays parse in
            parallel and only when new; opponent IDs use a secret key; check G12 ignores

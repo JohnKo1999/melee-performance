@@ -21,7 +21,7 @@ direct and unranked results separately; the combined win rate mainly shows which
 |---|---|---|
 | Quit-outs | Without them the gap is wider: 91% vs 52% | Not the cause |
 | Matchup mix | With direct's mix of characters, my unranked win rate would be 92% | Not the cause |
-| My execution | L-cancel rate 86.0% direct vs 85.5% unranked; missed techs 49.5% vs 48.8% | Not the cause |
+| My execution | L-cancel rate 88.0% direct vs 87.6% unranked; wavedashes 10.8 vs 11.2 per minute; missed techs 49.5% vs 48.8% | Not the cause |
 | Opponent mix | Win rates of 50% (400 games), 53% (334) and 59% (92) against the top 3; 63% against everyone else | Part of the cause |
 | Opponent strength | See below | Likely the main cause |
 
@@ -30,16 +30,16 @@ Direct opponents beat me in the places a stronger player would:
 | Measure | Direct | Unranked |
 |---|---:|---:|
 | I take the first stock | 51% | 79% |
-| Neutral win ratio | 47.7% | 56.8% |
-| Openings they need to take a stock | 8.0 | 11.4 |
-| Openings I need to take a stock | 7.2 | 6.5 |
-| Damage they deal per opening | 15.8 | 13.9 |
+| Neutral win ratio | 45.5% | 54.0% |
+| Openings they need to take a stock | 5.4 | 8.2 |
+| Openings I need to take a stock | 5.1 | 4.3 |
+| Damage they deal per opening | 21.8 | 18.0 |
 
 ## Conclusion and recommendation
 
 - Report the two modes separately, and use direct games to judge improvement: they are close
   contests, so a change in my play is easier to see.
-- The biggest gap is on defense: direct opponents need about 30% fewer openings to take a stock.
+- The biggest gap is on defense: direct opponents need about a third fewer openings to take a stock.
   Reviewing how I escape follow-ups is a sensible first practice topic.
 - What would change this conclusion: opponent ratings showing the two groups are equally strong.
 
@@ -50,4 +50,4 @@ Direct opponents beat me in the places a stronger player would:
 - Games against the same person are not independent, so the direct interval is too narrow.
 - Neutral and punish numbers describe how games were won. They don't prove why.
 
-*Source: `exports/fact_game.csv`, refresh of 2026-12-29.*
+*Source: `exports/fact_game.csv`, refresh of 2026-12-29, after the v1.2 corrections.*
