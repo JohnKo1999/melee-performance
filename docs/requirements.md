@@ -1,6 +1,6 @@
 # Requirements: Melee Performance Reporting Suite
 
-*Version 1.3 · Owner: me · Status: built (see changelog.md)*
+*Version 1.4 · Owner: me · Status: built (see changelog.md)*
 
 ## Purpose
 
@@ -15,7 +15,7 @@ game by game.
 | **Player** (primary) | How long did I play unranked on each day? Do longer days go worse? | Power BI: Unranked Practice · Excel report, *Unranked by day* sheet |
 | **Player** | Am I improving? Which matchups and stages are weakest? Do I get worse late in a session? What kills me? | Power BI: Overview, Matchups & Stages · Weekly Excel report |
 | **Player, as coach of themself** | Which controllable habits (L-cancelling, rolling, tech choices) differ between wins and losses? | Power BI: Habits & Execution · `analysis/model.py` |
-| **Analyst** (me, maintaining it) | Is this week's data complete and correct before anyone reads it? | Power BI: Data Quality · QA gate in `refresh.py` |
+| **Analyst** (me, maintaining it) | Is the data complete and correct before anyone reads it? | Power BI: Data Quality · QA gate in `refresh.py` |
 
 ## Data sources
 
@@ -41,7 +41,7 @@ Full definitions: `metrics_dictionary.md`.
 
 ## Non-functional requirements
 
-- **One command refresh**, under a minute for a typical week's replays.
+- **One command refresh**, under a minute when only new replays need parsing.
 - **QA gate:** a failed error-level check blocks publication of exports.
 - **Single source of truth:** every metric is defined once (SQL view or DAX measure) and
   documented in the metrics dictionary.

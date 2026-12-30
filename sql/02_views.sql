@@ -26,7 +26,8 @@ $$ LANGUAGE sql IMMUTABLE;
 
 -- ---------------------------------------------------------------- my_games
 -- One row per valid game from my point of view, with the opponent's stats alongside
--- and session fields (a new session starts after a gap of more than 30 minutes).
+-- and session fields (a new session starts after a break of more than 30 minutes between one
+-- game ending and the next starting, in any match mode).
 CREATE VIEW my_games AS
 WITH base AS (
   SELECT g.game_id,
@@ -63,7 +64,8 @@ WITH base AS (
 ),
 flagged AS (
   SELECT *,
-         CASE WHEN start_at - LAG(start_at) OVER (ORDER BY start_at) <= INTERVAL '30 minutes'
+         CASE WHEN start_at - LAG(start_at + duration_s * INTERVAL '1 second')
+                              OVER (ORDER BY start_at) <= INTERVAL '30 minutes'
               THEN 0 ELSE 1 END AS new_session
   FROM base
 ),
@@ -185,7 +187,10 @@ SELECT s.game_id,
        CASE WHEN s.victim_is_me THEN 'Me' ELSE 'Opponent' END   AS victim,
        s.stock_number, s.percent_at_death, s.stock_duration_s,
        s.killed_by,
-       COALESCE(s.kill_move, 'Self-destruct')                  AS kill_move
+       CASE WHEN s.kill_move IS NULL THEN 'Self-destruct'
+            WHEN s.kill_move LIKE 'move\_%' OR s.kill_move IN ('Misc', 'Unknown')
+              THEN 'Other / unknown'      -- the replay gives no usable move name
+            ELSE s.kill_move END                               AS kill_move
 FROM stocks s
 JOIN games g ON g.game_id = s.game_id AND g.is_valid;
 

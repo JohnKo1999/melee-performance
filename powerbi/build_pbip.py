@@ -372,7 +372,7 @@ PAGES = [
             ("Look for 30+ games in each group.", BODY)]),
     ]),
     ("data_quality", "Data Quality", [
-        header("Data Quality", "can I trust these numbers this week?"),
+        header("Data Quality", "can I trust these numbers?"),
         slicer((20, 68, 420, 64), "Date range", "dim_date.date", "Between", sync=False),
         card((452, 68, 500, 64), None, "[Data Status]"),
         card((964, 68, 296, 64), None, "[Last Refresh]"),
@@ -390,7 +390,7 @@ PAGES = [
         visual("clusteredBarChart", (852, 236, 408, 228), "Replays by status",
                {"Category": [("fact_replay.status", "Status")], "Y": ["[Replays]"]}, labels(no_legend()),
                sort=("[Replays]", "Descending")),
-        visual("columnChart", (852, 474, 408, 230), "Replays per month (gaps = missing files)",
+        visual("columnChart", (852, 474, 408, 230), "Replays per month (gaps can mean missing files)",
                {"Category": ["dim_date.month_start"], "Y": ["[Replays]"], "Series": ["fact_replay.status"]}),
     ]),
 ]

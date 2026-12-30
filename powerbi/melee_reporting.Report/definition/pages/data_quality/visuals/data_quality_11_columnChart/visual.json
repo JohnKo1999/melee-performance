@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Replays per month (gaps = missing files)'"
+                  "Value": "'Replays per month (gaps can mean missing files)'"
                 }
               }
             }

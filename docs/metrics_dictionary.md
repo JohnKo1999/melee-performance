@@ -35,7 +35,7 @@ for a timeout or an older replay, most stocks remaining, then lower percent.
 
 | Metric | Definition | Formula | Kind |
 |---|---|---|---|
-| Session | Consecutive games with no gap over 30 minutes between start times | `LAG` + running `SUM` in `my_games` | Context |
+| Session | Consecutive games, in any match mode, with no break over 30 minutes between one ending and the next starting | `LAG` + running `SUM` in `my_games` | Context |
 | Game in session | 1 for the first game of a session, 2 for the next… (bucketed `10+`) | `ROW_NUMBER() OVER (PARTITION BY session_id)` | Context |
 | Games per session | games ÷ distinct sessions | | Context |
 | First stock rate | Share of games where the opponent lost the first stock | `took_first_stock` | Context |
@@ -66,7 +66,7 @@ does not end it.
 | L-cancel rate | Successful L-cancels ÷ attempts, using the game's own L-cancel flag (one per aerial landing). Landings that slide off an edge skip the lag and are not counted as misses | ratio of sums |
 | Button presses per min | New presses of A, B, X, Y, Z, L, R per minute of play (D-pad and Start excluded; stick movement not counted) | duration-weighted |
 | Wavedashes per min | Special landing with a jumpsquat in the previous 15 frames, unless the player spent 5+ frames rising to a platform. Frame-perfect wavedashes show no airdodge frame, so none is required | count ÷ minutes |
-| Wavelands | Airdodge → special landing with no jumpsquat (not on the dashboard; in `player_games`) | count |
+| Wavelands | Special landing out of an airdodge or jump with no jumpsquat in the previous 15 frames, or after a jump that rose to a platform. Long airdodges that happen to land are not counted (not on the dashboard; in `player_games`) | count |
 | Rolls / spot dodges per min | Entries into roll / spot-dodge states | count ÷ minutes |
 | Missed tech rate | Missed techs ÷ (missed + techs in place + tech rolls + wall techs) | ratio of sums |
 | Grab success rate | Opponent entering a grabbed state ÷ my grab attempts (standing + dash grab) | ratio of sums |
@@ -77,7 +77,7 @@ does not end it.
 |---|---|
 | Death | A stock lost (stock count drops) |
 | Kill | An opponent death while my conversion on them is still running; otherwise counted as a self-destruct |
-| Kill move | The attacker's last landed move at the final hit before the death |
+| Kill move | The attacker's last landed move at the final hit before the death. *Other / unknown* groups the few deaths where the replay gives no usable move name |
 | Percent at death | Victim's percent on the frame before the stock was lost |
 | Share of my deaths | Deaths to a move ÷ all my deaths in the current filter |
 | Stock duration | Seconds from the previous stock loss (or game start) to this one |
@@ -88,7 +88,7 @@ Worked out from replay timestamps, so it covers the full history with nothing lo
 
 | Metric | Definition |
 |---|---|
-| Unranked session | A run of unranked games with no break over 30 minutes between one ending and the next starting. Direct games are ignored, so a long stretch of them ends the session |
+| Unranked session | A run of unranked games with no break over 30 minutes between one ending and the next starting. Direct games are ignored, so a long stretch of them ends the session. The general *Session* above counts every mode, so the two totals differ |
 | Unranked minutes | First game's start to last game's end, added up over the day's sessions. Includes queueing and short breaks |
 | Practice day | A day with at least one unranked session. A session that passes midnight counts for the day it started |
 | Time in game share | Minutes spent inside games ÷ unranked minutes |

@@ -47,7 +47,7 @@ FROM (
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'G03', 'Stocks remaining is between 0 and 4', 'error', 'player_games',
        COUNT(*), first_five(array_agg(game_id || '/' || player_id ORDER BY game_id))
-FROM player_games WHERE stocks_remaining NOT BETWEEN 0 AND 4;
+FROM player_games WHERE stocks_remaining IS NULL OR stocks_remaining NOT BETWEEN 0 AND 4;
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'G04', 'L-cancel rate is between 0 and 1 and equals success / attempts', 'error', 'player_games',
@@ -96,7 +96,7 @@ FROM (
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'G09', 'Percent at death is between 0 and 999', 'warning', 'stocks',
        COUNT(*), first_five(array_agg(game_id ORDER BY game_id))
-FROM stocks WHERE percent_at_death NOT BETWEEN 0 AND 999;
+FROM stocks WHERE percent_at_death IS NULL OR percent_at_death NOT BETWEEN 0 AND 999;
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'G10', 'Valid games last 30 s to 8 min (longer means a timeout or a timer setting)', 'warning', 'games',
@@ -128,7 +128,8 @@ FROM games WHERE is_valid;
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'P01', 'Unranked time per day is above 0 and at most 24 hours', 'error', 'fact_practice',
        COUNT(*), first_five(array_agg(practice_date::text ORDER BY practice_date))
-FROM pbi.fact_practice WHERE session_minutes <= 0 OR session_minutes > 1440;
+FROM pbi.fact_practice
+WHERE session_minutes IS NULL OR session_minutes <= 0 OR session_minutes > 1440;
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'P02', 'Time in games never exceeds session time', 'error', 'fact_practice',

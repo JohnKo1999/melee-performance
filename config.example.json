@@ -5,5 +5,7 @@
   "me": [
     "ABCD#123"
   ],
-  "character": "Marth"
+  "character": "Marth",
+  "tz": "America/Los_Angeles",
+  "db": "melee"
 }

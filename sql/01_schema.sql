@@ -35,7 +35,7 @@ CREATE TABLE player_games (
     won                    boolean,
     stocks_remaining       int,
     stocks_taken           int,
-    kills                  int,                  -- opponent deaths within 4 s of my hit
+    kills                  int,                  -- opponent deaths while my punish was running
     opp_self_destructs     int,
     took_first_stock       boolean,
     damage_dealt           numeric(7,1),

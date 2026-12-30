@@ -3,6 +3,18 @@
 Record every change to metric definitions, cleaning rules, QA checks, or report layout.
 Newest first.
 
+## v1.4: 2026-12-29
+Changed:   Sessions are now measured from one game's end to the next one's start everywhere;
+           `my_games` used start to start. Kill moves with no usable name are grouped as
+           *Other / unknown*. Checks G03, G09 and P01 also catch missing values. `tz` can be set in
+           `config.json`. Corrected documentation, including the Sheik result missing from the README.
+Why:       A full review found two session definitions, raw codes such as `move_60` among the kill
+           moves, and a check that let a missing stock count through.
+Impact:    Sessions in all modes 256 → 254; 30 games get a new number within their session. 56 of
+           23,893 stocks relabelled. Games, results and unranked time did not change.
+Verified:  Data broken on purpose in 23 ways, at least once per check: every one was caught. An
+           error stopped `refresh.py` and left the published files untouched.
+
 ## v1.3: 2026-12-29
 Changed:   Unranked practice time per day is worked out from replay timestamps. Added
            `v_unranked_sessions`, an Unranked Practice dashboard page, an *Unranked by day* Excel

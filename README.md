@@ -25,13 +25,15 @@ between wins and losses?*
   played under 30 minutes or over 2 hours that day.
 - **Who I play matters most.** I win 90% of unranked games (2,933; 89–91%) and 56% of direct
   games (1,369; 54–59%). The overall 79% mostly reflects that mix, so read each mode separately.
-- **Weakest common matchups in direct games:** Captain Falcon 49% (221 games; 42–55%) and Fox
-  54% (526; 50–58%). I win 64% against Falco (372; 59–69%).
-- **Long sessions cost less than they appear to.** Unranked win rate goes from 93% in games 1–3
-  to 89% from game 10 on. In direct games it is 63% and 56%, but those intervals overlap.
+- **Weakest matchups in direct games:** Captain Falcon 49% (221 games; 42–55%) and Fox 54%
+  (526; 50–58%), against 64% for Falco (372; 59–69%). Sheik looks far worse at 17% (47; 9–30%),
+  but 46 of those games are against one opponent, who leads 39–7, so it can't be read as a matchup
+  result. With only 28 direct opponents, the other matchups partly reflect who I play too.
+- **Results slip slightly in long unranked sessions:** 93% in games 1–3 (90–95%), 89% from game 10
+  on (87–90%). Direct games go from 63% to 56%, but those intervals overlap.
 - **Grab success goes with winning more than any other habit measured**, followed by wavedashing,
-  after accounting for match mode, matchup and stage. L-cancel rate has only a weak link. These
-  are associations, not proof of cause.
+  after accounting for match mode, matchup and stage. Against Fox alone the wavedash link is not
+  clear. L-cancel rate has only a weak link. These are associations, not proof of cause.
 
 The full reasoning on match mode is in
 [this memo](reports/memos/2026-12-29_direct_vs_unranked.md).
@@ -57,8 +59,9 @@ One command runs all 6 steps: parse replays → load PostgreSQL →
 QA checks → publish exports → regenerate Power Query scripts → build the Excel report.
 `config.json` (git-ignored) holds your replay folders, one or more connect codes, and the
 character to count; games on other characters are logged but left out of every metric. Only new
-or changed replays are parsed, so later runs take seconds. Database connection
-comes from `--db` or the standard `PGHOST` / `PGUSER` / `PGPASSWORD` variables.
+or changed replays are parsed, so later runs take seconds. Set `tz` to your own time zone: it
+decides which day a game belongs to. `db` is a database name or a `postgresql://` URL; the standard
+`PGHOST` / `PGUSER` / `PGPASSWORD` variables also work.
 
 Then open `powerbi/melee_reporting.pbip` in Power BI Desktop and click **Refresh**. See
 [`powerbi/README.md`](powerbi/README.md).
@@ -96,7 +99,7 @@ written to `validation_log`.
 | Deaths in the stocks table equal the opponent's stocks taken (cross-table reconciliation) | error |
 | L-cancel rate is consistent with its own success and attempt counts | error |
 | Unranked time per day is plausible, and daily games add up to the game table | error |
-| Data freshness under 14 days; under 20% of replays excluded; plausible damage per minute | warning |
+| Data freshness under 14 days; under 20% of in-scope replays excluded; plausible damage per minute | warning |
 
 An error stops the refresh before anything is published. Warnings are published and shown on
 the Data Quality page and in the Excel report.
@@ -114,7 +117,7 @@ hidden rather than shown as misleading 100%s.
 
 - **Outcome stats vs. habits.** Neutral win ratio and damage per opening describe *how* a
   game was won; they nearly define winning. The Habits page and `analysis/model.py` focus on
-  things I control: L-cancelling, rolling, tech choices, grab success.
+  things I control: L-cancelling, wavedashing, rolling, tech choices, grab success.
 - **Confounding.** A strong opponent can worsen my execution *and* beat me. Compare
   within a matchup, and treat differences as associations, not proof.
 - **Sample size.** Weekly win rates on a few games swing wildly. Read the interval, not the point.
@@ -122,13 +125,12 @@ hidden rather than shown as misleading 100%s.
 ## Privacy
 
 Opponents' names and connect codes never leave the parser: they become stable anonymous IDs,
-hashed with a secret key (`.anon_salt`, git-ignored) so they can't be matched to guessed codes. Raw replays are git-ignored. The CSVs in `data/` and `exports/` are safe to
-publish.
+hashed with a secret key (`.anon_salt`, git-ignored) so they can't be matched to guessed codes.
+Raw replays are git-ignored. The CSVs in `data/` and `exports/` are safe to publish.
 
 ## Status
 
-v1.3: full replay history loaded; all error-level checks pass, with one warning (128 player rows
-above 250% damage per minute, nearly all short, one-sided games). All 65 dashboard
-measures and every chart query were run in Power BI Desktop, and the totals match the exports.
-See
+v1.4: full replay history loaded; all error-level checks pass, with one warning (128 player rows
+above 250% damage per minute, nearly all short, one-sided games). All 65 dashboard measures and
+every chart query were run in Power BI Desktop, and the totals match the exports. See
 [`docs/changelog.md`](docs/changelog.md).

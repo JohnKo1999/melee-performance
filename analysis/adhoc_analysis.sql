@@ -41,7 +41,7 @@ HAVING COUNT(*) >= :min_games
 ORDER BY my_char, opp_char, win_rate DESC;
 
 
-\echo '== 4. Session fatigue: win rate by game number within a session (30-min gap = new session)'
+\echo '== 4. Session fatigue: win rate by game number within a session (break over 30 min = new session)'
 SELECT CASE WHEN game_in_session >= 10 THEN '10+' ELSE game_in_session::text END AS game_in_session,
        COUNT(*)                AS games,
        ROUND(AVG(won::int), 3) AS win_rate

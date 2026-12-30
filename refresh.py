@@ -110,7 +110,7 @@ def main():
     ap.add_argument("--character", default=cfg.get("character"),
                     help="only count games where you played this character, e.g. Marth")
     ap.add_argument("--db", default=cfg.get("db", "melee"), help="database name or postgresql:// URL")
-    ap.add_argument("--tz", default="America/Los_Angeles", help="your IANA time zone, for dates and sessions")
+    ap.add_argument("--tz", default=cfg.get("tz", "America/Los_Angeles"), help="your IANA time zone, for dates and sessions")
     ap.add_argument("--psql", default=find_psql(), help="path to psql")
     ap.add_argument("--force", action="store_true", help="publish exports even if QA errors fail")
     args = ap.parse_args()

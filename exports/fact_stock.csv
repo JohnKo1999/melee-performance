@@ -109,7 +109,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 0108d5b0a97a,Opponent,3,128.3,29.9,opponent,Neutral B
 0108d5b0a97a,Opponent,2,86.8,26.6,opponent,Back Air
 0108d5b0a97a,Opponent,1,69.4,20.0,opponent,Forward Smash
-01333b630f2c,Me,4,148.6,132.3,opponent,Misc
+01333b630f2c,Me,4,148.6,132.3,opponent,Other / unknown
 01333b630f2c,Opponent,3,155.1,72.8,opponent,Up Tilt
 01333b630f2c,Opponent,4,83.4,32.7,opponent,Down Air
 01333b630f2c,Opponent,2,125.8,65.0,opponent,Forward Smash
@@ -346,7 +346,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 0398bc58f5bb,Me,4,50.0,55.2,opponent,Down B
 03b05a72733c,Me,4,45.6,60.7,opponent,Up Air
 03b05a72733c,Opponent,3,27.4,16.5,self_destruct,Self-destruct
-03b05a72733c,Opponent,2,4.0,23.2,opponent,Unknown
+03b05a72733c,Opponent,2,4.0,23.2,opponent,Other / unknown
 03b05a72733c,Opponent,1,102.4,39.9,opponent,Forward Smash
 03b05a72733c,Opponent,4,119.3,44.8,opponent,Forward Throw
 03eb8881c18b,Opponent,2,93.8,44.1,opponent,Down Air
@@ -854,7 +854,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 095e9157d3c3,Me,3,122.6,31.8,opponent,Up B
 095e9157d3c3,Me,1,98.9,51.8,opponent,Up B
 095e9157d3c3,Opponent,4,112.3,26.1,self_destruct,Self-destruct
-095e9157d3c3,Me,4,7.0,27.4,opponent,move_60
+095e9157d3c3,Me,4,7.0,27.4,opponent,Other / unknown
 095e9157d3c3,Opponent,3,253.7,146.6,opponent,Forward Air
 09622765fb4f,Opponent,1,131.8,45.1,opponent,Down Air
 09622765fb4f,Me,4,145.0,36.9,opponent,Back Air
@@ -1566,7 +1566,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 10146fa70b1a,Me,2,141.1,44.1,opponent,Back Air
 1014ce53d726,Opponent,4,107.7,44.3,opponent,Up B
 1014ce53d726,Me,4,124.4,92.0,opponent,Down Air
-1014ce53d726,Opponent,3,134.9,74.2,opponent,Unknown
+1014ce53d726,Opponent,3,134.9,74.2,opponent,Other / unknown
 1014ce53d726,Me,3,112.8,45.1,opponent,Forward Air
 1014ce53d726,Opponent,2,131.4,58.6,opponent,Down Tilt
 1014ce53d726,Me,2,103.5,65.2,opponent,Up Air
@@ -2505,11 +2505,11 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 1b1be2afb3de,Opponent,1,77.7,17.0,opponent,Down Air
 1b430a7174f4,Opponent,2,82.0,38.1,opponent,Forward Smash
 1b430a7174f4,Opponent,3,189.6,62.8,opponent,Up Air
-1b430a7174f4,Me,4,110.9,36.3,opponent,Misc
+1b430a7174f4,Me,4,110.9,36.3,opponent,Other / unknown
 1b430a7174f4,Opponent,4,83.8,46.5,opponent,Down Air
 1b430a7174f4,Opponent,1,72.5,33.2,opponent,Forward Air
 1b430a7174f4,Me,3,141.1,124.9,opponent,Neutral Air
-1b560fe9eefd,Me,4,148.9,131.1,opponent,Misc
+1b560fe9eefd,Me,4,148.9,131.1,opponent,Other / unknown
 1b560fe9eefd,Opponent,3,182.6,78.0,opponent,Forward Air
 1b560fe9eefd,Opponent,2,164.6,69.9,opponent,Up Tilt
 1b560fe9eefd,Opponent,1,98.4,38.6,opponent,Forward Smash
@@ -2557,7 +2557,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 1c035642adcd,Opponent,1,172.4,56.5,opponent,Forward Air
 1c035642adcd,Opponent,3,124.5,60.1,opponent,Forward Air
 1c035642adcd,Me,3,139.1,75.5,opponent,Neutral Air
-1c035642adcd,Me,2,101.6,54.1,opponent,Misc
+1c035642adcd,Me,2,101.6,54.1,opponent,Other / unknown
 1c035642adcd,Opponent,2,115.8,42.0,opponent,Forward Smash
 1c035642adcd,Opponent,4,118.7,60.2,self_destruct,Self-destruct
 1c12256d38a6,Opponent,3,61.4,16.4,opponent,Forward Smash
@@ -3136,7 +3136,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 21da4ec68b69,Opponent,3,7.0,7.8,opponent,Up B
 21da4ec68b69,Me,4,105.1,78.1,opponent,Forward Air
 21da4ec68b69,Opponent,2,39.5,15.1,opponent,Down Tilt
-21da4ec68b69,Me,3,93.2,38.0,opponent,Misc
+21da4ec68b69,Me,3,93.2,38.0,opponent,Other / unknown
 21ef2922103a,Me,2,94.5,86.2,opponent,Back Air
 21ef2922103a,Opponent,2,180.0,85.4,opponent,Forward Smash
 21ef2922103a,Opponent,1,114.5,48.0,opponent,Forward Air
@@ -3246,7 +3246,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 232fa60158fa,Me,2,131.9,56.0,opponent,Neutral Air
 232fa60158fa,Opponent,2,164.4,50.0,opponent,Forward Smash
 232fa60158fa,Opponent,4,111.1,27.1,opponent,Forward Smash
-232fa60158fa,Me,3,109.5,47.0,opponent,Misc
+232fa60158fa,Me,3,109.5,47.0,opponent,Other / unknown
 232fa60158fa,Me,4,104.2,62.6,opponent,Neutral Air
 234391b74350,Me,2,121.8,55.5,opponent,Neutral B
 234391b74350,Me,1,95.3,30.5,opponent,Down Air
@@ -3271,7 +3271,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 238651a31737,Opponent,4,156.6,78.0,opponent,Forward Smash
 238651a31737,Me,3,159.9,139.8,opponent,Dash Attack
 238651a31737,Opponent,2,180.0,105.2,opponent,Up Tilt
-238651a31737,Me,2,93.4,42.5,opponent,Misc
+238651a31737,Me,2,93.4,42.5,opponent,Other / unknown
 238651a31737,Opponent,3,116.6,42.3,opponent,Down Air
 238651a31737,Me,4,174.8,73.0,opponent,Forward Throw
 23867257902a,Me,2,84.6,35.8,self_destruct,Self-destruct
@@ -3437,7 +3437,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 255c533c8888,Opponent,3,97.7,44.3,opponent,Forward Air
 255d989b9a4b,Opponent,3,134.4,44.9,opponent,Forward Smash
 255d989b9a4b,Me,3,99.4,112.2,opponent,Neutral Air
-255d989b9a4b,Me,4,126.8,74.4,opponent,Misc
+255d989b9a4b,Me,4,126.8,74.4,opponent,Other / unknown
 255d989b9a4b,Opponent,4,177.3,61.9,opponent,Neutral Air
 255d989b9a4b,Opponent,2,94.0,36.1,opponent,Forward Air
 258288da4e71,Me,4,102.4,68.8,opponent,Back Air
@@ -3987,7 +3987,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 2c2a2370b2e4,Opponent,3,126.8,58.3,opponent,Neutral Air
 2c2a2370b2e4,Me,3,93.2,38.6,self_destruct,Self-destruct
 2c3081c9681f,Opponent,1,93.8,28.4,opponent,Down Air
-2c3081c9681f,Me,3,144.0,84.0,opponent,Misc
+2c3081c9681f,Me,3,144.0,84.0,opponent,Other / unknown
 2c3081c9681f,Me,4,39.4,19.3,opponent,Neutral Air
 2c3081c9681f,Opponent,3,138.5,37.3,opponent,Side B
 2c3081c9681f,Opponent,2,127.7,45.9,opponent,Forward Smash
@@ -4110,7 +4110,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 2d711968ed96,Opponent,4,117.9,18.1,opponent,Forward Smash
 2d813bc50669,Opponent,3,156.3,58.0,opponent,Up Tilt
 2d813bc50669,Me,4,160.5,123.2,opponent,Forward Air
-2d813bc50669,Me,3,131.4,62.9,opponent,Misc
+2d813bc50669,Me,3,131.4,62.9,opponent,Other / unknown
 2d813bc50669,Opponent,2,165.0,93.6,opponent,Up Tilt
 2d813bc50669,Opponent,4,159.9,46.9,opponent,Forward Smash
 2d9195f18384,Opponent,4,31.4,19.9,opponent,Down Tilt
@@ -4702,7 +4702,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 340cc4ecd178,Me,4,128.0,39.5,opponent,Back Air
 340cc4ecd178,Opponent,3,153.6,35.9,self_destruct,Self-destruct
 340cc4ecd178,Opponent,1,8.0,7.3,opponent,Down Throw
-3412dcbf76ff,Me,4,15.0,20.3,opponent,move_87
+3412dcbf76ff,Me,4,15.0,20.3,opponent,Other / unknown
 3412dcbf76ff,Opponent,4,88.3,33.3,opponent,Forward Air
 3412dcbf76ff,Opponent,1,110.4,39.4,opponent,Forward Smash
 3412dcbf76ff,Opponent,2,118.1,57.1,opponent,Forward Throw
@@ -5301,7 +5301,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 39ac952a7bd2,Opponent,1,112.9,41.2,opponent,Forward Smash
 39ac952a7bd2,Me,3,57.4,26.1,opponent,Down Smash
 39ac952a7bd2,Opponent,2,122.4,61.1,opponent,Forward Smash
-39ac952a7bd2,Me,4,126.4,86.3,opponent,Misc
+39ac952a7bd2,Me,4,126.4,86.3,opponent,Other / unknown
 39ac952a7bd2,Opponent,4,78.4,21.1,opponent,Down Air
 39b3244a37d6,Opponent,2,121.8,60.1,opponent,Forward Smash
 39b3244a37d6,Me,4,127.6,83.2,opponent,Down Tilt
@@ -6078,7 +6078,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 4156c5ac9d12,Opponent,3,115.1,56.5,opponent,Forward Smash
 4156c5ac9d12,Me,4,156.9,125.9,opponent,Forward Air
 4156c5ac9d12,Opponent,2,123.3,42.6,opponent,Forward Smash
-4156c5ac9d12,Me,3,109.3,53.6,opponent,Misc
+4156c5ac9d12,Me,3,109.3,53.6,opponent,Other / unknown
 4160164d7363,Opponent,4,132.2,60.4,opponent,Forward Throw
 4160164d7363,Opponent,1,73.4,18.4,opponent,Down Air
 4160164d7363,Me,4,81.0,105.8,self_destruct,Self-destruct
@@ -6418,7 +6418,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 448b120007b5,Me,4,105.5,80.5,opponent,Pummel
 448b120007b5,Opponent,4,172.4,67.9,opponent,Up Tilt
 448b120007b5,Opponent,2,150.9,86.9,opponent,Forward Air
-448b120007b5,Me,1,116.7,60.5,opponent,move_0
+448b120007b5,Me,1,116.7,60.5,opponent,Other / unknown
 44b19c688790,Opponent,3,171.7,77.6,opponent,Forward Smash
 44b19c688790,Opponent,1,73.1,33.7,opponent,Down Air
 44b19c688790,Me,3,134.6,143.8,opponent,Neutral Air
@@ -7360,7 +7360,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 4ea2c0fecd82,Opponent,1,158.5,42.8,opponent,Neutral Air
 4ea2c0fecd82,Opponent,4,80.0,25.8,opponent,Up B
 4ea2c0fecd82,Opponent,3,53.1,31.0,self_destruct,Self-destruct
-4eb32ba31703,Me,3,115.4,66.3,opponent,Misc
+4eb32ba31703,Me,3,115.4,66.3,opponent,Other / unknown
 4eb32ba31703,Opponent,1,175.1,64.2,opponent,Forward Smash
 4eb32ba31703,Me,2,119.5,97.7,opponent,Down Smash
 4eb32ba31703,Opponent,4,169.5,112.2,opponent,Forward Smash
@@ -7814,7 +7814,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 53d74ea13a8e,Me,1,91.6,38.3,opponent,Down Smash
 53d74ea13a8e,Opponent,4,142.7,35.0,opponent,Up Tilt
 53d74ea13a8e,Opponent,3,113.1,91.4,opponent,Down Air
-53d74ea13a8e,Me,3,145.7,75.7,opponent,move_0
+53d74ea13a8e,Me,3,145.7,75.7,opponent,Other / unknown
 53d74ea13a8e,Me,2,143.1,25.9,opponent,Forward Throw
 53d74ea13a8e,Me,4,83.4,58.0,opponent,Neutral Air
 53f6459028f1,Me,4,169.0,95.1,opponent,Forward Smash
@@ -8313,7 +8313,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 59489e34218e,Opponent,4,158.4,75.4,opponent,Forward Tilt
 59489e34218e,Me,2,142.5,69.9,opponent,Forward Air
 59489e34218e,Opponent,3,107.1,69.1,self_destruct,Self-destruct
-59489e34218e,Me,1,17.4,13.7,opponent,move_60
+59489e34218e,Me,1,17.4,13.7,opponent,Other / unknown
 59489e34218e,Me,3,108.8,30.5,opponent,Forward Smash
 594c97cedcd8,Opponent,1,61.6,21.2,self_destruct,Self-destruct
 594c97cedcd8,Opponent,2,27.0,6.5,opponent,Down Air
@@ -8907,7 +8907,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 5f36dfe83bea,Me,4,67.9,19.7,opponent,Down Air
 5f36dfe83bea,Opponent,4,137.2,39.4,opponent,Up B
 5f36dfe83bea,Opponent,3,85.6,20.0,opponent,Forward Smash
-5f44718f7bfb,Me,3,119.5,86.0,opponent,Misc
+5f44718f7bfb,Me,3,119.5,86.0,opponent,Other / unknown
 5f44718f7bfb,Opponent,2,158.8,67.1,opponent,Forward Smash
 5f44718f7bfb,Me,4,125.8,51.4,opponent,Down Smash
 5f44718f7bfb,Opponent,4,88.1,18.9,opponent,Forward Smash
@@ -10154,7 +10154,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 6c504ce58c33,Opponent,4,18.0,7.2,opponent,Down Tilt
 6c504ce58c33,Opponent,3,28.1,12.9,opponent,Side B
 6c504ce58c33,Opponent,1,87.5,19.3,opponent,Forward Smash
-6c787140eb16,Me,4,128.6,89.5,opponent,Misc
+6c787140eb16,Me,4,128.6,89.5,opponent,Other / unknown
 6c787140eb16,Opponent,2,66.1,19.7,opponent,Down Air
 6c787140eb16,Opponent,1,108.7,21.6,opponent,Down Air
 6c787140eb16,Opponent,4,115.7,32.8,opponent,Down Smash
@@ -10714,7 +10714,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 72e890d99f07,Opponent,3,121.4,43.3,opponent,Forward Smash
 72e890d99f07,Opponent,1,110.5,38.7,opponent,Down Air
 72e890d99f07,Opponent,2,79.7,35.4,opponent,Down Air
-72e890d99f07,Me,4,157.4,108.1,opponent,Misc
+72e890d99f07,Me,4,157.4,108.1,opponent,Other / unknown
 72e890d99f07,Opponent,4,130.7,44.0,opponent,Down B
 72ed9f8e2424,Opponent,4,74.1,32.5,opponent,Down B
 72ed9f8e2424,Opponent,1,85.7,18.9,opponent,Down Air
@@ -11026,7 +11026,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 7624247ceaf7,Opponent,4,115.1,43.3,opponent,Neutral B
 7624247ceaf7,Opponent,3,41.8,10.8,opponent,Down Tilt
 7624247ceaf7,Me,4,101.2,29.4,opponent,Neutral Air
-763746dea2b7,Me,4,114.9,22.8,opponent,Misc
+763746dea2b7,Me,4,114.9,22.8,opponent,Other / unknown
 763746dea2b7,Me,1,90.7,69.8,opponent,Forward Air
 763746dea2b7,Opponent,3,150.4,92.6,opponent,Up Tilt
 763746dea2b7,Me,2,134.7,22.6,opponent,Neutral Air
@@ -11223,7 +11223,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 789cb264a912,Opponent,2,142.2,35.6,opponent,Up B
 789cb264a912,Opponent,3,58.4,14.9,opponent,Back Air
 789cb264a912,Opponent,4,92.9,15.8,opponent,Forward Smash
-789cd9e8b874,Me,3,6.0,28.4,opponent,move_60
+789cd9e8b874,Me,3,6.0,28.4,opponent,Other / unknown
 789cd9e8b874,Opponent,4,152.4,35.3,opponent,Down Air
 789cd9e8b874,Me,4,89.3,73.3,opponent,Up B
 789cd9e8b874,Opponent,2,104.3,56.4,opponent,Forward Smash
@@ -11589,7 +11589,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 7cff6b988676,Opponent,4,94.7,16.0,opponent,Down Air
 7d1fd8e2b880,Opponent,4,119.4,70.9,opponent,Forward Smash
 7d1fd8e2b880,Opponent,1,120.5,65.2,opponent,Forward Smash
-7d1fd8e2b880,Me,4,112.1,42.9,opponent,Misc
+7d1fd8e2b880,Me,4,112.1,42.9,opponent,Other / unknown
 7d1fd8e2b880,Me,2,90.9,50.3,opponent,Down Smash
 7d1fd8e2b880,Opponent,2,128.7,35.2,opponent,Forward Smash
 7d1fd8e2b880,Me,3,148.2,69.8,opponent,Neutral Air
@@ -11772,7 +11772,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 7f8d8eba5fcc,Opponent,2,24.4,24.7,opponent,Jab 1
 7f8d8eba5fcc,Opponent,1,99.9,28.3,opponent,Forward Tilt
 7f8d8eba5fcc,Me,4,143.5,30.2,opponent,Back Air
-7f8d8eba5fcc,Opponent,4,63.8,39.8,opponent,Unknown
+7f8d8eba5fcc,Opponent,4,63.8,39.8,opponent,Other / unknown
 7f8d8eba5fcc,Opponent,3,88.6,44.0,opponent,Down B
 7f8d8eba5fcc,Me,3,175.8,68.4,opponent,Back Air
 7f8e31b387ba,Me,4,92.0,29.2,opponent,Forward Air
@@ -12095,7 +12095,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 832ba91a69c9,Opponent,3,66.6,22.1,opponent,Forward Smash
 832ba91a69c9,Opponent,1,141.2,70.7,opponent,Forward Air
 832ba91a69c9,Opponent,2,127.6,66.1,opponent,Down Tilt
-832ba91a69c9,Me,4,139.8,90.9,opponent,Misc
+832ba91a69c9,Me,4,139.8,90.9,opponent,Other / unknown
 832ba91a69c9,Opponent,4,119.3,35.3,opponent,Forward Smash
 832ba91a69c9,Me,3,142.3,83.9,opponent,Down Air
 8335ace07a35,Opponent,1,116.6,28.9,opponent,Forward Smash
@@ -13154,7 +13154,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 8dadb451c9d8,Opponent,3,134.9,32.9,opponent,Side B
 8dadb451c9d8,Me,4,127.8,71.9,opponent,Up Air
 8dadb451c9d8,Me,3,117.0,41.7,opponent,Up Air
-8dc418a891c1,Me,3,21.6,9.0,opponent,move_60
+8dc418a891c1,Me,3,21.6,9.0,opponent,Other / unknown
 8dc418a891c1,Me,4,112.2,76.1,opponent,Forward Air
 8dc418a891c1,Opponent,4,169.2,83.7,self_destruct,Self-destruct
 8dc418a891c1,Opponent,3,7.0,8.5,opponent,Forward Throw
@@ -13878,7 +13878,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 94831d082d3a,Opponent,1,49.5,16.9,opponent,Down Tilt
 94831d082d3a,Opponent,3,111.7,30.1,opponent,Forward Smash
 94831d082d3a,Opponent,4,68.8,18.9,opponent,Down B
-94831d082d3a,Me,2,26.8,20.1,opponent,Misc
+94831d082d3a,Me,2,26.8,20.1,opponent,Other / unknown
 94831d082d3a,Opponent,2,77.9,57.6,opponent,Up B
 94d67774d2ac,Opponent,2,110.7,44.8,opponent,Forward Smash
 94d67774d2ac,Opponent,4,195.4,64.0,opponent,Neutral Air
@@ -13933,7 +13933,7 @@ game_id,victim,stock_number,percent_at_death,stock_duration_s,killed_by,kill_mov
 95952c230195,Opponent,2,93.9,32.1,opponent,Forward Smash
 95952c230195,Opponent,3,156.7,71.6,opponent,Up B
 959b56a7a3ae,Opponent,1,149.4,63.0,opponent,Up Air
-959b56a7a3ae,Me,4,119.4,45.3,opponent,Misc
+959b56a7a3ae,Me,4,119.4,45.3,opponent,Other / unknown
 959b56a7a3ae,Opponent,4,129.7,60.6,opponent,Up Tilt
 959b56a7a3ae,Me,3,101.0,70.8,opponent,Down Smash
 959b56a7a3ae,Opponent,3,124.2,61.0,opponent,Up Tilt
@@ -15110,8 +15110,8 @@ a223030c4e55,Opponent,1,194.7,98.3,opponent,Up Tilt
 a223030c4e55,Opponent,4,109.6,32.1,opponent,Forward Smash
 a223030c4e55,Opponent,3,157.4,47.0,opponent,Neutral Air
 a223030c4e55,Me,4,136.3,118.4,opponent,Down Smash
-a223030c4e55,Me,3,114.4,41.8,opponent,Misc
-a223030c4e55,Me,2,103.2,20.6,opponent,Misc
+a223030c4e55,Me,3,114.4,41.8,opponent,Other / unknown
+a223030c4e55,Me,2,103.2,20.6,opponent,Other / unknown
 a223030c4e55,Opponent,2,128.1,55.1,opponent,Down Air
 a22653cd28af,Opponent,1,83.3,24.1,opponent,Down Air
 a22653cd28af,Opponent,2,129.6,62.7,opponent,Forward Smash
@@ -15219,7 +15219,7 @@ a31ac01bcf75,Me,4,151.7,60.2,opponent,Back Air
 a31ac01bcf75,Opponent,3,92.9,50.9,opponent,Up B
 a31ac01bcf75,Opponent,2,49.9,15.5,opponent,Down Smash
 a335507d48ba,Opponent,3,108.5,53.2,opponent,Forward Smash
-a335507d48ba,Opponent,2,110.8,29.2,opponent,move_0
+a335507d48ba,Opponent,2,110.8,29.2,opponent,Other / unknown
 a335507d48ba,Opponent,1,107.7,11.6,opponent,Down Air
 a335507d48ba,Opponent,4,167.2,54.0,opponent,Down Smash
 a335507d48ba,Me,4,152.8,88.3,opponent,Forward Air
@@ -15243,7 +15243,7 @@ a358264c1093,Opponent,4,131.5,28.7,opponent,Forward Smash
 a358264c1093,Opponent,1,151.3,63.3,opponent,Neutral Air
 a374e37bdb33,Me,4,145.4,71.5,opponent,Back Air
 a374e37bdb33,Opponent,1,134.3,52.8,opponent,Neutral B
-a374e37bdb33,Opponent,2,4.8,15.9,opponent,Unknown
+a374e37bdb33,Opponent,2,4.8,15.9,opponent,Other / unknown
 a374e37bdb33,Opponent,4,52.7,21.3,opponent,Jab 1
 a374e37bdb33,Opponent,3,60.4,15.5,opponent,Forward Air
 a37f50bd83fa,Opponent,4,101.5,55.6,opponent,Forward Air
@@ -15552,7 +15552,7 @@ a6308b90adbc,Me,4,123.3,61.3,opponent,Back Air
 a6308b90adbc,Opponent,4,58.0,11.6,opponent,Back Air
 a6308b90adbc,Opponent,3,46.7,31.2,opponent,Back Air
 a655439fe5f4,Me,4,118.5,78.9,opponent,Up Air
-a655439fe5f4,Me,3,125.4,87.2,opponent,Misc
+a655439fe5f4,Me,3,125.4,87.2,opponent,Other / unknown
 a655439fe5f4,Opponent,2,130.3,45.3,opponent,Down Tilt
 a655439fe5f4,Opponent,4,129.0,52.7,opponent,Forward Smash
 a655439fe5f4,Opponent,3,164.6,57.5,opponent,Forward Tilt
@@ -15964,7 +15964,7 @@ aa7c6841ce78,Me,4,117.3,81.9,opponent,Forward Air
 aa7c6841ce78,Opponent,4,79.0,55.8,self_destruct,Self-destruct
 aa7c6841ce78,Me,1,133.6,41.2,opponent,Neutral Air
 aa7c6841ce78,Me,3,93.0,30.5,opponent,Back Air
-aa7c6841ce78,Me,2,120.1,83.1,opponent,Misc
+aa7c6841ce78,Me,2,120.1,83.1,opponent,Other / unknown
 aac59479196d,Opponent,2,78.2,23.6,opponent,Back Air
 aac59479196d,Opponent,3,97.8,25.8,opponent,Forward Air
 aac59479196d,Opponent,4,117.8,18.5,opponent,Forward Smash
@@ -16381,7 +16381,7 @@ aea9197aaf78,Opponent,1,163.5,57.1,opponent,Down Smash
 aea9197aaf78,Opponent,3,56.7,11.8,opponent,Down Tilt
 aea9197aaf78,Me,4,113.1,108.0,opponent,Back Air
 aea9197aaf78,Opponent,4,118.9,31.2,opponent,Forward Air
-aeacb72ed6c9,Opponent,4,82.4,65.7,opponent,Unknown
+aeacb72ed6c9,Opponent,4,82.4,65.7,opponent,Other / unknown
 aeacb72ed6c9,Opponent,3,163.5,60.7,opponent,Down Air
 aeacb72ed6c9,Opponent,1,39.8,18.0,self_destruct,Self-destruct
 aeacb72ed6c9,Me,2,101.9,29.1,opponent,Down Air
@@ -17089,9 +17089,9 @@ b5341ea7605b,Me,3,128.2,68.7,opponent,Getup Attack
 b5341ea7605b,Opponent,1,54.9,22.5,self_destruct,Self-destruct
 b5341ea7605b,Me,4,103.1,68.8,opponent,Up Smash
 b5448496988e,Opponent,4,103.8,34.7,opponent,Down Air
-b5448496988e,Me,4,115.6,74.1,opponent,Misc
+b5448496988e,Me,4,115.6,74.1,opponent,Other / unknown
 b5448496988e,Opponent,2,146.0,71.7,opponent,Down Smash
-b5448496988e,Me,3,104.5,71.4,opponent,Misc
+b5448496988e,Me,3,104.5,71.4,opponent,Other / unknown
 b5448496988e,Opponent,1,104.1,51.5,opponent,Forward Smash
 b5448496988e,Opponent,3,51.7,24.6,opponent,Down Air
 b590f178c699,Opponent,3,108.1,33.7,opponent,Down Air
@@ -17307,7 +17307,7 @@ b7d3fc77371c,Opponent,4,123.4,46.5,opponent,Forward Smash
 b7d3fc77371c,Opponent,2,63.0,15.5,opponent,Down Tilt
 b7de502c820d,Me,1,126.9,44.7,opponent,Back Air
 b7de502c820d,Me,3,189.7,63.5,opponent,Down Smash
-b7de502c820d,Me,2,91.3,35.1,opponent,Misc
+b7de502c820d,Me,2,91.3,35.1,opponent,Other / unknown
 b7de502c820d,Opponent,3,149.4,134.2,opponent,Forward Smash
 b7de502c820d,Opponent,4,76.8,25.7,opponent,Down Air
 b7de502c820d,Me,4,105.3,41.4,opponent,Neutral Air
@@ -17585,7 +17585,7 @@ badb0364063e,Me,3,85.2,58.8,self_destruct,Self-destruct
 badb0364063e,Opponent,2,102.9,48.4,opponent,Up B
 badb0364063e,Me,4,119.8,58.1,opponent,Neutral Air
 badb0364063e,Opponent,4,120.6,13.6,opponent,Down Air
-baf1cd412b72,Me,4,160.5,164.0,opponent,Misc
+baf1cd412b72,Me,4,160.5,164.0,opponent,Other / unknown
 baf1cd412b72,Opponent,1,138.7,53.4,opponent,Forward Smash
 baf1cd412b72,Opponent,4,62.0,22.9,opponent,Down Air
 baf1cd412b72,Opponent,3,194.7,80.9,opponent,Up Air
@@ -17660,7 +17660,7 @@ bb99bc8a4e16,Opponent,3,44.6,14.4,opponent,Up B
 bb99bc8a4e16,Opponent,4,99.8,40.9,opponent,Forward Air
 bb9b03190e99,Opponent,3,155.2,49.2,opponent,Forward Smash
 bb9b03190e99,Me,3,82.0,53.6,opponent,Ledge Attack
-bb9b03190e99,Me,4,58.8,47.9,opponent,move_60
+bb9b03190e99,Me,4,58.8,47.9,opponent,Other / unknown
 bb9b03190e99,Me,1,160.4,72.4,opponent,Back Air
 bb9b03190e99,Opponent,2,154.1,111.2,opponent,Neutral B
 bb9b03190e99,Me,2,162.3,68.0,opponent,Up B
@@ -17889,7 +17889,7 @@ be68d6ed8421,Opponent,3,57.2,39.1,self_destruct,Self-destruct
 be68d6ed8421,Me,3,133.9,67.1,opponent,Up B
 be68d6ed8421,Opponent,4,162.3,90.5,opponent,Forward Smash
 be68d6ed8421,Me,4,161.9,81.7,opponent,Forward Air
-be68d6ed8421,Me,2,22.0,24.1,opponent,move_60
+be68d6ed8421,Me,2,22.0,24.1,opponent,Other / unknown
 be815b40ba6a,Me,2,119.1,35.9,opponent,Up Air
 be815b40ba6a,Opponent,4,152.6,38.2,opponent,Up Tilt
 be815b40ba6a,Me,4,127.9,58.8,opponent,Neutral B
@@ -18381,7 +18381,7 @@ c3a1679308d7,Me,4,104.8,35.9,opponent,Up Air
 c3a1679308d7,Opponent,4,159.7,89.0,opponent,Forward Air
 c3a526f573cf,Me,3,140.9,103.2,opponent,Up B
 c3a526f573cf,Opponent,4,61.4,18.5,opponent,Down Tilt
-c3a526f573cf,Me,4,53.6,38.6,opponent,move_60
+c3a526f573cf,Me,4,53.6,38.6,opponent,Other / unknown
 c3a526f573cf,Opponent,3,156.8,56.2,opponent,Side B
 c3a526f573cf,Opponent,2,77.9,27.8,self_destruct,Self-destruct
 c3a526f573cf,Opponent,1,137.7,40.0,self_destruct,Self-destruct
@@ -18580,7 +18580,7 @@ c585dec6ec5a,Me,3,138.1,53.1,opponent,Forward Air
 c585dec6ec5a,Me,2,36.4,18.1,self_destruct,Self-destruct
 c585dec6ec5a,Opponent,3,143.9,65.3,opponent,Forward Smash
 c585dec6ec5a,Opponent,2,117.4,29.6,opponent,Down Air
-c585dec6ec5a,Me,4,56.2,30.4,opponent,Unknown
+c585dec6ec5a,Me,4,56.2,30.4,opponent,Other / unknown
 c585dec6ec5a,Opponent,4,123.5,46.4,opponent,Forward Smash
 c58cdd8c19c5,Me,3,139.8,67.8,opponent,Back Air
 c58cdd8c19c5,Opponent,2,134.4,45.1,opponent,Up B
@@ -18635,7 +18635,7 @@ c62ae0e2c1a3,Me,4,46.0,12.8,opponent,Forward Smash
 c640ee7f53ca,Opponent,3,132.9,38.3,opponent,Down Tilt
 c640ee7f53ca,Opponent,1,141.2,55.2,opponent,Down Tilt
 c640ee7f53ca,Me,4,126.9,89.1,opponent,Up B
-c640ee7f53ca,Me,3,31.1,24.2,opponent,move_60
+c640ee7f53ca,Me,3,31.1,24.2,opponent,Other / unknown
 c640ee7f53ca,Opponent,4,132.9,39.6,opponent,Down Tilt
 c640ee7f53ca,Opponent,2,155.5,61.1,opponent,Forward Smash
 c640ee7f53ca,Me,2,130.8,49.6,opponent,Up B
@@ -20155,17 +20155,17 @@ d701ca858e2a,Opponent,2,67.7,21.3,opponent,Down Air
 d701ca858e2a,Opponent,1,62.6,11.1,opponent,Forward Air
 d709923c4982,Opponent,4,75.0,33.1,opponent,Down Air
 d709923c4982,Me,1,164.8,96.6,opponent,Neutral Air
-d709923c4982,Me,2,131.2,58.6,opponent,Misc
+d709923c4982,Me,2,131.2,58.6,opponent,Other / unknown
 d709923c4982,Opponent,3,194.2,131.8,opponent,Up Air
 d709923c4982,Opponent,2,167.8,141.2,opponent,Up Tilt
-d709923c4982,Me,4,108.2,61.2,opponent,Misc
+d709923c4982,Me,4,108.2,61.2,opponent,Other / unknown
 d709923c4982,Me,3,160.3,93.1,opponent,Down Smash
 d7130e37e842,Me,3,46.3,17.8,self_destruct,Self-destruct
 d7130e37e842,Opponent,4,62.5,29.9,opponent,Down Tilt
 d7130e37e842,Me,2,147.4,105.9,opponent,Down Smash
 d7130e37e842,Opponent,1,128.3,72.9,opponent,Forward Air
 d7130e37e842,Opponent,2,158.0,100.9,opponent,Up Tilt
-d7130e37e842,Me,4,127.8,73.9,opponent,Misc
+d7130e37e842,Me,4,127.8,73.9,opponent,Other / unknown
 d7130e37e842,Opponent,3,130.8,49.9,opponent,Forward Smash
 d73e9eb9687e,Opponent,2,79.1,34.9,opponent,Down Air
 d73e9eb9687e,Me,4,124.1,58.7,opponent,Back Air
@@ -20770,7 +20770,7 @@ dd955181a4b4,Opponent,4,203.3,87.1,opponent,Forward Tilt
 dd955181a4b4,Me,3,153.8,72.1,opponent,Down Air
 ddafd67bf069,Opponent,1,112.0,43.3,opponent,Forward Smash
 ddafd67bf069,Opponent,3,13.1,7.1,opponent,Neutral Air
-ddafd67bf069,Me,4,135.2,78.4,opponent,move_0
+ddafd67bf069,Me,4,135.2,78.4,opponent,Other / unknown
 ddafd67bf069,Opponent,2,78.4,13.9,opponent,Down Air
 ddafd67bf069,Opponent,4,99.1,48.8,opponent,Forward Throw
 ddc0eb3d444c,Opponent,3,118.7,46.3,opponent,Forward Smash
@@ -21605,7 +21605,7 @@ e6444dcbf9d2,Me,4,121.8,45.0,opponent,Back Air
 e64e03299131,Me,4,119.3,63.2,opponent,Up Smash
 e64e03299131,Opponent,1,96.4,20.4,opponent,Down Air
 e64e03299131,Opponent,2,131.5,56.4,opponent,Down Tilt
-e64e03299131,Me,3,125.1,50.3,opponent,Misc
+e64e03299131,Me,3,125.1,50.3,opponent,Other / unknown
 e64e03299131,Opponent,4,132.3,32.2,opponent,Forward Smash
 e64e03299131,Opponent,3,128.0,56.8,opponent,Up Tilt
 e659f549aaec,Opponent,3,121.2,36.0,opponent,Jab 1
@@ -22356,7 +22356,7 @@ eda1ec09576b,Opponent,1,206.1,44.9,opponent,Neutral B
 eda1ec09576b,Opponent,2,140.2,47.6,opponent,Down Air
 edacc0631a5f,Opponent,2,127.0,45.3,opponent,Forward Smash
 edacc0631a5f,Opponent,1,126.8,69.8,opponent,Forward Smash
-edacc0631a5f,Me,3,141.4,80.8,opponent,Misc
+edacc0631a5f,Me,3,141.4,80.8,opponent,Other / unknown
 edacc0631a5f,Opponent,3,141.2,67.1,opponent,Up Tilt
 edacc0631a5f,Me,4,160.3,93.7,opponent,Neutral Air
 edacc0631a5f,Opponent,4,108.9,33.1,opponent,Down Tilt
@@ -22748,7 +22748,7 @@ f244d51a89d7,Me,1,101.7,37.3,opponent,Down Air
 f244d51a89d7,Opponent,4,112.0,32.2,opponent,Down Air
 f244d51a89d7,Me,3,118.8,42.4,opponent,Down Smash
 f2613289caae,Opponent,3,183.7,66.1,opponent,Forward Air
-f2613289caae,Me,4,112.0,38.2,opponent,Misc
+f2613289caae,Me,4,112.0,38.2,opponent,Other / unknown
 f2613289caae,Opponent,4,39.1,6.2,opponent,Down Air
 f2613289caae,Opponent,1,132.8,50.4,opponent,Forward Smash
 f2613289caae,Opponent,2,158.6,62.2,opponent,Up Tilt
@@ -23454,7 +23454,7 @@ fb3e59884cf4,Opponent,4,150.7,49.6,opponent,Up B
 fb3e59884cf4,Opponent,2,110.8,29.1,opponent,Down Air
 fb4478608108,Opponent,4,160.7,49.4,opponent,Up Air
 fb4478608108,Opponent,1,101.5,29.7,opponent,Forward Smash
-fb4478608108,Me,4,103.8,105.8,opponent,Misc
+fb4478608108,Me,4,103.8,105.8,opponent,Other / unknown
 fb4478608108,Opponent,2,56.2,10.8,opponent,Forward Smash
 fb4478608108,Opponent,3,94.7,31.5,opponent,Forward Smash
 fb5bc1461bf5,Opponent,2,121.4,50.1,opponent,Forward Smash
@@ -23744,7 +23744,7 @@ fdb6651a5dd2,Me,3,117.0,43.6,opponent,Back Air
 fdb6651a5dd2,Me,4,79.1,45.6,opponent,Up B
 fdb6651a5dd2,Opponent,4,88.5,19.8,opponent,Down Air
 fdca066295e9,Opponent,4,112.4,33.5,opponent,Down Smash
-fdca066295e9,Me,4,103.4,65.7,opponent,Misc
+fdca066295e9,Me,4,103.4,65.7,opponent,Other / unknown
 fdca066295e9,Opponent,3,106.2,43.4,opponent,Neutral B
 fdca066295e9,Opponent,1,13.1,21.2,self_destruct,Self-destruct
 fdca066295e9,Opponent,2,127.3,38.7,opponent,Forward Smash
