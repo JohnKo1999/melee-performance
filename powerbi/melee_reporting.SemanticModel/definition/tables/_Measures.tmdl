@@ -58,8 +58,19 @@ table _Measures
 		displayFolder: Results
 		lineageTag: b4dfb01d-9c56-5239-8470-1f2b99906510
 
+	measure 'Win Rate 95% Interval' =
+				IF ( [Games] > 0, FORMAT ( [Win Rate CI Low], "0.0%" ) & " to " & FORMAT ( [Win Rate CI High], "0.0%" ) )
+		displayFolder: Results
+		lineageTag: bc2366ac-7e5c-58d3-b4dd-7364afec6f8a
+
+	measure 'Opponents Faced' =
+				DISTINCTCOUNT ( fact_game[opponent_id] )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: b55af5a3-672d-50f5-83fa-7a33f40877f2
+
 	measure 'Min Games Threshold' =
-				10
+				20
 		formatString: #,0
 		displayFolder: Results
 		lineageTag: e34c52ad-2a81-5790-9fc0-fc2f2a83784a
@@ -69,6 +80,35 @@ table _Measures
 		formatString: 0.0%
 		displayFolder: Results
 		lineageTag: 65ff2be3-7a44-58b4-865f-06b6b0c74a6a
+
+	measure 'Win Rate CI Low (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Win Rate CI Low] )
+		formatString: 0.0%
+		displayFolder: Results
+		lineageTag: e8a8fae7-cf7d-5945-a4a2-502b378a3ed2
+
+	measure 'Win Rate CI High (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Win Rate CI High] )
+		formatString: 0.0%
+		displayFolder: Results
+		lineageTag: 98f4c655-ea8a-552c-be82-c69a808d8226
+
+	measure 'Games (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Games] )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: 406eb8b4-05bb-56a1-9c11-487fee4f3aa4
+
+	measure 'Record (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Record] )
+		displayFolder: Results
+		lineageTag: 7a02843a-7ddd-52d5-9d20-f1db57c6d999
+
+	measure 'Opponents Faced (Min Games)' =
+				IF ( [Games] >= [Min Games Threshold], [Opponents Faced] )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: 71702209-6b1f-51ce-8636-38aab8788a91
 
 	measure 'Sample Size Note' =
 				"Based on " & FORMAT ( [Games], "#,0" ) & " games"
@@ -81,34 +121,34 @@ table _Measures
 		displayFolder: Results
 		lineageTag: 56e8d198-1cba-54f4-95f5-d8dce0885e6e
 
-	measure 'Games Last 30 Days' =
+	measure 'Games Last 90 Days' =
 				VAR LastGame = [Last Game Date]
-				RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+				RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -90, DAY ) )
 		formatString: #,0
 		displayFolder: Results
-		lineageTag: c06fe9f8-6846-5433-a544-eae004b96b56
+		lineageTag: ec49bba3-a510-5456-a101-fefe6706efc3
 
-	measure 'Win Rate Last 30 Days' =
+	measure 'Win Rate Last 90 Days' =
 				VAR LastGame = [Last Game Date]
-				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
+				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -90, DAY ) )
 		formatString: 0.0%
 		displayFolder: Results
-		lineageTag: 48be347a-7f80-53e1-a0d8-3dbcd9f11eaf
+		lineageTag: 03fb7b15-b88e-5397-9dd1-3ad3e7ca957d
 
-	measure 'Win Rate Prior 30 Days' =
+	measure 'Win Rate Prior 90 Days' =
 				VAR LastGame = [Last Game Date]
-				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 30, -30, DAY ) )
+				RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 90, -90, DAY ) )
 		formatString: 0.0%
 		displayFolder: Results
-		lineageTag: d676af83-bdcf-5f6a-8ab3-a3d3962fe437
+		lineageTag: c1a083b3-862f-58b5-a0dd-6af663e8ecef
 
-	measure 'Win Rate Change vs Prior 30 Days' =
-				VAR Curr = [Win Rate Last 30 Days]
-				VAR Prev = [Win Rate Prior 30 Days]
+	measure 'Win Rate Change vs Prior 90 Days' =
+				VAR Curr = [Win Rate Last 90 Days]
+				VAR Prev = [Win Rate Prior 90 Days]
 				RETURN IF ( NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ), Curr - Prev )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Results
-		lineageTag: 21096c3e-93b6-5972-a171-1cdf2821795c
+		lineageTag: 424f46f6-7d0c-5d73-a7bd-d7744239f6a4
 
 	measure 'Sessions' =
 				DISTINCTCOUNT ( fact_game[session_id] )
@@ -135,7 +175,7 @@ table _Measures
 		lineageTag: 44c21ccc-1d2e-5d88-bd34-54e9f1e611c1
 
 	measure 'Win Rate When Losing First Stock' =
-				CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 0 )
+				CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] == 0 )    // == so blank isn't read as 0
 		formatString: 0.0%
 		displayFolder: Sessions & game flow
 		lineageTag: 6da203a7-2eb4-5b01-8f1a-a574a7e8eb1b
@@ -399,38 +439,52 @@ table _Measures
 		displayFolder: Report helpers
 		lineageTag: 544351d1-266b-564d-ac11-0b09fda1d500
 
+	measure 'Repeat Opponent Threshold' =
+				10
+		formatString: #,0
+		displayFolder: Report helpers
+		lineageTag: 48642f7a-febf-5967-98ec-7e35ee02ec2c
+
 	measure 'Repeat Opponent Games' =
-				IF ( [Games] >= [Min Games Threshold], [Games] )
+				IF ( [Games] >= [Repeat Opponent Threshold], [Games] )
 		formatString: #,0
 		displayFolder: Report helpers
 		lineageTag: 28a394ea-758d-5312-bbc9-e55381ab3f13
 
 	measure 'Repeat Opponent Record' =
-				IF ( [Games] >= [Min Games Threshold], [Record] )
+				IF ( [Games] >= [Repeat Opponent Threshold], [Record] )
 		displayFolder: Report helpers
 		lineageTag: 39a30503-cf06-56c4-9464-dff864165a28
 
 	measure 'Repeat Opponent Win Rate' =
-				IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+				IF ( [Games] >= [Repeat Opponent Threshold], [Win Rate] )
 		formatString: 0.0%
 		displayFolder: Report helpers
 		lineageTag: 67268bb3-da54-5bf7-8583-a809bb53387b
 
 	measure 'Win Rate Color' =
-				VAR w = [Win Rate (Min Games)]
-				VAR gap = w - CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
+				VAR Average_ = CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
 				RETURN
 				    SWITCH (
 				        TRUE (),
-				        ISBLANK ( w ), BLANK (),
-				        gap < -0.10, "#F6B5B5",
-				        gap < -0.03, "#FBDADA",
-				        gap <= 0.03, "#EFEFEF",
-				        gap <= 0.10, "#D3E5F9",
-				        "#A7CBF3"
+				        ISBLANK ( [Win Rate (Min Games)] ), BLANK (),
+				        [Win Rate CI High] < Average_, "#F6B5B5",
+				        [Win Rate CI Low] > Average_, "#A7CBF3",
+				        "#EFEFEF"
 				    )
 		displayFolder: Report helpers
 		lineageTag: 722eedb8-afcf-577b-9c88-604dd89a8d7c
+
+	measure 'Win Rate by Stage' =
+				IF ( ISINSCOPE ( fact_game[stage] ), [Win Rate (Min Games)] )
+		formatString: 0.0%
+		displayFolder: Report helpers
+		lineageTag: c569ae03-60df-5b4a-8e78-bd3663eacfc8
+
+	measure 'Win Rate by Stage Color' =
+				IF ( ISINSCOPE ( fact_game[stage] ), [Win Rate Color] )
+		displayFolder: Report helpers
+		lineageTag: 012630d9-27cb-5763-9b2d-c80d298bfc3a
 
 	measure 'Check Status Color' =
 				SWITCH (

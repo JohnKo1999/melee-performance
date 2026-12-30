@@ -57,12 +57,6 @@ table fact_game
 		summarizeBy: none
 		sourceColumn: opponent_id
 
-	column match_mode
-		dataType: string
-		lineageTag: 48b159bf-b965-557c-9e02-17fd95433063
-		summarizeBy: none
-		sourceColumn: match_mode
-
 	column duration_s
 		dataType: double
 		lineageTag: 711977a3-ebe2-531b-97ee-d504ab4645c1
@@ -82,11 +76,35 @@ table fact_game
 		summarizeBy: none
 		sourceColumn: game_in_session
 
-	column game_in_session_bucket
-		dataType: string
-		lineageTag: 61b7a8ee-b308-56f2-b62e-b4c0af6e24fc
+	column opponent_game_number
+		dataType: int64
+		lineageTag: e4e73e4e-31ac-56b5-b35e-687241405287
 		summarizeBy: none
-		sourceColumn: game_in_session_bucket
+		sourceColumn: opponent_game_number
+
+	column session_part
+		dataType: string
+		lineageTag: 94f4f2f6-b9ec-5e77-92a4-fa2f6bd972b9
+		summarizeBy: none
+		sourceColumn: session_part
+
+	column opponent_familiarity
+		dataType: string
+		lineageTag: ffd1142b-ebfc-536f-af38-620725c18af8
+		summarizeBy: none
+		sourceColumn: opponent_familiarity
+
+	column grab_success_band
+		dataType: string
+		lineageTag: 57e788fb-d9f8-5d71-ad90-d2c741055ad4
+		summarizeBy: none
+		sourceColumn: grab_success_band
+
+	column wavedash_band
+		dataType: string
+		lineageTag: 93154307-a0a7-5d4f-85c6-8207771a5d0d
+		summarizeBy: none
+		sourceColumn: wavedash_band
 
 	column won_flag
 		dataType: int64
@@ -313,11 +331,14 @@ table fact_game
 				        {"opp_char", type text},
 				        {"matchup", type text},
 				        {"opponent_id", type text},
-				        {"match_mode", type text},
 				        {"duration_s", type number},
 				        {"session_id", Int64.Type},
 				        {"game_in_session", Int64.Type},
-				        {"game_in_session_bucket", type text},
+				        {"opponent_game_number", Int64.Type},
+				        {"session_part", type text},
+				        {"opponent_familiarity", type text},
+				        {"grab_success_band", type text},
+				        {"wavedash_band", type text},
 				        {"won_flag", Int64.Type},
 				        {"result", type text},
 				        {"l_cancel_rate_game", type number},

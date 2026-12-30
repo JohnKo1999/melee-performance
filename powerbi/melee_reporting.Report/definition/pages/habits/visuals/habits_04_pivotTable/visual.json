@@ -1,55 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "overview_14_lineChart",
+  "name": "habits_04_pivotTable",
   "position": {
-    "x": 652,
-    "y": 478,
-    "z": 14000,
-    "height": 226,
-    "width": 608,
-    "tabOrder": 14000
+    "x": 20,
+    "y": 142,
+    "z": 4000,
+    "height": 280,
+    "width": 380,
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "month_start"
-                }
-              },
-              "queryRef": "dim_date.month_start",
-              "nativeQueryRef": "month_start"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate (Min Games)"
-                }
-              },
-              "queryRef": "_Measures.Win Rate (Min Games)",
-              "nativeQueryRef": "Win Rate (Min Games)"
-            }
-          ]
-        },
-        "Series": {
+        "Columns": {
           "projections": [
             {
               "field": {
@@ -59,16 +23,16 @@
                       "Entity": "fact_game"
                     }
                   },
-                  "Property": "match_mode"
+                  "Property": "result"
                 }
               },
-              "queryRef": "fact_game.match_mode",
-              "nativeQueryRef": "Match mode",
-              "displayName": "Match mode"
+              "queryRef": "fact_game.result",
+              "nativeQueryRef": "Result",
+              "displayName": "Result"
             }
           ]
         },
-        "Tooltips": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -78,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Games"
+                  "Property": "L-Cancel Rate"
                 }
               },
-              "queryRef": "_Measures.Games",
-              "nativeQueryRef": "Games"
+              "queryRef": "_Measures.L-Cancel Rate",
+              "nativeQueryRef": "L-Cancel Rate"
             },
             {
               "field": {
@@ -92,11 +56,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Win Rate CI Low"
+                  "Property": "Button Presses per Min"
                 }
               },
-              "queryRef": "_Measures.Win Rate CI Low",
-              "nativeQueryRef": "Win Rate CI Low"
+              "queryRef": "_Measures.Button Presses per Min",
+              "nativeQueryRef": "Button Presses per Min"
             },
             {
               "field": {
@@ -106,31 +70,80 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Win Rate CI High"
+                  "Property": "Wavedashes per Min"
                 }
               },
-              "queryRef": "_Measures.Win Rate CI High",
-              "nativeQueryRef": "Win Rate CI High"
+              "queryRef": "_Measures.Wavedashes per Min",
+              "nativeQueryRef": "Wavedashes per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rolls per Min"
+                }
+              },
+              "queryRef": "_Measures.Rolls per Min",
+              "nativeQueryRef": "Rolls per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Spotdodges per Min"
+                }
+              },
+              "queryRef": "_Measures.Spotdodges per Min",
+              "nativeQueryRef": "Spotdodges per Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Missed Tech Rate"
+                }
+              },
+              "queryRef": "_Measures.Missed Tech Rate",
+              "nativeQueryRef": "Missed Tech Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Grab Success Rate"
+                }
+              },
+              "queryRef": "_Measures.Grab Success Rate",
+              "nativeQueryRef": "Grab Success Rate"
             }
           ]
         }
       }
     },
     "objects": {
-      "valueAxis": [
+      "values": [
         {
           "properties": {
-            "start": {
+            "valuesOnRow": {
               "expr": {
                 "Literal": {
-                  "Value": "0.0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1.0D"
+                  "Value": "true"
                 }
               }
             }
@@ -152,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Win rate by month and match mode (months with 10+ games)'"
+                  "Value": "'Habits I control: wins vs losses'"
                 }
               }
             }

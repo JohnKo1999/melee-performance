@@ -43,28 +43,42 @@ DEFINE
                     / ( 1 + z ^ 2 / n )
             )
 
-    // Hides win rates built on too few games (used in the matchup x stage matrix)
-    MEASURE '_Measures'[Min Games Threshold] = 10
+    MEASURE '_Measures'[Win Rate 95% Interval] =
+        IF ( [Games] > 0, FORMAT ( [Win Rate CI Low], "0.0%" ) & " to " & FORMAT ( [Win Rate CI High], "0.0%" ) )
+    MEASURE '_Measures'[Opponents Faced] = DISTINCTCOUNT ( fact_game[opponent_id] )
+
+    // Hides groups built on too few games: 20 games at my average win rate hold only 2 losses
+    MEASURE '_Measures'[Min Games Threshold] = 20
     MEASURE '_Measures'[Win Rate (Min Games)] =
         IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+    MEASURE '_Measures'[Win Rate CI Low (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Win Rate CI Low] )
+    MEASURE '_Measures'[Win Rate CI High (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Win Rate CI High] )
+    MEASURE '_Measures'[Games (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Games] )
+    MEASURE '_Measures'[Record (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Record] )
+    MEASURE '_Measures'[Opponents Faced (Min Games)] =
+        IF ( [Games] >= [Min Games Threshold], [Opponents Faced] )
     MEASURE '_Measures'[Sample Size Note] =
         "Based on " & FORMAT ( [Games], "#,0" ) & " games"
 
-    // Rolling 30 days, anchored on the latest game (not today) so stale data still shows
+    // Rolling 90 days, anchored on the latest game (not today) so stale data still shows
     MEASURE '_Measures'[Last Game Date] =
         CALCULATE ( MAX ( fact_game[game_date] ), REMOVEFILTERS ( dim_date ) )
-    MEASURE '_Measures'[Games Last 30 Days] =
+    MEASURE '_Measures'[Games Last 90 Days] =
         VAR LastGame = [Last Game Date]
-        RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
-    MEASURE '_Measures'[Win Rate Last 30 Days] =
+        RETURN CALCULATE ( [Games], DATESINPERIOD ( dim_date[date], LastGame, -90, DAY ) )
+    MEASURE '_Measures'[Win Rate Last 90 Days] =
         VAR LastGame = [Last Game Date]
-        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -30, DAY ) )
-    MEASURE '_Measures'[Win Rate Prior 30 Days] =
+        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame, -90, DAY ) )
+    MEASURE '_Measures'[Win Rate Prior 90 Days] =
         VAR LastGame = [Last Game Date]
-        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 30, -30, DAY ) )
-    MEASURE '_Measures'[Win Rate Change vs Prior 30 Days] =
-        VAR Curr = [Win Rate Last 30 Days]
-        VAR Prev = [Win Rate Prior 30 Days]
+        RETURN CALCULATE ( [Win Rate], DATESINPERIOD ( dim_date[date], LastGame - 90, -90, DAY ) )
+    MEASURE '_Measures'[Win Rate Change vs Prior 90 Days] =
+        VAR Curr = [Win Rate Last 90 Days]
+        VAR Prev = [Win Rate Prior 90 Days]
         RETURN IF ( NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ), Curr - Prev )
 
     // ---------------------------------------------------------------- Sessions & game flow
@@ -75,7 +89,7 @@ DEFINE
     MEASURE '_Measures'[Win Rate When Taking First Stock] =
         CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 1 )
     MEASURE '_Measures'[Win Rate When Losing First Stock] =
-        CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] = 0 )
+        CALCULATE ( [Win Rate], fact_game[took_first_stock_flag] == 0 )    // == so blank isn't read as 0
     MEASURE '_Measures'[Opponent Quit-outs] = SUM ( fact_game[opp_quit_flag] )
 
     // ---------------------------------------------------------------- Neutral & punish
@@ -178,27 +192,30 @@ DEFINE
         IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Deaths] ) <= 8, [Deaths] )
     MEASURE '_Measures'[Kills (Top 8 Moves)] =
         IF ( RANKX ( ALLSELECTED ( fact_stock[kill_move] ), [Kills] ) <= 8, [Kills] )
+    MEASURE '_Measures'[Repeat Opponent Threshold] = 10
     MEASURE '_Measures'[Repeat Opponent Games] =
-        IF ( [Games] >= [Min Games Threshold], [Games] )
+        IF ( [Games] >= [Repeat Opponent Threshold], [Games] )
     MEASURE '_Measures'[Repeat Opponent Record] =
-        IF ( [Games] >= [Min Games Threshold], [Record] )
+        IF ( [Games] >= [Repeat Opponent Threshold], [Record] )
     MEASURE '_Measures'[Repeat Opponent Win Rate] =
-        IF ( [Games] >= [Min Games Threshold], [Win Rate] )
+        IF ( [Games] >= [Repeat Opponent Threshold], [Win Rate] )
     MEASURE '_Measures'[Win Rate Color] =
-        // Compared with my average for the current filters: a fixed scale paints nearly
-        // every cell the same colour when most win rates are high
-        VAR w = [Win Rate (Min Games)]
-        VAR gap = w - CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
+        // Coloured only when the 95% interval leaves out my average for the current filters,
+        // so a small group with an extreme win rate isn't painted as a real difference
+        VAR Average_ = CALCULATE ( [Win Rate], ALLSELECTED ( fact_game ) )
         RETURN
             SWITCH (
                 TRUE (),
-                ISBLANK ( w ), BLANK (),
-                gap < -0.10, "#F6B5B5",
-                gap < -0.03, "#FBDADA",
-                gap <= 0.03, "#EFEFEF",
-                gap <= 0.10, "#D3E5F9",
-                "#A7CBF3"
+                ISBLANK ( [Win Rate (Min Games)] ), BLANK (),
+                [Win Rate CI High] < Average_, "#F6B5B5",
+                [Win Rate CI Low] > Average_, "#A7CBF3",
+                "#EFEFEF"
             )
+    MEASURE '_Measures'[Win Rate by Stage] =
+        // blank in the total column, so opponents with no stage over the minimum drop out
+        IF ( ISINSCOPE ( fact_game[stage] ), [Win Rate (Min Games)] )
+    MEASURE '_Measures'[Win Rate by Stage Color] =
+        IF ( ISINSCOPE ( fact_game[stage] ), [Win Rate Color] )
     MEASURE '_Measures'[Check Status Color] =
         SWITCH (
             SELECTEDVALUE ( dq_results[status] ),

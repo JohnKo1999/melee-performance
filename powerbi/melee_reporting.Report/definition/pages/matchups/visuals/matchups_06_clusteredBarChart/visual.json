@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "matchups_06_clusteredBarChart",
   "position": {
-    "x": 732,
-    "y": 142,
+    "x": 20,
+    "y": 432,
     "z": 6000,
-    "height": 280,
-    "width": 528,
+    "height": 272,
+    "width": 400,
     "tabOrder": 6000
   },
   "visual": {
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_game"
+                      "Entity": "fact_stock"
                     }
                   },
-                  "Property": "opp_char"
+                  "Property": "kill_move"
                 }
               },
-              "queryRef": "fact_game.opp_char",
-              "nativeQueryRef": "Opponent",
-              "displayName": "Opponent"
+              "queryRef": "fact_stock.kill_move",
+              "nativeQueryRef": "Move",
+              "displayName": "Move"
             }
           ]
         },
@@ -42,45 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Win Rate (Min Games)"
+                  "Property": "Deaths (Top 8 Moves)"
                 }
               },
-              "queryRef": "_Measures.Win Rate (Min Games)",
-              "nativeQueryRef": "Win Rate (Min Games)"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Repeat Opponent Games"
-                }
-              },
-              "queryRef": "_Measures.Repeat Opponent Games",
-              "nativeQueryRef": "Games",
-              "displayName": "Games"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Repeat Opponent Record"
-                }
-              },
-              "queryRef": "_Measures.Repeat Opponent Record",
-              "nativeQueryRef": "Record",
-              "displayName": "Record"
+              "queryRef": "_Measures.Deaths (Top 8 Moves)",
+              "nativeQueryRef": "Deaths (Top 8 Moves)"
             }
           ]
         }
@@ -95,36 +61,16 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Win Rate (Min Games)"
+                "Property": "Deaths (Top 8 Moves)"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": false
       }
     },
     "objects": {
-      "valueAxis": [
-        {
-          "properties": {
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0.0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1.0D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
@@ -173,7 +119,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Win rate by opponent character (10+ games)'"
+                  "Value": "'How I die: top 8 moves'"
                 }
               }
             }

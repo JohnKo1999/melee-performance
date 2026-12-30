@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_08_card",
   "position": {
-    "x": 647,
+    "x": 856,
     "y": 142,
     "z": 8000,
     "height": 90,
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Win Rate Last 30 Days"
+                  "Property": "Win Rate Change vs Prior 90 Days"
                 }
               },
-              "queryRef": "_Measures.Win Rate Last 30 Days",
-              "nativeQueryRef": "Win Rate Last 30 Days"
+              "queryRef": "_Measures.Win Rate Change vs Prior 90 Days",
+              "nativeQueryRef": "Win Rate Change vs Prior 90 Days"
             }
           ]
         }
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Last 30 days'"
+                  "Value": "'vs prior 90 days'"
                 }
               }
             }

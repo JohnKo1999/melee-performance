@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_13_clusteredColumnChart",
   "position": {
-    "x": 20,
+    "x": 646,
     "y": 478,
     "z": 13000,
     "height": 226,
-    "width": 620,
+    "width": 614,
     "tabOrder": 13000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "fact_game"
                     }
                   },
-                  "Property": "game_in_session_bucket"
+                  "Property": "opponent_familiarity"
                 }
               },
-              "queryRef": "fact_game.game_in_session_bucket",
-              "nativeQueryRef": "Game in session",
-              "displayName": "Game in session"
+              "queryRef": "fact_game.opponent_familiarity",
+              "nativeQueryRef": "Game against this opponent",
+              "displayName": "Game against this opponent"
             }
           ]
         },
@@ -47,25 +47,6 @@
               },
               "queryRef": "_Measures.Win Rate",
               "nativeQueryRef": "Win Rate"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_game"
-                    }
-                  },
-                  "Property": "match_mode"
-                }
-              },
-              "queryRef": "fact_game.match_mode",
-              "nativeQueryRef": "Match mode",
-              "displayName": "Match mode"
             }
           ]
         },
@@ -126,7 +107,7 @@
                     "Entity": "fact_game"
                   }
                 },
-                "Property": "game_in_session_bucket"
+                "Property": "opponent_familiarity"
               }
             },
             "direction": "Ascending"
@@ -155,6 +136,39 @@
             }
           }
         }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -171,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Do I get worse late in a session? Win rate by game number'"
+                  "Value": "'Rematches are harder: win rate by game against the same person'"
                 }
               }
             }

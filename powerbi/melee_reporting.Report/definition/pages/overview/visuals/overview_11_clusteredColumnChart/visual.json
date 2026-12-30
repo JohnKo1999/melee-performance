@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "overview_11_lineChart",
+  "name": "overview_11_clusteredColumnChart",
   "position": {
-    "x": 20,
+    "x": 852,
     "y": 242,
     "z": 11000,
     "height": 226,
-    "width": 820,
+    "width": 408,
     "tabOrder": 11000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -41,39 +41,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Win Rate"
+                  "Property": "Games"
                 }
               },
-              "queryRef": "_Measures.Win Rate",
-              "nativeQueryRef": "Win Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate CI Low"
-                }
-              },
-              "queryRef": "_Measures.Win Rate CI Low",
-              "nativeQueryRef": "Win Rate CI Low"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate CI High"
-                }
-              },
-              "queryRef": "_Measures.Win Rate CI High",
-              "nativeQueryRef": "Win Rate CI High"
+              "queryRef": "_Measures.Games",
+              "nativeQueryRef": "Games"
             }
           ]
         },
@@ -87,45 +59,24 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Games"
+                  "Property": "Sessions"
                 }
               },
-              "queryRef": "_Measures.Games",
-              "nativeQueryRef": "Games"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Record"
-                }
-              },
-              "queryRef": "_Measures.Record",
-              "nativeQueryRef": "Record"
+              "queryRef": "_Measures.Sessions",
+              "nativeQueryRef": "Sessions"
             }
           ]
         }
       }
     },
     "objects": {
-      "valueAxis": [
+      "legend": [
         {
           "properties": {
-            "start": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "0.0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1.0D"
+                  "Value": "false"
                 }
               }
             }
@@ -147,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Win rate by month, with 95% interval'"
+                  "Value": "'Games per month'"
                 }
               }
             }

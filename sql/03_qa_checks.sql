@@ -113,15 +113,21 @@ INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows
 SELECT 'G12', 'Under 20% of in-scope replays excluded by cleaning rules', 'warning', 'games',
        CASE WHEN AVG((NOT is_valid)::int) > 0.2 THEN SUM((NOT is_valid)::int) ELSE 0 END,
        string_agg(DISTINCT invalid_reason, ', ')
-FROM games       -- out of scope by design: doubles, other people's games, my other characters
+FROM games       -- out of scope by design: doubles, other people's games, my other characters,
+                 -- direct games
 WHERE invalid_reason IS NULL
-   OR invalid_reason NOT IN ('not_1v1_humans', 'me_not_in_game', 'other_character');
+   OR invalid_reason NOT IN ('not_1v1_humans', 'me_not_in_game', 'other_character', 'not_unranked');
 
 INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
 SELECT 'G13', 'Data is fresh: latest valid game is under 14 days old', 'warning', 'games',
        CASE WHEN MAX(start_at) < now() - INTERVAL '14 days' OR MAX(start_at) IS NULL THEN 1 ELSE 0 END,
        'latest game: ' || COALESCE(MAX(start_at)::date::text, 'none')
 FROM games WHERE is_valid;
+
+INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows, examples)
+SELECT 'G14', 'Only unranked games are counted', 'error', 'games',
+       COUNT(*), first_five(array_agg(game_id ORDER BY game_id))
+FROM games WHERE is_valid AND match_mode IS DISTINCT FROM 'unranked';
 
 
 -- ================================================================ unranked practice time
@@ -140,7 +146,7 @@ INSERT INTO dq_results (check_id, check_name, severity, table_name, failing_rows
 SELECT 'P03', 'Daily unranked games add up to the unranked games in the game table', 'error', 'fact_practice',
        ABS(daily.n - total.n)::int, daily.n || ' daily vs ' || total.n || ' in game table'
 FROM (SELECT COALESCE(SUM(games), 0) AS n FROM pbi.fact_practice) daily,
-     (SELECT COUNT(*) AS n FROM my_games WHERE match_mode = 'unranked') total;
+     (SELECT COUNT(*) AS n FROM games WHERE is_valid) total;
 
 
 -- ================================================================ status + summary

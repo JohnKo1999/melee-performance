@@ -25,9 +25,9 @@ $$ LANGUAGE sql IMMUTABLE;
 
 
 -- ---------------------------------------------------------------- my_games
--- One row per valid game from my point of view, with the opponent's stats alongside
+-- One row per valid (unranked) game from my point of view, with the opponent's stats alongside
 -- and session fields (a new session starts after a break of more than 30 minutes between one
--- game ending and the next starting, in any match mode).
+-- game ending and the next starting). opponent_game_number counts my games against that person.
 CREATE VIEW my_games AS
 WITH base AS (
   SELECT g.game_id,
@@ -73,30 +73,20 @@ sessions AS (
   SELECT *, SUM(new_session) OVER (ORDER BY start_at) AS session_id
   FROM flagged
 )
-SELECT *, ROW_NUMBER() OVER (PARTITION BY session_id ORDER BY start_at) AS game_in_session
+SELECT *, ROW_NUMBER() OVER (PARTITION BY session_id ORDER BY start_at)  AS game_in_session,
+       ROW_NUMBER() OVER (PARTITION BY opponent_id ORDER BY start_at) AS opponent_game_number
 FROM sessions;
 
 
 -- ---------------------------------------------------------------- v_unranked_sessions
--- Unranked practice time, worked out from replay timestamps. A session is a run of unranked
--- games with no break over 30 minutes between one game ending and the next starting. Its
--- length runs from the first game's start to the last game's end, so time spent queueing
+-- Unranked practice time, worked out from replay timestamps, using the sessions in my_games.
+-- Length runs from the first game's start to the last game's end, so time spent queueing
 -- counts. A session that passes midnight belongs to the day it started.
 CREATE VIEW v_unranked_sessions AS
 WITH games_timed AS (
-  SELECT start_at, start_at + duration_s * INTERVAL '1 second' AS end_at,
-         local_start, duration_s, won
-  FROM my_games WHERE match_mode = 'unranked'
-),
-flagged AS (
-  SELECT *, CASE WHEN start_at - LAG(end_at) OVER (ORDER BY start_at) <= INTERVAL '30 minutes'
-                 THEN 0 ELSE 1 END AS new_session
-  FROM games_timed
-),
-numbered AS (
-  SELECT *, SUM(new_session) OVER (ORDER BY start_at) AS unranked_session_id FROM flagged
+  SELECT *, start_at + duration_s * INTERVAL '1 second' AS end_at FROM my_games
 )
-SELECT unranked_session_id,
+SELECT session_id,
        MIN(local_start)::date                                         AS practice_date,
        MIN(local_start)                                               AS session_start,
        MIN(local_start) + (MAX(end_at) - MIN(start_at))               AS session_end,
@@ -104,8 +94,8 @@ SELECT unranked_session_id,
        SUM(duration_s) / 60                                           AS game_minutes,
        COUNT(*)                                                       AS games,
        SUM(won::int)                                                  AS wins
-FROM numbered
-GROUP BY unranked_session_id;
+FROM games_timed
+GROUP BY session_id;
 
 
 -- ---------------------------------------------------------------- v_weekly
@@ -161,11 +151,27 @@ SELECT game_id,
        EXTRACT(hour FROM local_start)::int     AS hour_of_day,
        stage, my_char, opp_char,
        my_char || ' vs ' || opp_char           AS matchup,
-       opponent_id, match_mode, duration_s,
+       opponent_id, duration_s,
        session_id::int                         AS session_id,
        game_in_session::int                    AS game_in_session,
-       CASE WHEN game_in_session >= 10 THEN '10+'
-            ELSE LPAD(game_in_session::text, 2, '0') END AS game_in_session_bucket,
+       opponent_game_number::int               AS opponent_game_number,
+       CASE WHEN game_in_session <= 3  THEN '1. Games 1-3'
+            WHEN game_in_session <= 9  THEN '2. Games 4-9'
+            WHEN game_in_session <= 19 THEN '3. Games 10-19'
+            ELSE '4. Games 20+' END            AS session_part,
+       CASE WHEN opponent_game_number = 1  THEN '1. First game'
+            WHEN opponent_game_number = 2  THEN '2. Second'
+            WHEN opponent_game_number <= 5 THEN '3. Third to fifth'
+            ELSE '4. Sixth or later' END       AS opponent_familiarity,
+       CASE WHEN grab_attempts = 0 THEN '5. No grabs tried'
+            WHEN grabs_landed < 0.4 * grab_attempts THEN '1. Under 40%'
+            WHEN grabs_landed < 0.6 * grab_attempts THEN '2. 40-59%'
+            WHEN grabs_landed < 0.8 * grab_attempts THEN '3. 60-79%'
+            ELSE '4. 80%+' END                 AS grab_success_band,
+       CASE WHEN wavedashes < 8  * duration_s / 60 THEN '1. Under 8'
+            WHEN wavedashes < 11 * duration_s / 60 THEN '2. 8 to 11'
+            WHEN wavedashes < 14 * duration_s / 60 THEN '3. 11 to 14'
+            ELSE '4. 14 or more' END           AS wavedash_band,
        won::int                                AS won_flag,
        CASE WHEN won THEN 'Win' ELSE 'Loss' END AS result,
        l_cancel_rate                           AS l_cancel_rate_game,

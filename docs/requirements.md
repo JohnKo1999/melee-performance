@@ -1,6 +1,6 @@
 # Requirements: Melee Performance Reporting Suite
 
-*Version 1.4 · Owner: me · Status: built (see changelog.md)*
+*Version 1.5 · Owner: me · Status: built (see changelog.md)*
 
 ## Purpose
 
@@ -25,8 +25,8 @@ game by game.
 
 ## Metrics (v1)
 
-Results: games, record, win rate with 95% interval, rolling 30-day win rate and change ·
-Sessions: games per session, win rate by game number in session · Game flow: first-stock
+Results: games, record, win rate with 95% interval, rolling 90-day win rate and change ·
+Sessions: games per session, win rate by game number in session and by game against the same person · Game flow: first-stock
 rate and win rate after it · Neutral and punish (context): neutral win ratio, damage per
 opening, openings per kill · Execution and defense (controllable): L-cancel rate, button
 presses per minute, wavedashes / rolls / spot dodges per minute, missed-tech rate, grab
@@ -48,12 +48,12 @@ Full definitions: `metrics_dictionary.md`.
 - **Privacy:** opponents' names and connect codes never leave the parser; raw replays are
   not committed to the repository.
 - **Honest small samples:** win rates are shown with game counts and confidence intervals;
-  the matchup × stage matrix hides cells under 10 games.
+  monthly, matchup and matchup × stage win rates are hidden under 20 games.
 
 ## Out of scope (v1)
 
 Hand-logged practice, ranked rating and reviews by other players ·
-Games where I played a character other than Marth · games without my connect codes ·
+Direct games · games where I played a character other than Marth · games without my connect codes ·
 Doubles · tournament bracket data (start.gg) · frame-level visualisations (hit locations,
 positions) · real-time updates during play.
 

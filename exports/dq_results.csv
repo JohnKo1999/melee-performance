@@ -1,17 +1,18 @@
 check_id,check_name,severity,table_name,failing_rows,examples,status,passed_flag,status_rank,run_at
-G01,"Each valid game has exactly 2 player rows (1 me, 1 opponent)",error,player_games,0,,pass,1,0,2026-12-29 17:35:02
-G02,Each valid game has exactly one winner,error,player_games,0,,pass,1,0,2026-12-29 17:35:02
-G03,Stocks remaining is between 0 and 4,error,player_games,0,,pass,1,0,2026-12-29 17:35:02
-G04,L-cancel rate is between 0 and 1 and equals success / attempts,error,player_games,0,,pass,1,0,2026-12-29 17:35:02
-G05,Deaths in the stocks table match the opponent's stocks taken (cross-table reconciliation),error,stocks,0,,pass,1,0,2026-12-29 17:35:02
-G06,A player loses at most 4 stocks per game,error,stocks,0,,pass,1,0,2026-12-29 17:35:03
-G07,Winner has stocks left unless the game ended by quit-out or timeout,error,player_games,0,,pass,1,0,2026-12-29 17:35:03
-G08,No duplicate games (same start time and opponent) among valid games,error,games,0,,pass,1,0,2026-12-29 17:35:03
-G09,Percent at death is between 0 and 999,warning,stocks,0,,pass,1,0,2026-12-29 17:35:03
-G10,Valid games last 30 s to 8 min (longer means a timeout or a timer setting),warning,games,0,,pass,1,0,2026-12-29 17:35:03
-G11,Damage dealt per minute is plausible (under 250%),warning,player_games,128,"0106a201445b/me, 01b63883b673/me, 0201895a94ec/me, 045f45f1650e/me, 073344ae7ede/me",warn,0,1,2026-12-29 17:35:03
-G12,Under 20% of in-scope replays excluded by cleaning rules,warning,games,0,"no_game_end, parse_error, too_short",pass,1,0,2026-12-29 17:35:03
-G13,Data is fresh: latest valid game is under 14 days old,warning,games,0,latest game: 2026-12-26,pass,1,0,2026-12-29 17:35:03
-P01,Unranked time per day is above 0 and at most 24 hours,error,fact_practice,0,,pass,1,0,2026-12-29 17:35:03
-P02,Time in games never exceeds session time,error,fact_practice,0,,pass,1,0,2026-12-29 17:35:03
-P03,Daily unranked games add up to the unranked games in the game table,error,fact_practice,0,2933 daily vs 2933 in game table,pass,1,0,2026-12-29 17:35:03
+G01,"Each valid game has exactly 2 player rows (1 me, 1 opponent)",error,player_games,0,,pass,1,0,2026-12-29 18:57:41
+G02,Each valid game has exactly one winner,error,player_games,0,,pass,1,0,2026-12-29 18:57:41
+G03,Stocks remaining is between 0 and 4,error,player_games,0,,pass,1,0,2026-12-29 18:57:41
+G04,L-cancel rate is between 0 and 1 and equals success / attempts,error,player_games,0,,pass,1,0,2026-12-29 18:57:41
+G05,Deaths in the stocks table match the opponent's stocks taken (cross-table reconciliation),error,stocks,0,,pass,1,0,2026-12-29 18:57:42
+G06,A player loses at most 4 stocks per game,error,stocks,0,,pass,1,0,2026-12-29 18:57:42
+G07,Winner has stocks left unless the game ended by quit-out or timeout,error,player_games,0,,pass,1,0,2026-12-29 18:57:42
+G08,No duplicate games (same start time and opponent) among valid games,error,games,0,,pass,1,0,2026-12-29 18:57:42
+G09,Percent at death is between 0 and 999,warning,stocks,0,,pass,1,0,2026-12-29 18:57:42
+G10,Valid games last 30 s to 8 min (longer means a timeout or a timer setting),warning,games,0,,pass,1,0,2026-12-29 18:57:42
+G11,Damage dealt per minute is plausible (under 250%),warning,player_games,113,"0106a201445b/me, 01b63883b673/me, 0201895a94ec/me, 045f45f1650e/me, 073344ae7ede/me",warn,0,1,2026-12-29 18:57:42
+G12,Under 20% of in-scope replays excluded by cleaning rules,warning,games,0,"no_game_end, parse_error, too_short",pass,1,0,2026-12-29 18:57:42
+G13,Data is fresh: latest valid game is under 14 days old,warning,games,0,latest game: 2026-12-26,pass,1,0,2026-12-29 18:57:42
+G14,Only unranked games are counted,error,games,0,,pass,1,0,2026-12-29 18:57:42
+P01,Unranked time per day is above 0 and at most 24 hours,error,fact_practice,0,,pass,1,0,2026-12-29 18:57:42
+P02,Time in games never exceeds session time,error,fact_practice,0,,pass,1,0,2026-12-29 18:57:42
+P03,Daily unranked games add up to the unranked games in the game table,error,fact_practice,0,2933 daily vs 2933 in game table,pass,1,0,2026-12-29 18:57:42

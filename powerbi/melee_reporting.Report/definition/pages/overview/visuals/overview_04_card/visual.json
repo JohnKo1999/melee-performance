@@ -1,67 +1,66 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "overview_04_slicer",
+  "name": "overview_04_card",
   "position": {
-    "x": 996,
-    "y": 68,
+    "x": 20,
+    "y": 142,
     "z": 4000,
-    "height": 64,
-    "width": 264,
+    "height": 90,
+    "width": 197,
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_game"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "match_mode"
+                  "Property": "Games"
                 }
               },
-              "queryRef": "fact_game.match_mode",
-              "nativeQueryRef": "Match mode",
-              "displayName": "Match mode"
+              "queryRef": "_Measures.Games",
+              "nativeQueryRef": "Games"
             }
           ]
         }
       }
     },
     "objects": {
-      "data": [
+      "categoryLabels": [
         {
           "properties": {
-            "mode": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "header": [
+      "labels": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "22D"
                 }
               }
             },
-            "text": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'Match mode'"
+                  "Value": "1D"
                 }
               }
             }
@@ -76,18 +75,20 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Games'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "fact_game_match_mode",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

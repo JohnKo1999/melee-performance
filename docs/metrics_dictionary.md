@@ -19,12 +19,12 @@ definition changes, update this file **and** `changelog.md` in the same commit.
 
 | Metric | Definition | Formula | Source | Kind |
 |---|---|---|---|---|
-| Games | Valid 1v1 games | `COUNTROWS(fact_game)` | `my_games` | Result |
+| Games | Valid 1v1 **unranked** games on Marth. Direct games are marked `not_unranked` when the database loads and reach no metric | `COUNTROWS(fact_game)` | `my_games` | Result |
 | Win rate | Share of games won | wins ÷ games | `my_games.won` | Result |
 | Win rate 95% CI | Wilson score interval for the win rate | see `wilson_low/high` in `sql/02_views.sql` | | Result |
-| Win rate (min games) | Win rate, blank under 10 games | `IF(games >= 10, win rate)` | | Result |
-| Win rate last 30 days | Win rate in the 30 days ending on the **latest game** (not today) | `DATESINPERIOD` | | Result |
-| Win rate change | Last 30 days minus the 30 days before | | | Result |
+| Win rate (min games) | Win rate, blank under 20 games: at my average, 20 games hold only 2 losses | `IF(games >= 20, win rate)` | | Result |
+| Win rate last 90 days | Win rate in the 90 days ending on the **latest game** (not today) | `DATESINPERIOD` | | Result |
+| Win rate change | Last 90 days minus the 90 days before | | | Result |
 | Record | "wins–losses" | | | Result |
 | Opponent quit-outs | Games the opponent ended with L+R+A+Start; counted as my win | `SUM(opp_quit_flag)` | `games.quitter` | Result |
 
@@ -35,8 +35,9 @@ for a timeout or an older replay, most stocks remaining, then lower percent.
 
 | Metric | Definition | Formula | Kind |
 |---|---|---|---|
-| Session | Consecutive games, in any match mode, with no break over 30 minutes between one ending and the next starting | `LAG` + running `SUM` in `my_games` | Context |
-| Game in session | 1 for the first game of a session, 2 for the next… (bucketed `10+`) | `ROW_NUMBER() OVER (PARTITION BY session_id)` | Context |
+| Session | Consecutive unranked games with no break over 30 minutes between one ending and the next starting | `LAG` + running `SUM` in `my_games` | Context |
+| Game in session | 1 for the first game of a session, 2 for the next… (grouped 1–3, 4–9, 10–19, 20+) | `ROW_NUMBER() OVER (PARTITION BY session_id)` | Context |
+| Game against the same person | 1 for my first unranked game against an opponent, 2 for the next… (grouped first, second, 3–5, 6+) | `ROW_NUMBER() OVER (PARTITION BY opponent_id)` | Context |
 | Games per session | games ÷ distinct sessions | | Context |
 | First stock rate | Share of games where the opponent lost the first stock | `took_first_stock` | Context |
 | Win rate when taking / losing first stock | Win rate split by who lost the first stock | | Context |
@@ -88,7 +89,7 @@ Worked out from replay timestamps, so it covers the full history with nothing lo
 
 | Metric | Definition |
 |---|---|
-| Unranked session | A run of unranked games with no break over 30 minutes between one ending and the next starting. Direct games are ignored, so a long stretch of them ends the session. The general *Session* above counts every mode, so the two totals differ |
+| Unranked session | The same session as above. Direct games are ignored, so a long stretch of them ends it |
 | Unranked minutes | First game's start to last game's end, added up over the day's sessions. Includes queueing and short breaks |
 | Practice day | A day with at least one unranked session. A session that passes midnight counts for the day it started |
 | Time in game share | Minutes spent inside games ÷ unranked minutes |

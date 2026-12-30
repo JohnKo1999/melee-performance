@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "habits_06_lineChart",
+  "name": "overview_10_lineChart",
   "position": {
-    "x": 642,
-    "y": 142,
-    "z": 6000,
-    "height": 280,
-    "width": 618,
-    "tabOrder": 6000
+    "x": 20,
+    "y": 242,
+    "z": 10000,
+    "height": 226,
+    "width": 820,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "lineChart",
@@ -41,11 +41,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "L-Cancel Rate"
+                  "Property": "Win Rate (Min Games)"
                 }
               },
-              "queryRef": "_Measures.L-Cancel Rate",
-              "nativeQueryRef": "L-Cancel Rate"
+              "queryRef": "_Measures.Win Rate (Min Games)",
+              "nativeQueryRef": "Win rate",
+              "displayName": "Win rate"
             },
             {
               "field": {
@@ -55,11 +56,27 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Missed Tech Rate"
+                  "Property": "Win Rate CI Low (Min Games)"
                 }
               },
-              "queryRef": "_Measures.Missed Tech Rate",
-              "nativeQueryRef": "Missed Tech Rate"
+              "queryRef": "_Measures.Win Rate CI Low (Min Games)",
+              "nativeQueryRef": "95% low",
+              "displayName": "95% low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate CI High (Min Games)"
+                }
+              },
+              "queryRef": "_Measures.Win Rate CI High (Min Games)",
+              "nativeQueryRef": "95% high",
+              "displayName": "95% high"
             }
           ]
         },
@@ -73,11 +90,25 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Games"
+                  "Property": "Games (Min Games)"
                 }
               },
-              "queryRef": "_Measures.Games",
-              "nativeQueryRef": "Games"
+              "queryRef": "_Measures.Games (Min Games)",
+              "nativeQueryRef": "Games (Min Games)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Record (Min Games)"
+                }
+              },
+              "queryRef": "_Measures.Record (Min Games)",
+              "nativeQueryRef": "Record (Min Games)"
             }
           ]
         }
@@ -90,7 +121,7 @@
             "start": {
               "expr": {
                 "Literal": {
-                  "Value": "0.0D"
+                  "Value": "0.5D"
                 }
               }
             },
@@ -119,7 +150,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'L-cancel and missed-tech rate by month'"
+                  "Value": "'Win rate by month with 95% interval (20+ games, axis from 50%)'"
                 }
               }
             }

@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Marth games counted'"
+                  "Value": "'Unranked Marth games'"
                 }
               }
             }

@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.comments import Comment
-from openpyxl.formatting.rule import CellIsRule
+from openpyxl.formatting.rule import CellIsRule, FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.workbook.properties import CalcProperties
@@ -119,7 +119,7 @@ def build_report(exports_dir, out_path):
     rep.sheet_view.showGridLines = False
     for col, w in zip("ABCDEFG", [30, 14, 14, 14, 14, 14, 3]):
         rep.column_dimensions[col].width = w
-    rep["A1"] = "Melee weekly performance report"
+    rep["A1"] = "Melee unranked report by week"
     rep["A1"].font = f(bold=True, size=16, color=NAVY)
     rep["A2"] = "Formulas recalculate when the week in B4 changes. Data sheets are rebuilt by refresh.py."
     rep["A2"].font = f(italic=True, size=9, color="666666")
@@ -214,10 +214,11 @@ def build_report(exports_dir, out_path):
             for col in range(1, 7):
                 rep.cell(row=i, column=col).border = Border(bottom=THIN)
         last = hdr + len(keys)
-        # highlight weak spots: all-time win rate under 40% with 10+ games
+        # highlight weak spots: 5+ points below my all-time win rate, with 20+ games
         rep.conditional_formatting.add(
             f"F{hdr + 1}:F{last}",
-            CellIsRule(operator="lessThan", formula=["0.4"], font=Font(name=FONT, color="C00000", bold=True)))
+            FormulaRule(formula=[f"AND($E{hdr + 1}>=20,$F{hdr + 1}<$E$9-0.05)"],
+                        font=Font(name=FONT, color="C00000", bold=True)))
         return last
 
     after = breakdown(r_end + 3, "By opponent character", "B", sorted(games.opp_char.dropna().unique()))

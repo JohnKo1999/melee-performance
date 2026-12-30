@@ -37,20 +37,21 @@ HIDDEN = {"game_id", "session_id", "passed_flag", "status_rank"}
 PCT, ONE = "0.0%", "0.0"
 FORMATS = {
     PCT: ["Win Rate", "Win Rate CI Low", "Win Rate CI High", "Win Rate (Min Games)",
-          "Win Rate Last 30 Days", "Win Rate Prior 30 Days", "First Stock Rate",
+          "Win Rate by Stage", "Win Rate CI Low (Min Games)", "Win Rate CI High (Min Games)",
+          "Win Rate Last 90 Days", "Win Rate Prior 90 Days", "First Stock Rate",
           "Win Rate When Taking First Stock", "Win Rate When Losing First Stock",
           "Neutral Win Ratio", "L-Cancel Rate", "Missed Tech Rate", "Grab Success Rate",
           "Share of My Deaths", "Valid Replay Share", "Repeat Opponent Win Rate",
           "Unranked Win Rate", "Time in Game Share"],
-    "+0.0%;-0.0%;0.0%": ["Win Rate Change vs Prior 30 Days"],
+    "+0.0%;-0.0%;0.0%": ["Win Rate Change vs Prior 90 Days"],
     ONE: ["Damage per Opening", "Opp Damage per Opening", "Openings per Kill",
           "Opp Openings per Kill", "Button Presses per Min", "Wavedashes per Min",
           "Rolls per Min", "Spotdodges per Min", "Avg Death Percent", "Avg Kill Percent",
           "Avg Stock Duration (s)", "Games per Session", "Unranked Hours"],
     "yyyy-mm-dd hh:nn": ["Last Refresh"], "yyyy-mm-dd": ["Last Game Date"],
 }
-TEXT_MEASURES = {"Record", "Sample Size Note", "Data Status", "Win Rate Color", "Check Status Color",
-                 "Repeat Opponent Record"}
+TEXT_MEASURES = {"Record", "Sample Size Note", "Data Status", "Win Rate Color", "Win Rate by Stage Color", "Check Status Color",
+                 "Repeat Opponent Record", "Record (Min Games)", "Win Rate 95% Interval"}
 
 
 def write(path: Path, text: str):
@@ -265,36 +266,35 @@ def header(title, question):
 
 def slicers():
     return [slicer((20, 68, 420, 64), "Date range", "dim_date.date", "Between"),
-            slicer((452, 68, 260, 64), "Opponent character", "fact_game.opp_char"),
-            slicer((724, 68, 260, 64), "Stage", "fact_game.stage"),
-            slicer((996, 68, 264, 64), "Match mode", "fact_game.match_mode")]
+            slicer((452, 68, 398, 64), "Opponent character", "fact_game.opp_char"),
+            slicer((862, 68, 398, 64), "Stage", "fact_game.stage")]
 
 
 CI = ["[Win Rate CI Low]", "[Win Rate CI High]"]
+CI20 = [("[Win Rate CI Low (Min Games)]", "95% low"), ("[Win Rate CI High (Min Games)]", "95% high")]
 PAGES = [
     ("overview", "Overview", [
-        header("Overview", "how am I doing, and is it changing?"), *slicers(),
+        header("Overview", "how are my unranked games going, and is it changing?"), *slicers(),
         card((20, 142, 197, 90), "Games", "[Games]"),
         card((229, 142, 197, 90), "Record", "[Record]"),
         card((438, 142, 197, 90), "Win rate", "[Win Rate]"),
-        card((647, 142, 197, 90), "Last 30 days", "[Win Rate Last 30 Days]"),
-        card((856, 142, 197, 90), "vs prior 30 days", "[Win Rate Change vs Prior 30 Days]"),
-        card((1065, 142, 195, 90), "Sessions", "[Sessions]"),
-        visual("lineChart", (20, 242, 820, 226), "Win rate by month, with 95% interval",
-               {"Category": ["dim_date.month_start"], "Y": ["[Win Rate]", *CI],
-                "Tooltips": ["[Games]", "[Record]"]}, percent_axis()),
+        card((647, 142, 197, 90), "Last 90 days", "[Win Rate Last 90 Days]"),
+        card((856, 142, 197, 90), "vs prior 90 days", "[Win Rate Change vs Prior 90 Days]"),
+        card((1065, 142, 195, 90), "Opponents faced", "[Opponents Faced]"),
+        visual("lineChart", (20, 242, 820, 226), "Win rate by month with 95% interval (20+ games, axis from 50%)",
+               {"Category": ["dim_date.month_start"], "Y": [("[Win Rate (Min Games)]", "Win rate"), *CI20],
+                "Tooltips": ["[Games (Min Games)]", "[Record (Min Games)]"]}, percent_axis(0.5)),
         visual("clusteredColumnChart", (852, 242, 408, 226), "Games per month",
                {"Category": ["dim_date.month_start"], "Y": ["[Games]"],
                 "Tooltips": ["[Sessions]"]}, no_legend()),
-        visual("clusteredColumnChart", (20, 478, 620, 226), "Do I get worse late in a session? Win rate by game number",
-               {"Category": [("fact_game.game_in_session_bucket", "Game in session")], "Y": ["[Win Rate]"],
-                "Series": [("fact_game.match_mode", "Match mode")],
-                "Tooltips": ["[Games]", *CI]}, percent_axis(),
-               sort=("fact_game.game_in_session_bucket", "Ascending")),
-        visual("lineChart", (652, 478, 608, 226), "Win rate by month and match mode (months with 10+ games)",
-               {"Category": ["dim_date.month_start"], "Y": ["[Win Rate (Min Games)]"],
-                "Series": [("fact_game.match_mode", "Match mode")],
-                "Tooltips": ["[Games]", *CI]}, percent_axis()),
+        visual("clusteredColumnChart", (20, 478, 614, 226), "Do long sessions hurt? Win rate by game in session",
+               {"Category": [("fact_game.session_part", "Game in session")], "Y": ["[Win Rate]"],
+                "Tooltips": ["[Games]", *CI]}, labels(no_legend(percent_axis())),
+               sort=("fact_game.session_part", "Ascending")),
+        visual("clusteredColumnChart", (646, 478, 614, 226), "Rematches are harder: win rate by game against the same person",
+               {"Category": [("fact_game.opponent_familiarity", "Game against this opponent")], "Y": ["[Win Rate]"],
+                "Tooltips": ["[Games]", *CI]}, labels(no_legend(percent_axis())),
+               sort=("fact_game.opponent_familiarity", "Ascending")),
     ]),
     ("practice", "Unranked Practice", [
         header("Unranked Practice", "how long did I play each day?"),
@@ -326,14 +326,16 @@ PAGES = [
     ]),
     ("matchups", "Matchups & Stages", [
         header("Matchups & Stages", "where do I win and lose, and how do I die?"), *slicers(),
-        visual("pivotTable", (20, 142, 700, 280), "Win rate by stage: red = below my average, blue = above (10+ games)",
+        visual("pivotTable", (20, 142, 700, 280), "Win rate by stage (20+ games): red or blue = clearly off my average",
                {"Rows": [("fact_game.opp_char", "Opponent")], "Columns": [("fact_game.stage", "Stage")],
-                "Values": [("[Win Rate (Min Games)]", "Win rate")]},
-               measure_color("backColor", "[Win Rate Color]", "[Win Rate (Min Games)]")),
-        visual("clusteredBarChart", (732, 142, 528, 280), "Win rate by opponent character (10+ games)",
-               {"Category": [("fact_game.opp_char", "Opponent")], "Y": ["[Win Rate (Min Games)]"],
-                # tooltips must also be blank under 10 games, or the chart lists empty bars
-                "Tooltips": [("[Repeat Opponent Games]", "Games"), ("[Repeat Opponent Record]", "Record")]}, labels(no_legend(percent_axis())),
+                "Values": [("[Win Rate by Stage]", "Win rate")]},
+               {**measure_color("backColor", "[Win Rate by Stage Color]", "[Win Rate by Stage]"),
+                "subTotals": [{"properties": {"columnSubtotals": lit(False)}}]}),
+        visual("tableEx", (732, 142, 528, 280), "Weakest matchups first (20+ games): red = clearly below average",
+               {"Values": [("fact_game.opp_char", "Opponent"), ("[Win Rate (Min Games)]", "Win rate"), *CI20,
+                           ("[Games (Min Games)]", "Games"), ("[Record (Min Games)]", "Record"),
+                           ("[Opponents Faced (Min Games)]", "People")]},
+               {**measure_color("backColor", "[Win Rate Color]", "[Win Rate (Min Games)]"), **NO_TOTAL},
                sort=("[Win Rate (Min Games)]", "Ascending")),
         visual("clusteredBarChart", (20, 432, 400, 272), "How I die: top 8 moves",
                {"Category": [("fact_stock.kill_move", "Move")], "Y": ["[Deaths (Top 8 Moves)]"]}, labels(no_legend()),
@@ -349,15 +351,20 @@ PAGES = [
     ]),
     ("habits", "Habits & Execution", [
         header("Habits & Execution", "what differs between my wins and losses?"), *slicers(),
-        visual("pivotTable", (20, 142, 610, 280), "Habits I control: wins vs losses",
+        visual("pivotTable", (20, 142, 380, 280), "Habits I control: wins vs losses",
                {"Columns": [("fact_game.result", "Result")],
                 "Values": ["[L-Cancel Rate]", "[Button Presses per Min]", "[Wavedashes per Min]",
                            "[Rolls per Min]", "[Spotdodges per Min]", "[Missed Tech Rate]",
                            "[Grab Success Rate]"]},
                {"values": [{"properties": {"valuesOnRow": lit(True)}}]}),
-        visual("lineChart", (642, 142, 618, 280), "L-cancel and missed-tech rate by month",
-               {"Category": ["dim_date.month_start"], "Y": ["[L-Cancel Rate]", "[Missed Tech Rate]"],
-                "Tooltips": ["[Games]"]}, percent_axis()),
+        visual("clusteredColumnChart", (412, 142, 418, 280), "Win rate by grab success in the game",
+               {"Category": [("fact_game.grab_success_band", "Grabs that connected")], "Y": ["[Win Rate]"],
+                "Tooltips": ["[Games]", *CI]}, labels(no_legend(percent_axis())),
+               sort=("fact_game.grab_success_band", "Ascending")),
+        visual("clusteredColumnChart", (842, 142, 418, 280), "Win rate by wavedashes per minute",
+               {"Category": [("fact_game.wavedash_band", "Wavedashes per minute")], "Y": ["[Win Rate]"],
+                "Tooltips": ["[Games]", *CI]}, labels(no_legend(percent_axis())),
+               sort=("fact_game.wavedash_band", "Ascending")),
         visual("pivotTable", (20, 432, 760, 272), "Neutral and punish by matchup (how games went, not why)",
                {"Rows": [("fact_game.opp_char", "Opponent")],
                 "Values": ["[Games]", "[Neutral Win Ratio]", "[Damage per Opening]", "[Opp Damage per Opening]",
@@ -368,7 +375,8 @@ PAGES = [
         text((1032, 432, 228, 272), [
             ("How to read this page", {**BODY, "fontWeight": "bold"}),
             ("Pick one opponent character first: matchups differ, so mixing them can mislead.", BODY),
-            ("Differences are associations, not proof of cause.", BODY),
+            ("Differences are associations, not proof of cause: stronger opponents also make grabs and "
+             "movement harder.", BODY),
             ("Look for 30+ games in each group.", BODY)]),
     ]),
     ("data_quality", "Data Quality", [
@@ -377,7 +385,7 @@ PAGES = [
         card((452, 68, 500, 64), None, "[Data Status]"),
         card((964, 68, 296, 64), None, "[Last Refresh]"),
         card((20, 142, 236, 84), "Replays read", "[Replays]"),
-        card((268, 142, 236, 84), "Marth games counted", "[Valid Replays]"),
+        card((268, 142, 236, 84), "Unranked Marth games", "[Valid Replays]"),
         card((516, 142, 236, 84), "Not counted", "[Excluded Replays]"),
         card((764, 142, 236, 84), "Checks passed", "[Checks Passed]"),
         card((1012, 142, 248, 84), "Checks with warnings", "[Checks Warning]"),

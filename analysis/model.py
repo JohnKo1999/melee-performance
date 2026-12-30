@@ -30,7 +30,7 @@ def load(data_dir: str) -> pd.DataFrame:
     g = pd.read_csv(f"{data_dir}/games.csv")
     p = pd.read_csv(f"{data_dir}/player_games.csv")
     df = p[p.is_me].merge(g[g.is_valid][["game_id", "stage", "duration_s", "match_mode"]], on="game_id")
-    df = df[df.won.notna()].copy()
+    df = df[df.won.notna() & (df.match_mode == "unranked")].copy()      # same scope as the dashboard
     mins = df.duration_s / 60
     df["won"] = df.won.astype(bool).astype(int)
     df["rolls_per_min"] = df.rolls / mins
@@ -67,10 +67,10 @@ def main():
     for c in ("opp_character", "stage"):
         n = df.groupby(c)[c].transform("size")
         df[c] = df[c].where(n >= MIN_PER_CATEGORY, "Other")
+        if (df[c] == "Other").sum() < MIN_PER_CATEGORY:     # still too few to estimate: leave out
+            df = df[df[c] != "Other"].copy()
 
     controls = []
-    if df.match_mode.nunique() > 1:      # direct and unranked opponents differ a lot in skill
-        controls.append("C(match_mode)")
     if not args.matchup and df.opp_character.nunique() > 1:
         controls.append("C(opp_character)")
     if df.stage.nunique() > 1:
@@ -80,7 +80,9 @@ def main():
     import warnings
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        model = smf.logit(formula, data=df).fit(disp=False, maxiter=200)
+        model = smf.logit(formula, data=df).fit(
+            disp=False, maxiter=200, cov_type="cluster",       # games against one person are related
+            cov_kwds={"groups": df.opponent_id.astype("category").cat.codes})
     if not model.mle_retvals.get("converged", True) or any("converge" in str(w.message) for w in caught):
         print("WARNING: the model did not converge. Usually two features carry the same "
               "information, or one perfectly predicts wins. Try --matchup, or drop a feature.")

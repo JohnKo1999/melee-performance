@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "habits_05_pivotTable",
+  "name": "habits_06_clusteredColumnChart",
   "position": {
-    "x": 20,
+    "x": 842,
     "y": 142,
-    "z": 5000,
+    "z": 6000,
     "height": 280,
-    "width": 610,
-    "tabOrder": 5000
+    "width": 418,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Columns": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,16 +23,16 @@
                       "Entity": "fact_game"
                     }
                   },
-                  "Property": "result"
+                  "Property": "wavedash_band"
                 }
               },
-              "queryRef": "fact_game.result",
-              "nativeQueryRef": "Result",
-              "displayName": "Result"
+              "queryRef": "fact_game.wavedash_band",
+              "nativeQueryRef": "Wavedashes per minute",
+              "displayName": "Wavedashes per minute"
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -42,11 +42,29 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "L-Cancel Rate"
+                  "Property": "Win Rate"
                 }
               },
-              "queryRef": "_Measures.L-Cancel Rate",
-              "nativeQueryRef": "L-Cancel Rate"
+              "queryRef": "_Measures.Win Rate",
+              "nativeQueryRef": "Win Rate"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Games"
+                }
+              },
+              "queryRef": "_Measures.Games",
+              "nativeQueryRef": "Games"
             },
             {
               "field": {
@@ -56,11 +74,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Button Presses per Min"
+                  "Property": "Win Rate CI Low"
                 }
               },
-              "queryRef": "_Measures.Button Presses per Min",
-              "nativeQueryRef": "Button Presses per Min"
+              "queryRef": "_Measures.Win Rate CI Low",
+              "nativeQueryRef": "Win Rate CI Low"
             },
             {
               "field": {
@@ -70,80 +88,82 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Wavedashes per Min"
+                  "Property": "Win Rate CI High"
                 }
               },
-              "queryRef": "_Measures.Wavedashes per Min",
-              "nativeQueryRef": "Wavedashes per Min"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Rolls per Min"
-                }
-              },
-              "queryRef": "_Measures.Rolls per Min",
-              "nativeQueryRef": "Rolls per Min"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Spotdodges per Min"
-                }
-              },
-              "queryRef": "_Measures.Spotdodges per Min",
-              "nativeQueryRef": "Spotdodges per Min"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Missed Tech Rate"
-                }
-              },
-              "queryRef": "_Measures.Missed Tech Rate",
-              "nativeQueryRef": "Missed Tech Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Grab Success Rate"
-                }
-              },
-              "queryRef": "_Measures.Grab Success Rate",
-              "nativeQueryRef": "Grab Success Rate"
+              "queryRef": "_Measures.Win Rate CI High",
+              "nativeQueryRef": "Win Rate CI High"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_game"
+                  }
+                },
+                "Property": "wavedash_band"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
-      "values": [
+      "valueAxis": [
         {
           "properties": {
-            "valuesOnRow": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -165,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Habits I control: wins vs losses'"
+                  "Value": "'Win rate by wavedashes per minute'"
                 }
               }
             }

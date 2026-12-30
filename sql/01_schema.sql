@@ -88,3 +88,9 @@ CREATE TABLE validation_log (
 \copy player_games   FROM 'data/player_games.csv'   WITH (FORMAT csv, HEADER true)
 \copy stocks         FROM 'data/stocks.csv'         WITH (FORMAT csv, HEADER true)
 \copy validation_log FROM 'data/validation_log.csv' WITH (FORMAT csv, HEADER true)
+
+-- ---------------------------------------------------------------- scope: unranked only
+-- The one place that decides which match modes count. Everything after this (views, checks,
+-- exports) uses is_valid, so direct games can't reach any metric.
+UPDATE games SET is_valid = false, invalid_reason = 'not_unranked'
+WHERE is_valid AND match_mode IS DISTINCT FROM 'unranked';

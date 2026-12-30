@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "matchups_09_tableEx",
+  "name": "matchups_08_tableEx",
   "position": {
     "x": 844,
     "y": 432,
-    "z": 9000,
+    "z": 8000,
     "height": 272,
     "width": 416,
-    "tabOrder": 9000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "tableEx",

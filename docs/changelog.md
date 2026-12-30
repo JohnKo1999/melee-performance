@@ -3,6 +3,20 @@
 Record every change to metric definitions, cleaning rules, QA checks, or report layout.
 Newest first.
 
+## v1.5: 2026-12-29
+Changed:   Only unranked games count. Direct games are excluded once, when the database loads, and
+           new check G14 guards it. Dashboard rebuilt around findings that hold on unranked games:
+           added win rate by game against the same person, by grab success and by wavedashing, and
+           a weakest-matchups table with intervals; removed the match mode filter and charts, and
+           the monthly L-cancel trend. Recent form uses 90 days, and groups under 20 games are
+           hidden. The habits model allows for repeat opponents. Memo on direct games replaced.
+Why:       The project is about unranked. Several findings came from direct games, and at a 90% win
+           rate small groups and 30-day changes are mostly noise.
+Impact:    Games 4,302 → 2,933; win rate 79.5% → 90.3%; sessions 254 → 189. Unranked time per day
+           did not change. Win rate after losing the first stock no longer counts games where no
+           stock was lost.
+Verified:  24 deliberate data breaks, including a direct game slipped in: all caught.
+
 ## v1.4: 2026-12-29
 Changed:   Sessions are now measured from one game's end to the next one's start everywhere;
            `my_games` used start to start. Kill moves with no usable name are grouped as

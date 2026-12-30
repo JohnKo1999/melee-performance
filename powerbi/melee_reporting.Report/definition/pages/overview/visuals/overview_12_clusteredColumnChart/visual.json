@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_12_clusteredColumnChart",
   "position": {
-    "x": 852,
-    "y": 242,
+    "x": 20,
+    "y": 478,
     "z": 12000,
     "height": 226,
-    "width": 408,
+    "width": 614,
     "tabOrder": 12000
   },
   "visual": {
@@ -20,18 +20,37 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "fact_game"
                     }
                   },
-                  "Property": "month_start"
+                  "Property": "session_part"
                 }
               },
-              "queryRef": "dim_date.month_start",
-              "nativeQueryRef": "month_start"
+              "queryRef": "fact_game.session_part",
+              "nativeQueryRef": "Game in session",
+              "displayName": "Game in session"
             }
           ]
         },
         "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Win Rate",
+              "nativeQueryRef": "Win Rate"
+            }
+          ]
+        },
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -46,11 +65,7 @@
               },
               "queryRef": "_Measures.Games",
               "nativeQueryRef": "Games"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+            },
             {
               "field": {
                 "Measure": {
@@ -59,17 +74,69 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Sessions"
+                  "Property": "Win Rate CI Low"
                 }
               },
-              "queryRef": "_Measures.Sessions",
-              "nativeQueryRef": "Sessions"
+              "queryRef": "_Measures.Win Rate CI Low",
+              "nativeQueryRef": "Win Rate CI Low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate CI High"
+                }
+              },
+              "queryRef": "_Measures.Win Rate CI High",
+              "nativeQueryRef": "Win Rate CI High"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_game"
+                  }
+                },
+                "Property": "session_part"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "legend": [
         {
           "properties": {
@@ -77,6 +144,26 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -98,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Games per month'"
+                  "Value": "'Do long sessions hurt? Win rate by game in session'"
                 }
               }
             }
